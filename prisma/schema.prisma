@@ -1,0 +1,257 @@
+
+
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["typedSql"]
+  schema ="planillas"
+}
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+
+model Asistencia {
+  id              Int       @id @default(autoincrement())
+  descripcion_larga String?
+  sigla            String?
+}
+
+model Banco {
+  idbanco         Int       @id @default(autoincrement())
+  descripcion_corta String?
+  descripcion_larga String?
+  estado          Boolean
+  @@ignore
+}
+
+model Calendario {
+  idcalendario    Int      @id @default(autoincrement())
+  fecha           DateTime?
+  p_ano           String?
+  p_mes           String?
+  periodo_pago_ins String?
+  periodo_pago_planilla String?
+  semana          String?
+  tipo_pago       String?
+}
+
+model DeduccionesGenerales {
+  iddeduccionesgenerales Int  @id @default(autoincrement())
+  aplicasobresalario     String
+  clase                  String
+  criterio               String
+  descripcion            String
+  maximo                 Float
+  minimo                 Float
+  tipo                   String
+  valor                  Float
+}
+
+model DiasSemana {
+  id    Int    @id
+  name  String?
+}
+
+model EstadoCivil {
+  idestado_civil Int     @id @default(autoincrement())
+  descripcion_corta String?
+  descripcion_larga String?
+  estado          Boolean
+  @@ignore
+}
+
+model ExtremosLaborales {
+  id              Int     @id @default(autoincrement())
+  diascesantia    Float
+  diaspreaviso    Float
+  rangotiempo     String?
+}
+
+model Identificacion {
+  id_identificacion Int     @id @default(autoincrement())
+  estado            Boolean?
+  tipo_identificacion String?
+}
+
+model Nacionalidad {
+  id_nacionalidad  Int     @id @default(autoincrement())
+  estado           Boolean?
+  nacionalidad     String?
+  pais             String?
+  @@ignore
+}
+
+model PeriodoPago {
+  idperiodopago    String @id
+  abierto          Boolean
+  fechafinal       DateTime?
+  fechainicio      DateTime?
+}
+
+model Poliza {
+  numero_poliza   String @id
+  institucion_emite String?
+  descripcion     String?
+  estado          Boolean
+  @@ignore
+}
+
+model Proyecto {
+  presupuesto     Int     @id @default(autoincrement())
+  proyecto        String?
+  @@ignore
+}
+
+model Puesto {
+  idpuesto        Int     @id @default(autoincrement())
+  descripcion     String?
+  estado          Boolean?
+  @@ignore
+}
+
+model Terminacion {
+  idterminacion   Int     @id @default(autoincrement())
+  descripcion_larga String?
+  recomendado     Boolean
+  responsabilidad_patronal Boolean
+  @@ignore
+}
+
+model AccionPersonal {
+  idaccionpersonal Int  @id @default(autoincrement())
+  activo           Boolean
+  aplicada         Boolean
+  codigo_empleado  String?
+  cuenta_bancaria  String?
+  desempeno        String?
+  fechacambio      DateTime?
+  fecha_exclusion  DateTime?
+  fecha_inclusion  DateTime?
+  fecha_ingreso    DateTime?
+  fecha_salida     DateTime?
+  fecha_salida_esperada DateTime?
+  forma_de_pago    Int?
+  funcion          String?
+  idempleado       Int
+  numero_transaccion String?
+  observaciones    String?
+  salario          Float
+  tipoaccionpersonal String?
+  tipo_contrato    String?
+  tipo_cuenta      Int?
+  banco_idbanco    Int?
+  poliza_numero_poliza String?
+  proyecto_presupuesto Int?
+  puesto_idpuesto  Int?
+  
+  // Relaciones
+  poliza           Poliza? @relation(fields: [poliza_numero_poliza], references: [numero_poliza])
+  proyecto         Proyecto? @relation(fields: [proyecto_presupuesto], references: [presupuesto])
+  puesto           Puesto? @relation(fields: [puesto_idpuesto], references: [idpuesto])
+  banco            Banco? @relation(fields: [banco_idbanco], references: [idbanco])
+}
+
+model DatosEmpresa {
+  id               Int     @id @default(autoincrement())
+  lugar            String?
+  personafirmacartas String?
+  puestopersonafc  String?
+
+
+}
+
+
+
+model Persona {
+  idpersona         Int     @id
+  apellido1         String?
+  apellido2         String?
+  condicion         String?
+  direccion         String?
+  fecha_nacimiento  DateTime?
+  genero            String?
+  nombre1           String?
+  nombre2           String?
+  nombre_completo   String?
+  telefono          String?
+  tipoasegurado     Int?
+  estado_civil_idestado_civil1 Int?
+  nacionalidad_id_nacionalidad Int?
+  
+  // Relaciones
+  nacionalidad      Nacionalidad? @relation(fields: [nacionalidad_id_nacionalidad], references: [id_nacionalidad])
+  estado_civil      EstadoCivil? @relation(fields: [estado_civil_idestado_civil1], references: [idestado_civil])
+}
+
+
+
+model Empleado {
+  idempleado       Int      @id @default(autoincrement())
+  activo           Boolean
+  codigo_empleado  String?
+  cuenta_bancaria  String?
+  desempeno        String?
+  fecha_exclusion  DateTime?
+  fecha_inclusion  DateTime?
+  fecha_ingreso    DateTime?
+  fecha_salida     DateTime?
+  fecha_salida_esperada DateTime?
+  forma_de_pago    Int?
+  funcion          String?
+  numero_transaccion String?
+  salario          Float
+  tipo_contrato    String?
+  tipo_cuenta      Int?
+  banco_idbanco    Int?
+  persona_idpersona Int?
+  poliza_numero_poliza String?
+  proyecto_presupuesto Int?
+  puesto_idpuesto  Int?
+  terminacion_idterminacion Int?
+  
+  // Relaciones
+  banco            Banco? @relation(fields: [banco_idbanco], references: [idbanco])
+  persona          Persona? @relation(fields: [persona_idpersona], references: [idpersona])
+  poliza           Poliza? @relation(fields: [poliza_numero_poliza], references: [numero_poliza])
+  proyecto         Proyecto? @relation(fields: [proyecto_presupuesto], references: [presupuesto])
+  puesto           Puesto? @relation(fields: [puesto_idpuesto], references: [idpuesto])
+  terminacion      Terminacion? @relation(fields: [terminacion_idterminacion], references: [idterminacion])
+}
+
+model LibroSalarios {
+  idlibrosalarios  Int      @id @default(autoincrement())
+  horas_dobles     Float
+  horas_extras     Float
+  horas_feriadosnobl Float
+  horas_feriadosobl Float
+  horas_ordinarias Float
+  horas_triples    Float
+  monto_deducciones_asignadas Float
+  monto_deducciones_ley Float
+  monto_deducciones_prestamos Float
+  monto_dobles     Float
+  monto_extras     Float
+  monto_feriadonobl Float
+  monto_feriadosobl Float
+  monto_ordinario  Float
+  monto_salario_bruto Float
+  monto_salario_neto Float
+  monto_triple      Float
+  empleado_idempleado Int?
+  periodopago_idperiodopago String?
+  
+  // Relaciones
+  empleado         Empleado? @relation(fields: [empleado_idempleado], references: [idempleado])
+  periodopago      PeriodoPago? @relation(fields: [periodopago_idperiodopago], references: [idperiodopago])
+}
+
+
+model Usuario {
+  id       Int      @id @default(autoincrement())
+  nombre   String?
+  login    String   @unique  
+  password String
+  perfil   String?
+  activo   Boolean @default(true)
+}
