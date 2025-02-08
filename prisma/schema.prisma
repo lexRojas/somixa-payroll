@@ -22,7 +22,8 @@ model Banco {
   descripcion_corta String?
   descripcion_larga String?
   estado          Boolean
-  @@ignore
+  AccionPersonal AccionPersonal[]
+  Empleado Empleado[]
 }
 
 model Calendario {
@@ -58,7 +59,7 @@ model EstadoCivil {
   descripcion_corta String?
   descripcion_larga String?
   estado          Boolean
-  @@ignore
+  Persona  Persona[]
 }
 
 model ExtremosLaborales {
@@ -79,7 +80,7 @@ model Nacionalidad {
   estado           Boolean?
   nacionalidad     String?
   pais             String?
-  @@ignore
+  Persona Persona[]
 }
 
 model PeriodoPago {
@@ -87,6 +88,8 @@ model PeriodoPago {
   abierto          Boolean
   fechafinal       DateTime?
   fechainicio      DateTime?
+
+  LibroSalarios LibroSalarios[]
 }
 
 model Poliza {
@@ -94,20 +97,23 @@ model Poliza {
   institucion_emite String?
   descripcion     String?
   estado          Boolean
-  @@ignore
+  AccionPersonal AccionPersonal[]
+  Empleado Empleado[]
 }
 
 model Proyecto {
   presupuesto     Int     @id @default(autoincrement())
   proyecto        String?
-  @@ignore
+  AccionPersonal AccionPersonal[]
+  Empleado Empleado[]
 }
 
 model Puesto {
   idpuesto        Int     @id @default(autoincrement())
   descripcion     String?
   estado          Boolean?
-  @@ignore
+  AccionPersonal AccionPersonal[]
+  Empleado Empleado[]
 }
 
 model Terminacion {
@@ -115,7 +121,7 @@ model Terminacion {
   descripcion_larga String?
   recomendado     Boolean
   responsabilidad_patronal Boolean
-  @@ignore
+  Empleado Empleado[]
 }
 
 model AccionPersonal {
@@ -146,10 +152,10 @@ model AccionPersonal {
   puesto_idpuesto  Int?
   
   // Relaciones
-  poliza           Poliza? @relation(fields: [poliza_numero_poliza], references: [numero_poliza])
-  proyecto         Proyecto? @relation(fields: [proyecto_presupuesto], references: [presupuesto])
-  puesto           Puesto? @relation(fields: [puesto_idpuesto], references: [idpuesto])
-  banco            Banco? @relation(fields: [banco_idbanco], references: [idbanco])
+  poliza           Poliza? @ignore @relation(fields: [poliza_numero_poliza], references: [numero_poliza])
+  proyecto         Proyecto? @ignore @relation(fields: [proyecto_presupuesto], references: [presupuesto])
+  puesto           Puesto? @ignore @relation(fields: [puesto_idpuesto], references: [idpuesto])
+  banco            Banco? @ignore @relation(fields: [banco_idbanco], references: [idbanco])
 }
 
 model DatosEmpresa {
@@ -169,7 +175,7 @@ model Persona {
   apellido2         String?
   condicion         String?
   direccion         String?
-  fecha_nacimiento  DateTime?
+  correo_electronico String?
   genero            String?
   nombre1           String?
   nombre2           String?
@@ -180,8 +186,10 @@ model Persona {
   nacionalidad_id_nacionalidad Int?
   
   // Relaciones
-  nacionalidad      Nacionalidad? @relation(fields: [nacionalidad_id_nacionalidad], references: [id_nacionalidad])
-  estado_civil      EstadoCivil? @relation(fields: [estado_civil_idestado_civil1], references: [idestado_civil])
+  nacionalidad      Nacionalidad? @ignore @relation(fields: [nacionalidad_id_nacionalidad], references: [id_nacionalidad])
+  estado_civil      EstadoCivil? @ignore @relation(fields: [estado_civil_idestado_civil1], references: [idestado_civil])
+
+  Empleado Empleado[]
 }
 
 
@@ -211,12 +219,14 @@ model Empleado {
   terminacion_idterminacion Int?
   
   // Relaciones
-  banco            Banco? @relation(fields: [banco_idbanco], references: [idbanco])
-  persona          Persona? @relation(fields: [persona_idpersona], references: [idpersona])
-  poliza           Poliza? @relation(fields: [poliza_numero_poliza], references: [numero_poliza])
-  proyecto         Proyecto? @relation(fields: [proyecto_presupuesto], references: [presupuesto])
-  puesto           Puesto? @relation(fields: [puesto_idpuesto], references: [idpuesto])
-  terminacion      Terminacion? @relation(fields: [terminacion_idterminacion], references: [idterminacion])
+  banco            Banco? @ignore @relation(fields: [banco_idbanco], references: [idbanco])
+  persona          Persona? @ignore @relation(fields: [persona_idpersona], references: [idpersona])
+  poliza           Poliza? @ignore @relation(fields: [poliza_numero_poliza], references: [numero_poliza])
+  proyecto         Proyecto? @ignore @relation(fields: [proyecto_presupuesto], references: [presupuesto])
+  puesto           Puesto? @ignore @relation(fields: [puesto_idpuesto], references: [idpuesto])
+  terminacion      Terminacion? @ignore @relation(fields: [terminacion_idterminacion], references: [idterminacion])
+
+  LibroSalarios LibroSalarios[]
 }
 
 model LibroSalarios {
@@ -242,8 +252,8 @@ model LibroSalarios {
   periodopago_idperiodopago String?
   
   // Relaciones
-  empleado         Empleado? @relation(fields: [empleado_idempleado], references: [idempleado])
-  periodopago      PeriodoPago? @relation(fields: [periodopago_idperiodopago], references: [idperiodopago])
+  empleado         Empleado? @ignore  @relation(fields: [empleado_idempleado], references: [idempleado])
+  periodopago      PeriodoPago? @ignore @relation(fields: [periodopago_idperiodopago], references: [idperiodopago])
 }
 
 

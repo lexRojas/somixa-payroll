@@ -4,7 +4,7 @@ import { ChangeEvent, useState } from "react";
 import { Label, HR, TextInput, Button, Spinner } from "flowbite-react"
 import { Roboto_Condensed } from "next/font/google";
 import { useRouter } from "next/navigation";
-import { verificarAcceso } from "../lib/data";
+import { verificarAcceso } from "../../lib/data";
 
 import denegado from "@/../public/images/denegado.webp"
 
@@ -63,7 +63,7 @@ export default function Home() {
           console.log(acceso)
 
           if (acceso) {
-            navegate.push("/admin/menu")
+            navegate.push("/")
             setLoading(false)
           } else {
 
@@ -91,7 +91,7 @@ export default function Home() {
   return (
 
 
-    <div className="flex flex-col w-full md:w-1/4 m-auto bg-white bg-opacity-60  rounded-md border-solid border-2 border-green-700 p-4">
+    <div className="my-[10%] flex flex-col w-full md:w-1/4 m-auto bg-white bg-opacity-60  rounded-md border-solid border-2 border-green-700 p-4">
 
       <div className="m-2 block ">
         <p className={`${roboto.className} p-1  text-xl text-center  text-blue-700 `}>INGRESE SUS DATOS DE USUARIO</p>

@@ -1,5 +1,7 @@
+/// con este comando se generan todas las tablas de mi db 
+npx prisma migrate dev --name init
 
-con ese comando se aplican cambios en la DB 
+/// con ese comando se aplican cambios en la DB 
 
 npx prisma migrate dev --name nombre-de-la-migracion
 npx prisma migrate deploy

@@ -3,21 +3,25 @@ import { cookies } from "next/headers";
 import { jwtVerify } from "jose";
 
 export async function middleware(req: NextRequest) {
+  const pathname = req.nextUrl.pathname;
+
+  // Excluir rutas estáticas y de la API
+  if (
+    pathname.startsWith("/_next/") || // Archivos estáticos de Next.js
+    pathname.startsWith("/api/") || // Rutas de la API
+    pathname.startsWith("/favicon.ico") // Favicon
+  ) {
+    return NextResponse.next();
+  }
+
   const cookieStore = await cookies();
   const hasCookie = cookieStore.has("access_token");
 
-  const url = req.url;
-
-  console.log(url);
-  console.log("hay cookie...");
-  console.log(hasCookie);
-
-  if (url.endsWith("/login")) {
+  if (pathname === "/login") {
     return NextResponse.next();
   } else {
     if (hasCookie) {
       const token = cookieStore.get("access_token");
-
       const JWT_SECRET = process.env.JWT_SECRET;
 
       try {
@@ -34,6 +38,7 @@ export async function middleware(req: NextRequest) {
     }
   }
 }
+
 // Define qué rutas deben pasar por este middleware
 export const config = {
   runtime: "nodejs", // desactiva el Edge Runtime

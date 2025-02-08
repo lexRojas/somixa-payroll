@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import "@/app/globals.css";
+
+
+
+
+import "@/app/Text.css"
+
+import Footer from "@/components/Footer";
+import { MenuBar } from "@/components/menu";
+
+
+
+
+export const metadata: Metadata = {
+  title: "SOMIXA",
+  description: "Control de Planillas",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="es">
+      <body className=" antialiased  min-h-screen flex flex-col"  >
+        <div className=" container  lg:w-[80%] mx-auto  flex flex-col min-h-screen">
+          <header>
+            <MenuBar />
+          </header>
+          <main className="flex flex-grow flex-col container">
+            {children}
+          </main>
+          <footer className="flex flex-wrap items-center justify-center">
+            <Footer />
+          </footer >
+        </div>
+      </body >
+    </html >
+  );
+}

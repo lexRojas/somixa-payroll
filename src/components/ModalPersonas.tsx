@@ -1,13 +1,13 @@
-import { ClienteConRelaciones } from "@/app/lib/modelos";
 import { Button, Modal, Table, TextInput } from "flowbite-react"
 import { ChangeEvent, useEffect, useState } from "react"
 import check from '@/../public/images/check.webp'
 import Image from "next/image";
+import { Persona } from "@prisma/client";
 
 
 type ModalClienteProps = {
     onClose: () => void;
-    resolveSelection: (cliente: ClienteConRelaciones) => void;
+    resolveSelection: (persona: Persona) => void;
     show: boolean;
 };
 
@@ -16,12 +16,12 @@ function ModalClientes(props: ModalClienteProps) {
 
     const { onClose, resolveSelection, show } = props
 
-    const [clientes, setClientes] = useState<ClienteConRelaciones[]>([])
-    const [filter_clientes, setFilter_Clientes] = useState<ClienteConRelaciones[]>([])
+    const [data, setData] = useState<Persona[]>([])
+    const [filter, setFilter] = useState<Persona[]>([])
 
     const [formData, setformData] = useState({
-        cedula_filter: '',
-        nombre_filter: ''
+        key_filter: '',
+        descripcion_filter: ''
     })
 
 
@@ -32,36 +32,36 @@ function ModalClientes(props: ModalClienteProps) {
         setformData(updateFormData)
 
 
-        const filter = clientes.filter((cliente) => {
+        const filter = data.filter((value) => {
 
-            const cedula_validation = updateFormData.cedula_filter
-                ? cliente.cedula
+            const key_validation = updateFormData.key_filter
+                ? value.idpersona.toString()
                     .toLowerCase()
-                    .includes(formData.cedula_filter.toLowerCase())
+                    .includes(formData.key_filter.toLowerCase())
                 : true;
 
-            const nombre_validation = updateFormData.nombre_filter
-                ? cliente.nombre
+            const descripcion_validation = updateFormData.descripcion_filter
+                ? value.nombre_completo!
                     .toLowerCase()
-                    .includes(updateFormData.nombre_filter.toLowerCase())
+                    .includes(updateFormData.descripcion_filter.toLowerCase())
                 : true;
 
-            return cedula_validation && nombre_validation;
+            return key_validation && descripcion_validation;
         });
 
-        setFilter_Clientes(filter);
+        setFilter(filter);
     };
 
     useEffect(() => {
 
         const getData = async () => {
-            const response = await fetch('/api/clientesList');
-            const clientes = await response.json();
+            const response = await fetch('/api/persona');
+            const data = await response.json();
 
 
 
-            setClientes(clientes)
-            setFilter_Clientes(clientes)
+            setData(data)
+            setFilter(data)
 
         }
 
@@ -78,25 +78,25 @@ function ModalClientes(props: ModalClienteProps) {
 
     return (
         <Modal show={show} onClose={onClose}>
-            <Modal.Header>Lista de clientes</Modal.Header>
+            <Modal.Header>Lista de personas</Modal.Header>
             <Modal.Body>
 
                 <div className="flex py-3 gap-1">
                     <TextInput
                         className="w-[40%]"
-                        name="cedula_filter"
+                        name="key_filter"
                         type="text"
                         placeholder="Buscar x Cedula"
-                        value={formData.cedula_filter}
+                        value={formData.key_filter}
                         onChange={handleChanges}
                     />
 
                     <TextInput
                         className="w-[60%]"
-                        name="nombre_filter"
+                        name="descripcion_filter"
                         type="text"
                         placeholder="Buscar x Nombre"
-                        value={formData.nombre_filter}
+                        value={formData.descripcion_filter}
                         onChange={handleChanges}
                     />
                 </div>
@@ -111,15 +111,15 @@ function ModalClientes(props: ModalClienteProps) {
 
                     <Table.Body className="divide-y">
 
-                        {filter_clientes.map((cliente) => (
+                        {filter.map((value) => (
                             <Table.Row
-                                key={cliente.cedula}
+                                key={value.idpersona}
                                 className="bg-white dark:border-gray-700 dark:bg-gray-800"
 
                             >
-                                <Table.Cell>{cliente.cedula}</Table.Cell>
-                                <Table.Cell>{cliente.nombre}</Table.Cell>
-                                <Table.Cell onClick={() => resolveSelection(cliente)} className="flex justify-center cursor-pointer"> <Image src={check} alt="check" width={20} /> </Table.Cell>
+                                <Table.Cell>{value.idpersona}</Table.Cell>
+                                <Table.Cell>{value.nombre_completo}</Table.Cell>
+                                <Table.Cell onClick={() => resolveSelection(value)} className="flex justify-center cursor-pointer"> <Image src={check} alt="check" width={20} /> </Table.Cell>
                             </Table.Row>
                         ))}
 

@@ -1,0 +1,58 @@
+"use client";
+
+import { Button, MegaMenu, Navbar } from "flowbite-react";
+import Image from "next/image";
+import logo from "@/../public/images/logo.png"
+
+export function MenuBar() {
+    return (
+
+        <div>
+            <Navbar fluid rounded className="border-b-2" >
+                <Navbar.Brand href="#">
+                    <Image src={logo} className="mr-3 w-12" alt="Logo" />
+                    <span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white">Planillas SOMIXA</span>
+                </Navbar.Brand>
+                <div className="flex md:order-2">
+                    <Button>Ingresar Pagos</Button>
+                    <Navbar.Toggle />
+                </div>
+                <Navbar.Collapse>
+                    <MegaMenu.Dropdown toggle={<>Catálogos</>}>
+                        <div className="w-40 p-3">
+                            <ul className="">
+                                <li className="my-1"><a href="/catalogos/personas">Personas</a></li>
+                                <hr></hr>
+                                <li className="my-1"><a href="#">Ausencias</a></li>
+                                <li className="my-1"><a href="#">Deduciones</a></li>
+                                <li className="my-1"><a href="#">Nacionalidades</a></li>
+                                <li className="my-1"><a href="#">Estados Civiles</a></li>
+                                <hr></hr>
+                                <li className="my-1"><a href="">Calendario</a></li>
+                            </ul>
+                        </div>
+                    </MegaMenu.Dropdown>
+                    <MegaMenu.Dropdown toggle={<>Procesos</>}>
+                        <div className="w-40 p-3">
+                            <ul className="">
+                                <li className="my-1"><a href="#">Contratar Empleados</a></li>
+                                <li className="my-1"><a href="#">Fijas periodo planillas</a></li>
+                                <li className="my-1"><a href="#">Aplicar Planillas</a></li>
+                                <li className="my-1"><a href="#">....</a></li>
+                            </ul>
+                        </div>
+                    </MegaMenu.Dropdown>
+                    <Navbar.Link href="#">Reportes</Navbar.Link>
+                    <MegaMenu.Dropdown toggle={<>Seguridad</>}>
+                        <div className="w-40 p-3">
+                            <ul className="">
+                                <li className="my-1"><a href="/seguridad/usuarios">Usuarios</a></li>
+                                <li className="my-1"><a href="#">....</a></li>
+                            </ul>
+                        </div>
+                    </MegaMenu.Dropdown>
+                </Navbar.Collapse>
+            </Navbar>
+        </div>
+    );
+}
