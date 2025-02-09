@@ -12,6 +12,10 @@ import 'react-toastify/dist/ReactToastify.css';
 import Image from "next/image";
 import lupa from '@/../public/images/lupa-w.webp'
 import ModalClientes from "@/components/ModalPersonas";
+import { loadNacionalidad } from "@/controller/nacionalidad";
+import { loadEstadoCivil } from "@/controller/estado_civil";
+import { borrarPersona, guardarPersona, modificarPersona } from "@/controller/persona";
+import { CRUD_Type } from "@/controller/tipos";
 
 
 //Cargo el tipo de letra del titulo 
@@ -80,28 +84,22 @@ export default function Form_Persona() {
   //Cargo los catalogos necesarios 
   useEffect(() => {
 
-    loadEstadoCivil()
-    loadNacionalidad()
+    const loadData = async () => {
+      setNacionalidad(await loadNacionalidad())
+      setEstadoCivil(await loadEstadoCivil())
+    }
+
+    loadData();
+
+
+
     return () => {
 
     }
   }, [])
 
-  const loadEstadoCivil = async () => {
-    const response = await fetch('/api/estado_civil')
-    if (response.ok) {
-      const data = await response.json()
-      setEstadoCivil(data)
-    }
-  }
 
-  const loadNacionalidad = async () => {
-    const response = await fetch('/api/nacionalidad')
-    if (response.ok) {
-      const data = await response.json()
-      setNacionalidad(data)
-    }
-  }
+
 
   // Fijar estado nuevo 
   const setNewData = () => {
@@ -114,37 +112,16 @@ export default function Form_Persona() {
 
   // Borrar datos 
   const deleteData = async () => {
-
-    try {
-      const response = await fetch(`/api/persona/${dataForm.idpersona}`, {
-        method: "DELETE",
-        headers: {
-          'Content-Type': 'application/json'
-        }
-
-      })
-      if (response.ok) {
-
-        notificador.showToastSucces('Persona eliminada ! ')
-        setDataForm(blankForm)
-
-      } else {
-
-        if (response.status == 409) {
-          notificador.showToastError(' intente otro... ')
-        } else {
-          notificador.showToastError('No fue posible eliminar la persona, posiblemente esta')
-        }
-
-      }
-    } catch {
-      notificador.showToastError('No fue posible eliminar la persona, posiblemente no existe, contacte el administrador')
+    const response = await borrarPersona(dataForm.idpersona)
+    if (response == CRUD_Type.OK) {
+      notificador.showToastSucces('Persona eliminada ! ')
+      setDataForm(blankForm)
+    } else {
+      notificador.showToastError('No fue posible eliminar la persona, posiblemente esta')
     }
-
   }
 
   // Guardar los datos 
-
   const validarDatos = () => {
 
     const errors: ValidationErrors = {
@@ -172,42 +149,36 @@ export default function Form_Persona() {
       nombre2: '',
       nombre_completo: dataForm.apellido1 + ' ' + dataForm.apellido2 + ' ' + dataForm.nombre1,
       telefono: dataForm.telefono,
-      estado_civil_idestado_civil1: dataForm.estado_civil_idestado_civil1,
-      nacionalidad_id_nacionalidad: dataForm.nacionalidad_id_nacionalidad,
+      estado_civil_idestado_civil1: Number.parseInt(dataForm.estado_civil_idestado_civil1.toString()),
+      nacionalidad_id_nacionalidad: Number.parseInt(dataForm.nacionalidad_id_nacionalidad.toString()),
       tipoasegurado: dataForm.tipoasegurado
     }
 
-    guardarDatos(newData)
+    console.log("datos que se van a enviar....")
+    console.log(newData)
+    console.log("------------------------------")
 
+    if (personaValidada) {
+      modificarDatos(newData)
+    } else {
+      guardarDatos(newData)
+    }
 
   }
 
   const guardarDatos = async (persona: Persona) => {
-    try {
-      const response = await fetch('/api/persona', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(persona),
-      });
+    const response = await guardarPersona(persona)
 
-      if (response.ok) {
+    if (response == CRUD_Type.OK) {
+      notificador.showToastSucces('Persona creada con exito! ')
+      setDataForm(blankForm)
+    } else {
 
-        notificador.showToastSucces('Persona creada con exito! ')
-        setDataForm(blankForm)
-
+      if (response == CRUD_Type.DUPLICATE) {
+        notificador.showToastError('Persona duplicada!! intente otro... ')
       } else {
-
-        if (response.status == 409) {
-          notificador.showToastError('Persona duplicada!! intente otro... ')
-        } else {
-          notificador.showToastError('No fue posible crear la persona, posiblemente esta')
-        }
-
+        notificador.showToastError('No fue posible crear la persona, posiblemente esta')
       }
-    } catch {
-      notificador.showToastError('No fue posible crear la persona, posiblemente esta duplicando el id, contacte el administrador')
     }
   }
 
@@ -235,6 +206,25 @@ export default function Form_Persona() {
 
     setOpenModal(false)
     setPersonaValidada(true)
+
+  }
+
+
+  const modificarDatos = async (persona: Persona) => {
+    const response = await modificarPersona(persona)
+
+    if (response == CRUD_Type.OK) {
+      notificador.showToastSucces('Persona modificada con exito! ')
+    } else {
+
+      if (response == CRUD_Type.NOT_EXIST) {
+        notificador.showToastError('Persona ya no existe!!! ')
+      } else {
+        notificador.showToastError('No fue posible crear la persona, posiblemente esta')
+      }
+    }
+    setPersonaValidada(false)
+    setDataForm(blankForm)
 
   }
 
@@ -420,3 +410,4 @@ export default function Form_Persona() {
     </div>
   );
 }
+
