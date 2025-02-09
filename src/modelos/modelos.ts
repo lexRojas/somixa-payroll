@@ -5,4 +5,3 @@ export interface Usuario {
   perfil: string;
   activo: boolean;
 }
-
