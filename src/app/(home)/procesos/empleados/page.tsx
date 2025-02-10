@@ -259,7 +259,7 @@ export default function Form_Persona() {
       <HR className="m-1 bg-black" />
 
       <fieldset className="p-4">
-        <div className="grid grid-cols-2">
+        <div className="grid grid-cols-2 gap-3">
           <div>
 
             <div className="flex flex-row flex-wrap gap-3">
