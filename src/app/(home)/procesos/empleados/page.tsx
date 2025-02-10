@@ -260,12 +260,12 @@ export default function Form_Persona() {
 
       <fieldset className="p-4">
         <div className="grid grid-cols-2 gap-3">
+
           <div>
+            <div className="flex flex-row gap-3">
 
-            <div className="flex flex-row flex-wrap gap-3">
-
-              <div className="max-w-44">
-                <div className="mt-2 block">
+              <div className="basis-25">
+                <div className="mt-2 block ">
                   <Label htmlFor="idpersona" value="ID:" />
                 </div>
                 <TextInput
@@ -277,11 +277,12 @@ export default function Form_Persona() {
 
                 />
               </div>
-              <div className="flex self-end h-10">
-                <Button onClick={() => setOpenModal(true)}><Image alt='Buscar' src={lupa} className="w-5" />  </Button>
+              <div className="flex  self-end h-10">
+                <Button onClick={() => setOpenModal(true)}><Image alt='Buscar' src={lupa} className="max-w-3" />  </Button>
               </div>
             </div>
           </div>
+
           <div className="border rounded-lg bg-yellow-100">
             <div className="mt-2 flex justify-center">
               <Label className="font-bold " value="NUMERO EMPLEADO" />
