@@ -11,7 +11,7 @@ import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import Image from "next/image";
 import lupa from '@/../public/images/lupa-w.webp'
-import ModalClientes from "@/components/ModalPersonas";
+import ModalPersonas from "@/components/ModalPersonas";
 import { loadNacionalidad } from "@/controller/nacionalidad";
 import { loadEstadoCivil } from "@/controller/estado_civil";
 import { borrarPersona, guardarPersona, modificarPersona } from "@/controller/persona";
@@ -401,7 +401,7 @@ export default function Form_Persona() {
 
 
 
-      {openModal && <ModalClientes
+      {openModal && <ModalPersonas
         onClose={handleClose}
         resolveSelection={handleResolve}
         show={openModal}

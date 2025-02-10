@@ -5,14 +5,14 @@ import Image from "next/image";
 import { Persona } from "@prisma/client";
 
 
-type ModalClienteProps = {
+type ModalPersonasProps = {
     onClose: () => void;
     resolveSelection: (persona: Persona) => void;
     show: boolean;
 };
 
 
-function ModalClientes(props: ModalClienteProps) {
+function ModalPersonas(props: ModalPersonasProps) {
 
     const { onClose, resolveSelection, show } = props
 
@@ -136,4 +136,4 @@ function ModalClientes(props: ModalClienteProps) {
 
     )
 }
-export default ModalClientes
+export default ModalPersonas

@@ -217,6 +217,7 @@ model Empleado {
   proyecto_presupuesto Int?
   puesto_idpuesto  Int?
   terminacion_idterminacion Int?
+  unidad_pago Int?
   
   // Relaciones
   banco            Banco? @ignore @relation(fields: [banco_idbanco], references: [idbanco])
@@ -264,4 +265,9 @@ model Usuario {
   password String
   perfil   String?
   activo   Boolean @default(true)
+}
+
+model ConsecutivoEmpleado {
+  id       Int      @id @default(autoincrement())
+  codigo   Int
 }

@@ -35,7 +35,7 @@ export function MenuBar() {
                     <MegaMenu.Dropdown toggle={<>Procesos</>}>
                         <div className="w-40 p-3">
                             <ul className="">
-                                <li className="my-1"><a href="#">Contratar Empleados</a></li>
+                                <li className="my-1"><a href="/procesos/empleados">Contratar Empleados</a></li>
                                 <li className="my-1"><a href="#">Fijas periodo planillas</a></li>
                                 <li className="my-1"><a href="#">Aplicar Planillas</a></li>
                                 <li className="my-1"><a href="#">....</a></li>

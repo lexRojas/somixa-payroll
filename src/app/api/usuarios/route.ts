@@ -21,6 +21,7 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const { nombre, login, password, perfil, activo } = body;
+    console.log(body);
 
     // Validación básica
     if (!nombre || !login || !password) {

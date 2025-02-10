@@ -25,3 +25,21 @@ export function convertDateToYYYYMMDD(fecha: Date): string {
 
   return fechaFormateada;
 }
+
+export function daysBeetwenDates(fecha1: string, fecha2: string): number {
+  const date1 = new Date(fecha1);
+  const date2 = new Date(fecha2);
+
+  // Obtener la diferencia en milisegundos
+  const diferencia = date2.getTime() - date1.getTime();
+
+  // Convertir la diferencia a días (1 día = 86400000 ms)
+  const dias = diferencia / (1000 * 3600 * 24);
+
+  return dias; // Resultado: 9
+}
+
+export function convertDateFrom(fecha: string): Date {
+  const mi_fecha = new Date(fecha);
+  return mi_fecha;
+}
