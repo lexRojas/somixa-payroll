@@ -12,10 +12,8 @@ import 'react-toastify/dist/ReactToastify.css';
 import { loadPeriodoPagoActivo } from "@/controller/periodo_pago";
 
 import '@/app/(home)/procesos/planilla/planilla.css'
-import ModalEmpleados from "@/components/ModalEmpleados";
 import Image from "next/image";
 import lupa from '@/../public/images/lupa-w.webp'
-import check from '@/../public/images/check.webp'
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
@@ -45,7 +43,7 @@ export default function Form_Persona() {
   const [loadingInfo, setLoadingInfo] = useState(false)
   const [periodoPagoActivo, setPeriodoPagoActivo] = useState<PeriodoPago>()
   // const [validacion_OK, setValidacion] = useState(false)
-  const [openModal, setOpenModal] = useState(false);
+  // const [openModal, setOpenModal] = useState(false);
 
 
 
@@ -195,7 +193,7 @@ export default function Form_Persona() {
             </Table.Head>
 
             <Table.Body className="divide-y">
-
+              {/* 
               {dataTable.map((value) => (
                 <Table.Row
                   key={value.iddeduccionesgenerales}
@@ -209,7 +207,7 @@ export default function Form_Persona() {
 
                   <Table.Cell className="flex justify-center cursor-pointer"> <Image src={check} alt="check" width={20} /> </Table.Cell>
                 </Table.Row>
-              ))}
+              ))} */}
 
             </Table.Body>
           </Table>
@@ -224,11 +222,11 @@ export default function Form_Persona() {
         <Button onClick={validarDatos}> Registrar </Button>
         <Button onClick={() => navegate.push("/")}> Cancelar </Button>
       </div>
-      {openModal && <ModalEmpleados
+      {/* {openModal && <ModalEmpleados
         onClose={handleClose}
         resolveSelection={handleResolve}
         show={openModal}
-      />}
+      />} */}
     </div>
   );
 }
