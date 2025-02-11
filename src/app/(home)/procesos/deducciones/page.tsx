@@ -5,18 +5,14 @@ import { Button, HR, Label, Spinner, Table, TextInput } from "flowbite-react";
 import { Roboto_Condensed } from "next/font/google";
 
 import { useRouter } from "next/navigation";
-import { ChangeEvent, useEffect, useState } from "react";
-import { DeduccionesParticulares, PeriodoPago } from "@prisma/client";
-import notify from "@/scripts/notify";
+import { useEffect, useState } from "react";
+import { PeriodoPago } from "@prisma/client";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
-import { CRUD_Type } from "@/controller/tipos";
 import { loadPeriodoPagoActivo } from "@/controller/periodo_pago";
 
 import '@/app/(home)/procesos/planilla/planilla.css'
 import ModalEmpleados from "@/components/ModalEmpleados";
-import { registro_pagos_interfase, Vista_Empleados } from "@/modelos/modelos";
-import { guardarRegistroPagos } from "@/controller/registro_pagos";
 import Image from "next/image";
 import lupa from '@/../public/images/lupa-w.webp'
 import check from '@/../public/images/check.webp'
@@ -35,10 +31,10 @@ export default function Form_Persona() {
   const navegate = useRouter()
 
   //Defino el notificador 
-  const notificador = new notify()
+  // const notificador = new notify()
 
   //Defino campos para validacion y mensajes de error
-  const blankForm = {}
+  // const blankForm = {}
 
   // const [dataTable, setDataTable] = useState<DeduccionesParticulares[]>([])
 
