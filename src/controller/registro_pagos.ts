@@ -1,9 +1,5 @@
 import { registro_pagos_interfase } from "@/modelos/modelos";
 import { CRUD_Type } from "./tipos";
-import {
-  calcularDiferenciaEnHoras,
-  convertirAHoraCompleta,
-} from "@/scripts/tools";
 
 export const guardarRegistroPagos = async (
   registro_pagos: registro_pagos_interfase,
