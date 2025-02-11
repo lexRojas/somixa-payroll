@@ -6,7 +6,7 @@ import { Roboto_Condensed } from "next/font/google";
 
 import { useRouter } from "next/navigation";
 import { ChangeEvent, useEffect, useState } from "react";
-import { Asistencia, PeriodoPago } from "@prisma/client";
+import { Asistencia, PeriodoPago, RegistoPagos } from "@prisma/client";
 import notify from "@/scripts/notify";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
@@ -15,12 +15,12 @@ import lupa from '@/../public/images/lupa-w.webp'
 import { CRUD_Type } from "@/controller/tipos";
 import { loadPeriodoPagoActivo } from "@/controller/periodo_pago";
 
-import { formatDateDDMM, formatTime } from "@/scripts/tools";
+import { calcularDiferenciaEnHoras, formatDateDDMM } from "@/scripts/tools";
 import '@/app/(home)/procesos/planilla/planilla.css'
 import { loadAsistencia } from "@/controller/asistencia";
 import ModalPersonasContratadas from "@/components/ModalPersonasContratadas";
 import { registro_pagos_interfase, Vista_Empleados } from "@/modelos/modelos";
-import { guardarRegistroPagos } from "@/controller/registro_pagos";
+import { guardarRegistroPagos, loadRegistroPagos } from "@/controller/registro_pagos";
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
@@ -39,7 +39,7 @@ export default function Form_Persona() {
   const notificador = new notify()
 
   //Defino campos para validacion y mensajes de error
-  const jornadaInicial = {
+  const jornadaInicial: registro_pagos_interfase = {
 
     idempleado: 0,
     idperiodopago: '',
@@ -55,37 +55,54 @@ export default function Form_Persona() {
     fecha1: new Date(),
     horaInicio1: "08:00",
     horaFinal1: "17:00",
-    alumerzo1: 1,
+    almuerzo1: 1,
 
     fecha2: new Date(),
     horaInicio2: "08:00",
     horaFinal2: "17:00",
-    alumerzo2: 1,
+    almuerzo2: 1,
 
     fecha3: new Date(),
     horaInicio3: "00:00",
     horaFinal3: "00:00",
-    alumerzo3: 1,
+    almuerzo3: 1,
 
     fecha4: new Date(),
     horaInicio4: "08:00",
     horaFinal4: "17:00",
-    alumerzo4: 1,
+    almuerzo4: 1,
 
     fecha5: new Date(),
     horaInicio5: "08:00",
     horaFinal5: "17:00",
-    alumerzo5: 1,
+    almuerzo5: 1,
 
     fecha6: new Date(),
     horaInicio6: "08:00",
     horaFinal6: "17:00",
-    alumerzo6: 1,
+    almuerzo6: 1,
 
     fecha7: new Date(),
     horaInicio7: "08:00",
     horaFinal7: "14:00",
-    alumerzo7: 1
+    almuerzo7: 1,
+
+    horas_ordinarias1: 0,
+    horas_ordinarias2: 0,
+    horas_ordinarias3: 0,
+    horas_ordinarias4: 0,
+    horas_ordinarias5: 0,
+    horas_ordinarias6: 0,
+    horas_ordinarias7: 0,
+
+    horas_extras1: 0,
+    horas_extras2: 0,
+    horas_extras3: 0,
+    horas_extras4: 0,
+    horas_extras5: 0,
+    horas_extras6: 0,
+    horas_extras7: 0,
+
   }
 
 
@@ -118,7 +135,7 @@ export default function Form_Persona() {
     const { name, value } = e.target;
     setDataForm({
       ...dataForm,
-      [name]: value
+      [name]: name.includes("almuerzo") ? Number.parseInt(value) : value
     })
     console.log(dataForm)
 
@@ -150,44 +167,16 @@ export default function Form_Persona() {
       const dia6 = new Date(yy, mm, dd + 5)
       const dia7 = new Date(yy, mm, dd + 6)
 
-      const horainicio1 = formatTime(new Date(yy, mm, dd, 8, 0))
-      const horainicio2 = formatTime(new Date(yy, mm, dd + 1, 8, 0))
-      const horainicio3 = formatTime(new Date(yy, mm, dd + 2, 0, 0))
-      const horainicio4 = formatTime(new Date(yy, mm, dd + 3, 8, 0))
-      const horainicio5 = formatTime(new Date(yy, mm, dd + 4, 8, 0))
-      const horainicio6 = formatTime(new Date(yy, mm, dd + 5, 8, 0))
-      const horainicio7 = formatTime(new Date(yy, mm, dd + 6, 8, 0))
 
-      const horafinal1 = formatTime(new Date(yy, mm, dd, 17, 0))
-      const horafinal2 = formatTime(new Date(yy, mm, dd + 1, 14, 0))
-      const horafinal3 = formatTime(new Date(yy, mm, dd + 2, 0, 0))
-      const horafinal4 = formatTime(new Date(yy, mm, dd + 3, 17, 0))
-      const horafinal5 = formatTime(new Date(yy, mm, dd + 4, 17, 0))
-      const horafinal6 = formatTime(new Date(yy, mm, dd + 5, 17, 0))
-      const horafinal7 = formatTime(new Date(yy, mm, dd + 6, 17, 0))
-
-
-      const newJornadaInicial = {
-
-        idempleado: 0,
-        idperiodopago: '',
-
-        asistencia1: "TRA",
-        asistencia2: "TRA",
-        asistencia3: "DES",
-        asistencia4: "TRA",
-        asistencia5: "TRA",
-        asistencia6: "TRA",
-        asistencia7: "TRA",
-
-        fecha1: dia1, horaInicio1: horainicio1, horaFinal1: horafinal1, alumerzo1: 1,
-        fecha2: dia2, horaInicio2: horainicio2, horaFinal2: horafinal2, alumerzo2: 1,
-        fecha3: dia3, horaInicio3: horainicio3, horaFinal3: horafinal3, alumerzo3: 1,
-        fecha4: dia4, horaInicio4: horainicio4, horaFinal4: horafinal4, alumerzo4: 1,
-        fecha5: dia5, horaInicio5: horainicio5, horaFinal5: horafinal5, alumerzo5: 1,
-        fecha6: dia6, horaInicio6: horainicio6, horaFinal6: horafinal6, alumerzo6: 1,
-        fecha7: dia7, horaInicio7: horainicio7, horaFinal7: horafinal7, alumerzo7: 1,
-
+      const newJornadaInicial: registro_pagos_interfase = {
+        ...dataForm,
+        fecha1: dia1,
+        fecha2: dia2,
+        fecha3: dia3,
+        fecha4: dia4,
+        fecha5: dia5,
+        fecha6: dia6,
+        fecha7: dia7,
       }
 
       setDataForm(newJornadaInicial)
@@ -212,17 +201,34 @@ export default function Form_Persona() {
 
 
 
+    const newDataForm: registro_pagos_interfase = {
+      ...dataForm,
+
+      idempleado: datosPersonales.idempleado,
+      idperiodopago: periodoPagoActivo!.idperiodopago,
 
 
-    const validateDataForm = { ...dataForm }
+      horas_ordinarias1: calcularDiferenciaEnHoras(dataForm.horaInicio1, dataForm.horaFinal1),
+      horas_ordinarias2: calcularDiferenciaEnHoras(dataForm.horaInicio2, dataForm.horaFinal2),
+      horas_ordinarias3: calcularDiferenciaEnHoras(dataForm.horaInicio3, dataForm.horaFinal3),
+      horas_ordinarias4: calcularDiferenciaEnHoras(dataForm.horaInicio4, dataForm.horaFinal4),
+      horas_ordinarias5: calcularDiferenciaEnHoras(dataForm.horaInicio5, dataForm.horaFinal5),
+      horas_ordinarias6: calcularDiferenciaEnHoras(dataForm.horaInicio6, dataForm.horaFinal6),
+      horas_ordinarias7: calcularDiferenciaEnHoras(dataForm.horaInicio7, dataForm.horaFinal7),
 
-    validateDataForm.idempleado = datosPersonales.idempleado
-    if (periodoPagoActivo! && periodoPagoActivo.idperiodopago!) {
-      validateDataForm.idperiodopago = periodoPagoActivo.idperiodopago
+      horas_extras1: 0,
+      horas_extras2: 0,
+      horas_extras3: 0,
+      horas_extras4: 0,
+      horas_extras5: 0,
+      horas_extras6: 0,
+      horas_extras7: 0,
     }
-    console.log(JSON.stringify(validateDataForm))
 
-    guardarDatos(validateDataForm)
+
+    console.log('newDataForm')
+    console.log(JSON.stringify(newDataForm))
+    guardarDatos(newDataForm)
 
     // }
   }
@@ -244,12 +250,82 @@ export default function Form_Persona() {
 
   //Defino mi funcion de retorno del modal 
   const handleClose = () => setOpenModal(false);
-  const handleResolve = (persona: Vista_Empleados) => {
-
+  const handleResolve = async (persona: Vista_Empleados) => {
 
     setDatosPersonales(persona)
 
-    // setDataForm({ ...dataForm, persona_idpersona: persona.idpersona })
+    const datosRegistroPago: RegistoPagos[] = await loadRegistroPagos(persona.idempleado, periodoPagoActivo!.idperiodopago)
+
+    if (datosRegistroPago.length > 0) {
+
+
+      const newDataForm: registro_pagos_interfase = {
+        idempleado: datosRegistroPago[0].empleado_idempleado,
+        idperiodopago: datosRegistroPago[0].periodopago_idperiodopago,
+
+        asistencia1: datosRegistroPago[0].idsiglaasistencia,
+        asistencia2: datosRegistroPago[1].idsiglaasistencia,
+        asistencia3: datosRegistroPago[2].idsiglaasistencia,
+        asistencia4: datosRegistroPago[3].idsiglaasistencia,
+        asistencia5: datosRegistroPago[4].idsiglaasistencia,
+        asistencia6: datosRegistroPago[5].idsiglaasistencia,
+        asistencia7: datosRegistroPago[6].idsiglaasistencia,
+
+        fecha1: datosRegistroPago[0].fecha,
+        fecha2: datosRegistroPago[1].fecha,
+        fecha3: datosRegistroPago[2].fecha,
+        fecha4: datosRegistroPago[3].fecha,
+        fecha5: datosRegistroPago[4].fecha,
+        fecha6: datosRegistroPago[5].fecha,
+        fecha7: datosRegistroPago[6].fecha,
+
+        horaInicio1: datosRegistroPago[0].hora_inicio,
+        horaInicio2: datosRegistroPago[1].hora_inicio,
+        horaInicio3: datosRegistroPago[2].hora_inicio,
+        horaInicio4: datosRegistroPago[3].hora_inicio,
+        horaInicio5: datosRegistroPago[4].hora_inicio,
+        horaInicio6: datosRegistroPago[5].hora_inicio,
+        horaInicio7: datosRegistroPago[6].hora_inicio,
+
+        horaFinal1: datosRegistroPago[0].hora_final,
+        horaFinal2: datosRegistroPago[1].hora_final,
+        horaFinal3: datosRegistroPago[2].hora_final,
+        horaFinal4: datosRegistroPago[3].hora_final,
+        horaFinal5: datosRegistroPago[4].hora_final,
+        horaFinal6: datosRegistroPago[5].hora_final,
+        horaFinal7: datosRegistroPago[6].hora_final,
+
+        almuerzo1: datosRegistroPago[0].horas_almuerzo,
+        almuerzo2: datosRegistroPago[1].horas_almuerzo,
+        almuerzo3: datosRegistroPago[2].horas_almuerzo,
+        almuerzo4: datosRegistroPago[3].horas_almuerzo,
+        almuerzo5: datosRegistroPago[4].horas_almuerzo,
+        almuerzo6: datosRegistroPago[5].horas_almuerzo,
+        almuerzo7: datosRegistroPago[6].horas_almuerzo,
+
+        horas_ordinarias1: datosRegistroPago[0].horas_ordinarias,
+        horas_ordinarias2: datosRegistroPago[1].horas_ordinarias,
+        horas_ordinarias3: datosRegistroPago[2].horas_ordinarias,
+        horas_ordinarias4: datosRegistroPago[3].horas_ordinarias,
+        horas_ordinarias5: datosRegistroPago[4].horas_ordinarias,
+        horas_ordinarias6: datosRegistroPago[5].horas_ordinarias,
+        horas_ordinarias7: datosRegistroPago[6].horas_ordinarias,
+
+        horas_extras1: datosRegistroPago[0].horas_extras,
+        horas_extras2: datosRegistroPago[1].horas_extras,
+        horas_extras3: datosRegistroPago[2].horas_extras,
+        horas_extras4: datosRegistroPago[3].horas_extras,
+        horas_extras5: datosRegistroPago[4].horas_extras,
+        horas_extras6: datosRegistroPago[5].horas_extras,
+        horas_extras7: datosRegistroPago[6].horas_extras,
+
+      }
+
+      setDataForm(newDataForm)
+    } else {
+      notificador.showToastError("No hay datos de este empleado para este periodo")
+      setDataForm(jornadaInicial)
+    }
     setOpenModal(false)
 
   }
@@ -261,9 +337,12 @@ export default function Form_Persona() {
     const diaSemana: string[] = [
       'Dom', 'Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab'
     ]
-    const dia = diaSemana[fecha.getDay()]
 
-    return `${dia}:(${formatDateDDMM(fecha)})`
+    const newFecha: Date = new Date(fecha)
+
+    const dia = diaSemana[newFecha.getDay()]
+
+    return `${dia}:(${formatDateDDMM(newFecha)})`
   }
 
 
@@ -342,8 +421,8 @@ export default function Form_Persona() {
         <div className="flex flex-col gap-0">
 
           {/* 1-VIERNES */}
-          <div className="grid grid-cols-5  gap-0">
-            <div className="flex flex-col  justify-center  border-black  border-l border-t  rounded-ss-xl">
+          <div className="grid grid-cols-[20%_15%_25%_25%_15%]  gap-0">
+            <div className=" flex flex-col  justify-center  border-black  border-l border-t  rounded-ss-xl">
               <p className=" mx-auto mt-auto pb-2 text-xs    md:text-sm">{getFechaLabel(dataForm.fecha1)} </p>
             </div>
             <div className="flex flex-col align-middle justify-center bg-blue-400 border-black   border-t  p-1">
@@ -383,20 +462,20 @@ export default function Form_Persona() {
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-t  border-r p-1   rounded-se-xl">
-              <Label htmlFor="alumerzo1" className="text-center block mb-0 text-sm font-medium text-gray-900">H Almuerzo</Label>
+              <Label htmlFor="almuerzo1" className="text-center block mb-0 text-sm font-medium text-gray-900">H Almuerzo</Label>
               <TextInput
                 onChange={handleChanges}
-                value={dataForm.alumerzo1}
-                name="alumerzo1"
+                value={dataForm.almuerzo1}
+                name="almuerzo1"
                 type="number"
                 placeholder="1"
                 sizing="sm"
               />
             </div>
-          </div>
 
-          {/* 2-SABADO */}
-          <div className="grid grid-cols-5  gap-0">
+
+            {/* 2-SABADO */}
+
             <div className="flex flex-col  justify-center  border-black  border-l  ">
               <p className=" mx-auto mt-auto pb-2 text-xs    md:text-sm">{getFechaLabel(dataForm.fecha2)}</p>
             </div>
@@ -440,17 +519,17 @@ export default function Form_Persona() {
 
               <TextInput
                 onChange={handleChanges}
-                value={dataForm.alumerzo2}
-                name="alumerzo2"
+                value={dataForm.almuerzo2}
+                name="almuerzo2"
                 type="number"
                 placeholder="1"
                 sizing="sm"
               />
             </div>
-          </div>
 
-          {/* 3-DOMINGO */}
-          <div className="grid grid-cols-5  gap-0">
+
+            {/* 3-DOMINGO */}
+
             <div className="flex flex-col  justify-center bg-red-600 text-white font-bold  border-black  border-l  ">
               <p className=" mx-auto mt-auto pb-2 text-xs    md:text-sm">{getFechaLabel(dataForm.fecha3)}</p>
             </div>
@@ -494,17 +573,17 @@ export default function Form_Persona() {
 
               <TextInput
                 onChange={handleChanges}
-                value={dataForm.alumerzo3}
-                name="alumerzo3"
+                value={dataForm.almuerzo3}
+                name="almuerzo3"
                 type="number"
                 placeholder="1"
                 sizing="sm"
               />
             </div>
-          </div>
 
-          {/* 4-LUNES */}
-          <div className="grid grid-cols-5  gap-0">
+
+            {/* 4-LUNES */}
+
             <div className="flex flex-col  justify-center  border-black  border-l  ">
               <p className=" mx-auto mt-auto pb-2 text-xs    md:text-sm">{getFechaLabel(dataForm.fecha4)}</p>
             </div>
@@ -548,17 +627,17 @@ export default function Form_Persona() {
 
               <TextInput
                 onChange={handleChanges}
-                value={dataForm.alumerzo4}
-                name="alumerzo4"
+                value={dataForm.almuerzo4}
+                name="almuerzo4"
                 type="number"
                 placeholder="1"
                 sizing="sm"
               />
             </div>
-          </div>
 
-          {/* 5-MARTES */}
-          <div className="grid grid-cols-5  gap-0">
+
+            {/* 5-MARTES */}
+
             <div className="flex flex-col  justify-center  border-black  border-l  ">
               <p className=" mx-auto mt-auto pb-2 text-xs    md:text-sm">{getFechaLabel(dataForm.fecha5)}</p>
             </div>
@@ -602,17 +681,17 @@ export default function Form_Persona() {
 
               <TextInput
                 onChange={handleChanges}
-                value={dataForm.alumerzo5}
-                name="alumerzo5"
+                value={dataForm.almuerzo5}
+                name="almuerzo5"
                 type="number"
                 placeholder="1"
                 sizing="sm"
               />
             </div>
-          </div>
 
-          {/* 6-MIERCOLES */}
-          <div className="grid grid-cols-5  gap-0">
+
+            {/* 6-MIERCOLES */}
+
             <div className="flex flex-col  justify-center  border-black  border-l  ">
               <p className=" mx-auto mt-auto pb-2 text-xs    md:text-sm">{getFechaLabel(dataForm.fecha6)}</p>
             </div>
@@ -656,17 +735,17 @@ export default function Form_Persona() {
 
               <TextInput
                 onChange={handleChanges}
-                value={dataForm.alumerzo6}
-                name="alumerzo6"
+                value={dataForm.almuerzo6}
+                name="almuerzo6"
                 type="number"
                 placeholder="1"
                 sizing="sm"
               />
             </div>
-          </div>
 
-          {/* 7-JUEVES */}
-          <div className="grid grid-cols-5  gap-0">
+
+            {/* 7-JUEVES */}
+
             <div className="flex flex-col  justify-center  border-black  border-l border-b  rounded-es-xl ">
               <p className=" mx-auto mt-auto pb-2 text-xs    md:text-sm">{getFechaLabel(dataForm.fecha7)}</p>
             </div>            <div className="flex flex-col align-middle justify-center bg-blue-400 border-black    border-b p-1">
@@ -705,8 +784,8 @@ export default function Form_Persona() {
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black    border-b border-r p-1   rounded-ee-xl">
               <TextInput
                 onChange={handleChanges}
-                value={dataForm.alumerzo7}
-                name="alumerzo7"
+                value={dataForm.almuerzo7}
+                name="almuerzo7"
                 type="number"
                 placeholder="1"
                 sizing="sm"

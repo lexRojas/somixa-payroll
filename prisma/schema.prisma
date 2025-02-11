@@ -279,16 +279,17 @@ model ConsecutivoEmpleado {
 }
 
 model RegistoPagos {
-  idregistropagos     BigInt   @id @default(autoincrement())
-  fecha               DateTime?
-  hora_final          DateTime?
-  hora_inicio         DateTime?
+  idregistropagos     Int   @id @default(autoincrement())
+  fecha               DateTime
+  hora_final          String  @db.VarChar(5)
+  hora_inicio         String  @db.VarChar(5)
   horas_extras        Float
   horas_ordinarias    Float
-  idsiglaasistencia   String?  @db.VarChar(3)
+  horas_almuerzo      Int @default(1)
+  idsiglaasistencia   String  @db.VarChar(3)
   tipo_pago           String?  @db.VarChar(3)
   empleado_idempleado Int
-  periodopago_idperiodopago String @db.VarChar(255)
+  periodopago_idperiodopago String @db.VarChar(7)
 
 }
 

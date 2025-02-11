@@ -85,17 +85,21 @@ export function convertirAHoraCompleta(fecha: Date, hora_: string) {
 }
 
 export function calcularDiferenciaEnHoras(
-  fechaInicio: Date,
-  fechaFin: Date,
+  hora_inicio: string,
+  hora_final: string,
 ): number {
-  const diferenciaEnMilisegundos: number =
-    fechaFin.getTime() - fechaInicio.getTime(); // Diferencia en milisegundos
+  const [hh_inicio, mm_inicio] = hora_inicio.split(":"); // Separa la hora y los minutos
+  const [hh_final, mm_final] = hora_final.split(":"); // Separa la hora y los minutos
 
-  console.log(fechaFin);
-  console.log(fechaInicio);
+  const hh_inicio_num = Number.parseInt(hh_inicio);
+  const mm_inicio_num = Number.parseInt(mm_inicio);
 
-  // Convertir la diferencia de milisegundos a horas (milisegundos / 1000 = segundos, / 60 = minutos, / 60 = horas)
-  const diferenciaEnHoras = diferenciaEnMilisegundos / (1000 * 60 * 60);
+  const hh_final_num = Number.parseInt(hh_final);
+  const mm_final_num = Number.parseInt(mm_final);
 
-  return diferenciaEnHoras;
+  const resultado =
+    (hh_final_num * 60 + mm_final_num - (hh_inicio_num * 60 + mm_inicio_num)) /
+    60;
+
+  return resultado;
 }
