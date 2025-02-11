@@ -36,7 +36,6 @@ export function MenuBar() {
                                 <li className="my-1"><a href="/catalogos/personas">Personas</a></li>
                                 <hr></hr>
                                 <li className="my-1"><a href="#">Ausencias</a></li>
-                                <li className="my-1"><a href="#">Deduciones</a></li>
                                 <li className="my-1"><a href="#">Nacionalidades</a></li>
                                 <li className="my-1"><a href="#">Estados Civiles</a></li>
                                 <hr></hr>
@@ -49,6 +48,7 @@ export function MenuBar() {
                             <ul className="">
                                 <li className="my-1"><a href="/procesos/empleados">Contratar Empleados</a></li>
                                 <li className="my-1"><a href="#">Fijas periodo planillas</a></li>
+                                <li className="my-1"><a href="/procesos/deducciones">Registrar Deducciones</a></li>
                                 <li className="my-1"><a href="#">Aplicar Planillas</a></li>
                                 <li className="my-1"><a href="#">....</a></li>
                             </ul>

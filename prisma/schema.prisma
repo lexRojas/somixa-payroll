@@ -294,7 +294,7 @@ model RegistoPagos {
 }
 
 model DeduccionesParticulares {
-  iddeduccionesgenerales Int  @id @default(autoincrement())
+  iddeduccionesparticulares Int  @id @default(autoincrement())
   monto Float
   descripcion String
   empleado_idempleado Int?

@@ -18,7 +18,7 @@ import { loadPeriodoPagoActivo } from "@/controller/periodo_pago";
 import { calcularDiferenciaEnHoras, formatDateDDMM } from "@/scripts/tools";
 import '@/app/(home)/procesos/planilla/planilla.css'
 import { loadAsistencia } from "@/controller/asistencia";
-import ModalPersonasContratadas from "@/components/ModalPersonasContratadas";
+import ModalEmpleados from "@/components/ModalEmpleados";
 import { registro_pagos_interfase, Vista_Empleados } from "@/modelos/modelos";
 import { guardarRegistroPagos, loadRegistroPagos } from "@/controller/registro_pagos";
 
@@ -868,7 +868,7 @@ export default function Form_Persona() {
 
 
 
-      {openModal && <ModalPersonasContratadas
+      {openModal && <ModalEmpleados
         onClose={handleClose}
         resolveSelection={handleResolve}
         show={openModal}

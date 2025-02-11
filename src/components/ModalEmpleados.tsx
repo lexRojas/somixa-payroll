@@ -11,7 +11,7 @@ type ModalPersonasProps = {
 };
 
 
-function ModalPersonasContratadas(props: ModalPersonasProps) {
+function ModalEmpleados(props: ModalPersonasProps) {
 
     const { onClose, resolveSelection, show } = props
 
@@ -133,4 +133,4 @@ function ModalPersonasContratadas(props: ModalPersonasProps) {
 
     )
 }
-export default ModalPersonasContratadas
+export default ModalEmpleados

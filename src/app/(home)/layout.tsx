@@ -7,7 +7,7 @@ import "@/app/globals.css";
 import "@/app/Text.css"
 
 import Footer from "@/components/Footer";
-import { MenuBar } from "@/components/menu";
+import { MenuBar } from "@/components/Menu";
 
 
 
