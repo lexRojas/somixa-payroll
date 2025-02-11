@@ -40,29 +40,29 @@ export default function Form_Persona() {
   //Defino campos para validacion y mensajes de error
   const blankForm = {}
 
-  const [dataTable, setDataTable] = useState<DeduccionesParticulares[]>([])
+  // const [dataTable, setDataTable] = useState<DeduccionesParticulares[]>([])
 
 
   //Defino mi variable de estado 
-  const [dataForm, setDataForm] = useState(blankForm)
+  // const [dataForm, setDataForm] = useState(blankForm)
 
   const [loadingInfo, setLoadingInfo] = useState(false)
   const [periodoPagoActivo, setPeriodoPagoActivo] = useState<PeriodoPago>()
-  const [validacion_OK, setValidacion] = useState(false)
+  // const [validacion_OK, setValidacion] = useState(false)
   const [openModal, setOpenModal] = useState(false);
 
 
 
   //Defino mi manejador de cambios 
-  const handleChanges = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setDataForm((prevState) => ({
-      ...prevState,
-      [name]: value
-    }))
+  // const handleChanges = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  //   const { name, value } = e.target;
+  //   setDataForm((prevState) => ({
+  //     ...prevState,
+  //     [name]: value
+  //   }))
 
 
-  }
+  // }
 
 
 
@@ -77,7 +77,7 @@ export default function Form_Persona() {
 
       const periodoPagoActivo: PeriodoPago = await loadPeriodoPagoActivo()
 
-      setDataForm(blankForm)
+      // setDataForm(blankForm)
       setPeriodoPagoActivo(periodoPagoActivo)
       setLoadingInfo(false)
 
@@ -100,29 +100,29 @@ export default function Form_Persona() {
 
   }
 
-  const guardarDatos = async (registro: registro_pagos_interfase) => {
-    const response = await guardarRegistroPagos(registro)
+  // const guardarDatos = async (registro: registro_pagos_interfase) => {
+  //   const response = await guardarRegistroPagos(registro)
 
-    if (response == CRUD_Type.OK) {
-      notificador.showToastSucces('Empleado creado con exito! ')
-    } else {
+  //   if (response == CRUD_Type.OK) {
+  //     notificador.showToastSucces('Empleado creado con exito! ')
+  //   } else {
 
-      if (response == CRUD_Type.DUPLICATE) {
-        notificador.showToastError('Empleado duplicado!! intente otro... ')
-      } else {
-        notificador.showToastError('No fue posible crear el empleado, posiblemente esta')
-      }
-    }
-  }
+  //     if (response == CRUD_Type.DUPLICATE) {
+  //       notificador.showToastError('Empleado duplicado!! intente otro... ')
+  //     } else {
+  //       notificador.showToastError('No fue posible crear el empleado, posiblemente esta')
+  //     }
+  //   }
+  // }
 
   //Defino mi funcion de retorno del modal 
   const handleClose = () => setOpenModal(false);
-  const handleResolve = async (persona: Vista_Empleados) => {
+  // const handleResolve = async (persona: Vista_Empleados) => {
 
 
 
 
-  }
+  // }
 
 
 

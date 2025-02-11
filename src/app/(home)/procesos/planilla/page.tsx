@@ -201,32 +201,8 @@ export default function Form_Persona() {
 
       const fechaEvento = new Date(periodoPagoActivo.fechainicio!);
 
-      // Obtener el día, mes y año
-      const dd = fechaEvento.getUTCDate();
-      const mm = fechaEvento.getMonth(); // Los meses comienzan en 0
-      const yy = fechaEvento.getFullYear();
+      fijarJornadaInicial(fechaEvento, 0, periodoPagoActivo.idperiodopago)
 
-      const dia1 = new Date(yy, mm, dd)
-      const dia2 = new Date(yy, mm, dd + 1)
-      const dia3 = new Date(yy, mm, dd + 2)
-      const dia4 = new Date(yy, mm, dd + 3)
-      const dia5 = new Date(yy, mm, dd + 4)
-      const dia6 = new Date(yy, mm, dd + 5)
-      const dia7 = new Date(yy, mm, dd + 6)
-
-
-      const newJornadaInicial: registro_pagos_interfase = {
-        ...dataForm,
-        fecha1: dia1,
-        fecha2: dia2,
-        fecha3: dia3,
-        fecha4: dia4,
-        fecha5: dia5,
-        fecha6: dia6,
-        fecha7: dia7,
-      }
-
-      setDataForm(newJornadaInicial)
       setAsistencia(asistencia)
       setPeriodoPagoActivo(periodoPagoActivo)
       setLoadingInfo(false)
@@ -376,7 +352,13 @@ export default function Form_Persona() {
       setDataForm(newDataForm)
     } else {
       notificador.showToastError("No hay datos de este empleado para este periodo")
-      setDataForm(jornadaInicial)
+
+
+      const fechaInicio:Date = new Date(periodoPagoActivo!.fechainicio!)
+
+
+      fijarJornadaInicial(fechaInicio, persona.idempleado, periodoPagoActivo!.idperiodopago)
+
     }
     setOpenModal(false)
 
@@ -405,6 +387,40 @@ export default function Form_Persona() {
     return hhFinal < hhInicio
   }
 
+
+  const fijarJornadaInicial = (fecha: Date, idempleado: number, idperiodopago: string) => {
+
+    // Obtener el día, mes y año
+    const dd = fecha.getUTCDate();
+    const mm = fecha.getMonth(); // Los meses comienzan en 0
+    const yy = fecha.getFullYear();
+
+    const dia1 = new Date(yy, mm, dd)
+    const dia2 = new Date(yy, mm, dd + 1)
+    const dia3 = new Date(yy, mm, dd + 2)
+    const dia4 = new Date(yy, mm, dd + 3)
+    const dia5 = new Date(yy, mm, dd + 4)
+    const dia6 = new Date(yy, mm, dd + 5)
+    const dia7 = new Date(yy, mm, dd + 6)
+
+
+    const newJornadaInicial: registro_pagos_interfase = {
+      ...dataForm,
+
+      idempleado: idempleado,
+      idperiodopago: idperiodopago,
+
+      fecha1: dia1,
+      fecha2: dia2,
+      fecha3: dia3,
+      fecha4: dia4,
+      fecha5: dia5,
+      fecha6: dia6,
+      fecha7: dia7,
+    }
+
+    setDataForm(newJornadaInicial)
+  }
 
   //Diseño de pagina 
   return (
