@@ -123,6 +123,9 @@ export default function Form_Persona() {
   const [loadingInfo, setLoadingInfo] = useState(false)
   const [asistencia, setAsistencia] = useState<Asistencia[]>([])
   const [periodoPagoActivo, setPeriodoPagoActivo] = useState<PeriodoPago>()
+  const [errorStr, setError] = useState('')
+  const [validacion_OK, setValidacion] = useState(false)
+
 
 
 
@@ -133,13 +136,57 @@ export default function Form_Persona() {
   //Defino mi manejador de cambios 
   const handleChanges = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setDataForm({
-      ...dataForm,
+    setDataForm((prevState) => ({
+      ...prevState,
       [name]: name.includes("almuerzo") ? Number.parseInt(value) : value
-    })
-    console.log(dataForm)
+    }))
+
+    const flagError11 = (name == 'horainicio1' && value && dataForm.horaFinal1) ? errorHoras(value, dataForm.horaFinal1) : false
+    const flagError12 = (name == 'horainicio2' && value && dataForm.horaFinal2) ? errorHoras(value, dataForm.horaFinal2) : false
+    const flagError13 = (name == 'horainicio3' && value && dataForm.horaFinal3) ? errorHoras(value, dataForm.horaFinal3) : false
+    const flagError14 = (name == 'horainicio4' && value && dataForm.horaFinal4) ? errorHoras(value, dataForm.horaFinal4) : false
+    const flagError15 = (name == 'horainicio5' && value && dataForm.horaFinal5) ? errorHoras(value, dataForm.horaFinal5) : false
+    const flagError16 = (name == 'horainicio6' && value && dataForm.horaFinal6) ? errorHoras(value, dataForm.horaFinal6) : false
+    const flagError17 = (name == 'horainicio7' && value && dataForm.horaFinal7) ? errorHoras(value, dataForm.horaFinal7) : false
+
+    const flagError21 = (name == 'horaFinal1' && value && dataForm.horaInicio1) ? errorHoras(dataForm.horaInicio1, value) : false
+    const flagError22 = (name == 'horaFinal2' && value && dataForm.horaInicio2) ? errorHoras(dataForm.horaInicio2, value) : false
+    const flagError23 = (name == 'horaFinal3' && value && dataForm.horaInicio3) ? errorHoras(dataForm.horaInicio3, value) : false
+    const flagError24 = (name == 'horaFinal4' && value && dataForm.horaInicio4) ? errorHoras(dataForm.horaInicio4, value) : false
+    const flagError25 = (name == 'horaFinal5' && value && dataForm.horaInicio5) ? errorHoras(dataForm.horaInicio5, value) : false
+    const flagError26 = (name == 'horaFinal6' && value && dataForm.horaInicio6) ? errorHoras(dataForm.horaInicio6, value) : false
+    const flagError27 = (name == 'horaFinal7' && value && dataForm.horaInicio7) ? errorHoras(dataForm.horaInicio7, value) : false
+
+    const erroresFlag = flagError11 ||
+      flagError12 ||
+      flagError13 ||
+      flagError14 ||
+      flagError15 ||
+      flagError16 ||
+      flagError17 ||
+      flagError21 ||
+      flagError22 ||
+      flagError23 ||
+      flagError24 ||
+      flagError25 ||
+      flagError26 ||
+      flagError27
+
+    console.log(erroresFlag)
+
+    if (erroresFlag) {
+      setError('La hora inicial debe ser menor que la hora final')
+      setValidacion(false)
+    } else {
+      setError('')
+      setValidacion(true)
+    }
 
   }
+
+
+
+
 
   //Cargo los catalogos necesarios 
   useEffect(() => {
@@ -201,36 +248,41 @@ export default function Form_Persona() {
 
 
 
-    const newDataForm: registro_pagos_interfase = {
-      ...dataForm,
-
-      idempleado: datosPersonales.idempleado,
-      idperiodopago: periodoPagoActivo!.idperiodopago,
-
-
-      horas_ordinarias1: calcularDiferenciaEnHoras(dataForm.horaInicio1, dataForm.horaFinal1),
-      horas_ordinarias2: calcularDiferenciaEnHoras(dataForm.horaInicio2, dataForm.horaFinal2),
-      horas_ordinarias3: calcularDiferenciaEnHoras(dataForm.horaInicio3, dataForm.horaFinal3),
-      horas_ordinarias4: calcularDiferenciaEnHoras(dataForm.horaInicio4, dataForm.horaFinal4),
-      horas_ordinarias5: calcularDiferenciaEnHoras(dataForm.horaInicio5, dataForm.horaFinal5),
-      horas_ordinarias6: calcularDiferenciaEnHoras(dataForm.horaInicio6, dataForm.horaFinal6),
-      horas_ordinarias7: calcularDiferenciaEnHoras(dataForm.horaInicio7, dataForm.horaFinal7),
-
-      horas_extras1: 0,
-      horas_extras2: 0,
-      horas_extras3: 0,
-      horas_extras4: 0,
-      horas_extras5: 0,
-      horas_extras6: 0,
-      horas_extras7: 0,
+    if (dataForm.idempleado == 0) {
+      setValidacion(false)
+      notificador.showToastError("No se puede generar planilla sin un empleado definido")
     }
 
 
-    console.log('newDataForm')
-    console.log(JSON.stringify(newDataForm))
-    guardarDatos(newDataForm)
+    if (validacion_OK) {
 
-    // }
+      const newDataForm: registro_pagos_interfase = {
+        ...dataForm,
+
+        idempleado: datosPersonales.idempleado,
+        idperiodopago: periodoPagoActivo!.idperiodopago,
+
+
+        horas_ordinarias1: calcularDiferenciaEnHoras(dataForm.horaInicio1, dataForm.horaFinal1),
+        horas_ordinarias2: calcularDiferenciaEnHoras(dataForm.horaInicio2, dataForm.horaFinal2),
+        horas_ordinarias3: calcularDiferenciaEnHoras(dataForm.horaInicio3, dataForm.horaFinal3),
+        horas_ordinarias4: calcularDiferenciaEnHoras(dataForm.horaInicio4, dataForm.horaFinal4),
+        horas_ordinarias5: calcularDiferenciaEnHoras(dataForm.horaInicio5, dataForm.horaFinal5),
+        horas_ordinarias6: calcularDiferenciaEnHoras(dataForm.horaInicio6, dataForm.horaFinal6),
+        horas_ordinarias7: calcularDiferenciaEnHoras(dataForm.horaInicio7, dataForm.horaFinal7),
+
+        horas_extras1: 0,
+        horas_extras2: 0,
+        horas_extras3: 0,
+        horas_extras4: 0,
+        horas_extras5: 0,
+        horas_extras6: 0,
+        horas_extras7: 0,
+      }
+      guardarDatos(newDataForm)
+    } else {
+      notificador.showToastError("Existen dados pendientes o valores incorrectos")
+    }
   }
 
   const guardarDatos = async (registro: registro_pagos_interfase) => {
@@ -345,6 +397,14 @@ export default function Form_Persona() {
     return `${dia}:(${formatDateDDMM(newFecha)})`
   }
 
+  const errorHoras = (horaInicio: string, horaFinal: string): boolean => {
+
+    const hhInicio = new Date(`1970-01-01T${horaInicio}:00`);
+    const hhFinal = new Date(`1970-01-01T${horaFinal}:00`);
+
+    return hhFinal < hhInicio
+  }
+
 
   //Diseño de pagina 
   return (
@@ -417,7 +477,9 @@ export default function Form_Persona() {
 
         <HR className="my-3 bg-black" />
 
-
+        <div className="flex justify-center p-1 font-thin text-red-800 text-sm">
+          {errorStr && <p>{errorStr} </p>}
+        </div>
         <div className="flex flex-col gap-0">
 
           {/* 1-VIERNES */}
