@@ -119,7 +119,9 @@ function ModalPersonas(props: ModalPersonasProps) {
                             >
                                 <Table.Cell>{value.idpersona}</Table.Cell>
                                 <Table.Cell>{value.nombre_completo}</Table.Cell>
-                                <Table.Cell onClick={() => resolveSelection(value)} className="flex justify-center cursor-pointer"> <Image src={check} alt="check" width={20} /> </Table.Cell>
+                                <Table.Cell onClick={() => resolveSelection(value)} className="flex justify-center cursor-pointer">
+                                     <Image src={check} alt="check" width={20} /> 
+                                </Table.Cell>
                             </Table.Row>
                         ))}
 

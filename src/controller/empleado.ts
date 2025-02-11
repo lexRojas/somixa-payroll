@@ -14,6 +14,7 @@ export const guardarEmpleado = async (
       body: JSON.stringify(empleado),
     });
 
+    console.log(JSON.stringify(empleado));
     if (response.ok) {
       return CRUD_Type.OK;
     } else {

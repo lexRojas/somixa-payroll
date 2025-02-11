@@ -41,7 +41,9 @@ export async function POST(req: Request) {
       unidad_pago,
       terminacion_idterminacion,
     } = body;
-    console.log(body);
+
+    const nForma_Pago = Number.parseInt(forma_de_pago.toString());
+    const nUnidad_Pago = Number.parseInt(unidad_pago.toString());
 
     const empleado = await prisma.empleado.create({
       data: {
@@ -54,7 +56,7 @@ export async function POST(req: Request) {
         fecha_ingreso,
         fecha_salida: null,
         fecha_salida_esperada,
-        forma_de_pago,
+        forma_de_pago: nForma_Pago,
         funcion: null,
         numero_transaccion: null,
         salario,
@@ -66,7 +68,7 @@ export async function POST(req: Request) {
         proyecto_presupuesto,
         puesto_idpuesto,
         terminacion_idterminacion,
-        unidad_pago,
+        unidad_pago: nUnidad_Pago,
       },
     });
 

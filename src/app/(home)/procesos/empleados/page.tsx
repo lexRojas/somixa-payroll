@@ -62,6 +62,7 @@ export default function Form_Persona() {
 
   //Defino campos para validacion y mensajes de error
   interface ValidationErrors {
+    persona: string | undefined;
     salario: string | undefined;
     cuenta_bancaria: string | undefined;
     fecha_ingreso: string | undefined;
@@ -84,6 +85,7 @@ export default function Form_Persona() {
 
 
   const [dataValidation, setDataValidation] = useState<ValidationErrors>({
+    persona: undefined,
     salario: undefined,
     cuenta_bancaria: undefined,
     fecha_ingreso: undefined,
@@ -150,7 +152,9 @@ export default function Form_Persona() {
   // Guardar los datos 
   const validarDatos = () => {
 
+    let hayErrores = false
     const errors: ValidationErrors = {
+      persona: persona.idpersona == 0 ? 'Id persona sin datos' : undefined,
       salario: dataForm.salario <= 0 ? 'Salario no puede ser cero' : undefined,
       cuenta_bancaria: dataForm.cuenta_bancaria.length == 0 ? 'La cuenta no puede quedar vacia' : undefined,
       fecha_ingreso: undefined,
@@ -163,39 +167,47 @@ export default function Form_Persona() {
       errors.cuenta_bancaria != undefined ||
       errors.fecha_salida_esperada != undefined) {
       notificador.showToastError('Hay campos pendientes de corregir')
+      hayErrores = true
     }
 
-
-    const newData: Empleado = {
-      activo: true,
-      codigo_empleado: consecutivo.toString(),
-      cuenta_bancaria: dataForm.cuenta_bancaria,
-      desempeno: "0",
-      fecha_ingreso: convertDateFrom(dataForm.fecha_ingreso),
-      fecha_salida_esperada: convertDateFrom(dataForm.fecha_salida_esperada),
-      forma_de_pago: dataForm.forma_de_pago,
-      salario: Number.parseFloat(dataForm.salario.toString()),
-      tipo_contrato: dataForm.tipo_contrato,
-      banco_idbanco: Number.parseInt(select_banco.current!.value),
-      persona_idpersona: dataForm.persona_idpersona,
-      poliza_numero_poliza: select_poliza.current!.value,
-      proyecto_presupuesto: Number.parseInt(select_proyecto.current!.value),
-      puesto_idpuesto: Number.parseInt(select_puesto.current!.value),
-      terminacion_idterminacion: null,
-      unidad_pago: dataForm.unidad_pago,
-      idempleado: 0,
-      fecha_exclusion: null,
-      fecha_inclusion: null,
-      fecha_salida: null,
-      funcion: null,
-      numero_transaccion: null,
-      tipo_cuenta: null
+    if (persona.idpersona == 0) {
+      notificador.showToastError('No se puede contratar, sin definir quien es la persona')
+      hayErrores = true
     }
 
+    if (!hayErrores) {
 
-    guardarDatos(newData)
+
+      const newData: Empleado = {
+        activo: true,
+        codigo_empleado: consecutivo.toString(),
+        cuenta_bancaria: dataForm.cuenta_bancaria,
+        desempeno: "0",
+        fecha_ingreso: convertDateFrom(dataForm.fecha_ingreso),
+        fecha_salida_esperada: convertDateFrom(dataForm.fecha_salida_esperada),
+        forma_de_pago: dataForm.forma_de_pago,
+        salario: Number.parseFloat(dataForm.salario.toString()),
+        tipo_contrato: dataForm.tipo_contrato,
+        banco_idbanco: Number.parseInt(select_banco.current!.value),
+        persona_idpersona: dataForm.persona_idpersona,
+        poliza_numero_poliza: select_poliza.current!.value,
+        proyecto_presupuesto: Number.parseInt(select_proyecto.current!.value),
+        puesto_idpuesto: Number.parseInt(select_puesto.current!.value),
+        terminacion_idterminacion: null,
+        unidad_pago: dataForm.unidad_pago,
+        idempleado: 0,
+        fecha_exclusion: null,
+        fecha_inclusion: null,
+        fecha_salida: null,
+        funcion: null,
+        numero_transaccion: null,
+        tipo_cuenta: null
+      }
 
 
+      guardarDatos(newData)
+
+    }
   }
 
   const guardarDatos = async (empleado: Empleado) => {
@@ -218,7 +230,7 @@ export default function Form_Persona() {
       if (response == CRUD_Type.DUPLICATE) {
         notificador.showToastError('Empleado duplicado!! intente otro... ')
       } else {
-        notificador.showToastError('No fue posible crear el empleado, posiblemente esta')
+        notificador.showToastError('No fue posible crear el empleado')
       }
     }
   }
@@ -274,6 +286,8 @@ export default function Form_Persona() {
                   name="idpersona"
                   type="text"
                   disabled
+                  color={dataValidation.persona ? 'failure' : undefined}
+                  helperText={dataValidation.persona}
 
                 />
               </div>

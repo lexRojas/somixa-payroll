@@ -1,0 +1,46 @@
+.custom-select {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+/* select {
+  font-size: x-small;
+  width: 4rem;
+  border-radius: 10px;
+  align-self: self-end;
+  margin: auto;
+  padding: 0;
+
+  -webkit-appearance: none; 
+  -moz-appearance: none; 
+  appearance: none; 
+} */
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding: 5px 1px 5px 5px; /* Espaciado interno */
+  border: 1px solid #ccc;
+  background-color: #fff;
+  position: relative;
+  width: minmax(4rem, 6rem);
+  font-size: x-small;
+  border-radius: 10px;
+  align-self: self-end;
+  margin: auto;
+}
+
+option {
+  padding-right: 5px;
+}
+select::after {
+  content: "\2193"; /* Unicode para la flecha hacia abajo */
+  font-size: 10px; /* Ajusta el tamaño de la flecha */
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%); /* Centra la flecha verticalmente */
+  pointer-events: none; /* Asegura que la flecha no interfiera con la selección */
+}

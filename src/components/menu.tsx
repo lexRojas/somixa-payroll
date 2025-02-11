@@ -3,8 +3,20 @@
 import { Button, MegaMenu, Navbar } from "flowbite-react";
 import Image from "next/image";
 import logo from "@/../public/images/logo.png"
+import { useRouter } from "next/navigation";
+
+
+
 
 export function MenuBar() {
+
+    const navegate = useRouter()
+
+    const openPlanilla = () => {
+        navegate.push("/procesos/planilla")
+    }
+
+
     return (
 
         <div>
@@ -14,7 +26,7 @@ export function MenuBar() {
                     <span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white">Planillas SOMIXA</span>
                 </Navbar.Brand>
                 <div className="flex md:order-2">
-                    <Button>Ingresar Pagos</Button>
+                    <Button onClick={openPlanilla}>Ingresar Planilla</Button>
                     <Navbar.Toggle />
                 </div>
                 <Navbar.Collapse>

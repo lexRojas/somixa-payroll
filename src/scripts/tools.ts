@@ -43,3 +43,59 @@ export function convertDateFrom(fecha: string): Date {
   const mi_fecha = new Date(fecha);
   return mi_fecha;
 }
+
+export function formatDateDDMM(date: Date): string {
+  const day = date.getDate().toString().padStart(2, "0"); // Asegura que el día tiene dos dígitos
+  const monthNames = [
+    "Ene",
+    "Feb",
+    "Mar",
+    "Abr",
+    "May",
+    "Jun",
+    "Jul",
+    "Ago",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dic",
+  ];
+  const month = monthNames[date.getMonth()]; // Obtiene el nombre del mes
+
+  return `${day}-${month}`;
+}
+
+export function formatTime(date: Date) {
+  const hours = String(date.getHours()).padStart(2, "0"); // Asegura que tenga 2 dígitos
+  const minutes = String(date.getMinutes()).padStart(2, "0"); // Asegura que tenga 2 dígitos
+  return `${hours}:${minutes}`;
+}
+
+export function convertirAHoraCompleta(fecha: Date, hora_: string) {
+  const [hora, min] = hora_.split(":"); // Separa la hora y los minutos
+
+  const año = fecha.getUTCFullYear(); // Año UTC
+  const mes = fecha.getUTCMonth(); // Mes UTC (0-11)
+  const dia = fecha.getUTCDate(); // Día UTC
+  const horas = Number.parseInt(hora); // Hora (14:00)
+  const minutos = Number.parseInt(min); // Minutos (30)
+
+  const nueva_fecha = new Date(año, mes, dia, horas, minutos);
+  return new Date(nueva_fecha);
+}
+
+export function calcularDiferenciaEnHoras(
+  fechaInicio: Date,
+  fechaFin: Date,
+): number {
+  const diferenciaEnMilisegundos: number =
+    fechaFin.getTime() - fechaInicio.getTime(); // Diferencia en milisegundos
+
+  console.log(fechaFin);
+  console.log(fechaInicio);
+
+  // Convertir la diferencia de milisegundos a horas (milisegundos / 1000 = segundos, / 60 = minutos, / 60 = horas)
+  const diferenciaEnHoras = diferenciaEnMilisegundos / (1000 * 60 * 60);
+
+  return diferenciaEnHoras;
+}

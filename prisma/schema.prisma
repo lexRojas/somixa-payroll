@@ -49,6 +49,8 @@ model DeduccionesGenerales {
   valor                  Float
 }
 
+
+
 model DiasSemana {
   id    Int    @id
   name  String?
@@ -90,6 +92,8 @@ model PeriodoPago {
   fechainicio      DateTime?
 
   LibroSalarios LibroSalarios[]
+
+  DeduccionesParticulares DeduccionesParticulares[]
 }
 
 model Poliza {
@@ -228,6 +232,8 @@ model Empleado {
   terminacion      Terminacion? @ignore @relation(fields: [terminacion_idterminacion], references: [idterminacion])
 
   LibroSalarios LibroSalarios[]
+
+  DeduccionesParticulares DeduccionesParticulares[]
 }
 
 model LibroSalarios {
@@ -270,4 +276,31 @@ model Usuario {
 model ConsecutivoEmpleado {
   id       Int      @id @default(autoincrement())
   codigo   Int
+}
+
+model RegistoPagos {
+  idregistropagos     BigInt   @id @default(autoincrement())
+  fecha               DateTime?
+  hora_final          DateTime?
+  hora_inicio         DateTime?
+  horas_extras        Float
+  horas_ordinarias    Float
+  idsiglaasistencia   String?  @db.VarChar(3)
+  tipo_pago           String?  @db.VarChar(3)
+  empleado_idempleado Int
+  periodopago_idperiodopago String @db.VarChar(255)
+
+}
+
+model DeduccionesParticulares {
+  iddeduccionesgenerales Int  @id @default(autoincrement())
+  monto Float
+  descripcion String
+  empleado_idempleado Int?
+  periodopago_idperiodopago String?
+  
+  // Relaciones
+  empleado         Empleado? @ignore  @relation(fields: [empleado_idempleado], references: [idempleado])
+  periodopago      PeriodoPago? @ignore @relation(fields: [periodopago_idperiodopago], references: [idperiodopago])
+
 }
