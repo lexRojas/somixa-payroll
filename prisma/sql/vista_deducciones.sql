@@ -10,4 +10,4 @@ select
 from planillas.Empleado emp 
 inner join planillas.Persona per on emp.persona_idpersona = per.idpersona   
 inner join planillas.DeduccionesParticulares dp  on emp.idempleado = dp.empleado_idempleado 
-where per.condicion ="Contratado"
+where per.condicion ="Contratado" and dp.periodopago_idperiodopago LIKE ?

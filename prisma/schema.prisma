@@ -303,5 +303,6 @@ model DeduccionesParticulares {
   // Relaciones
   empleado         Empleado? @ignore  @relation(fields: [empleado_idempleado], references: [idempleado])
   periodopago      PeriodoPago? @ignore @relation(fields: [periodopago_idperiodopago], references: [idperiodopago])
+  
 
 }

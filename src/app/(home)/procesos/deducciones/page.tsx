@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
-
 "use client";
 
 import { Button, HR, Label, Spinner, Table, TextInput } from "flowbite-react";
@@ -9,7 +6,7 @@ import { Roboto_Condensed } from "next/font/google";
 
 import { useRouter } from "next/navigation";
 import { ChangeEvent, useEffect, useState } from "react";
-import { PeriodoPago } from "@prisma/client";
+import { DeduccionesParticulares, PeriodoPago } from "@prisma/client";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { loadPeriodoPagoActivo } from "@/controller/periodo_pago";
@@ -21,6 +18,8 @@ import notify from "@/scripts/notify";
 import { Vista_Empleados } from "@/modelos/modelos";
 import ModalEmpleados from "@/components/ModalEmpleados";
 import { IconEdit, IconDelete } from "@/components/icons/Icons";
+import { borrarDeduccionesParticulares, guardarDeduccionesParticulares, loadVistaDeduccionesParticulares, modificarDeduccionesParticulares } from "@/controller/deducciones_particulares";
+import { CRUD_Type } from "@/controller/tipos";
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
@@ -52,10 +51,12 @@ export default function Form_Persona() {
 
   //Defino campos para validacion y mensajes de error
   const blankForm = {
+    idx: 0,
     iddeduccionesparticulares: 0,
     monto: 0,
     descripcion: '',
     idempleado: 0,
+    idpersona: 0,
     codigo_empleado: '',
     periodopago_idperiodopago: '',
     nombre_completo: ''
@@ -69,8 +70,8 @@ export default function Form_Persona() {
 
   const [loadingInfo, setLoadingInfo] = useState(false)
   const [periodoPagoActivo, setPeriodoPagoActivo] = useState<PeriodoPago | null>(null)
-  const [validacion_OK, setValidacion] = useState(false)
   const [openModal, setOpenModal] = useState(false);
+  const [modifyStatus, setModifyStatus] = useState(false);
 
 
 
@@ -79,15 +80,11 @@ export default function Form_Persona() {
     const { name, value } = e.target;
     setDataForm((prevState) => ({
       ...prevState,
-      [name]: value
+      [name]: name == 'monto' ? Number.parseInt(value) : value
     }))
 
 
   }
-
-
-
-
 
   //Cargo los catalogos necesarios 
   useEffect(() => {
@@ -97,8 +94,10 @@ export default function Form_Persona() {
       setLoadingInfo(true)
 
       const periodoPagoActivo: PeriodoPago = await loadPeriodoPagoActivo()
+      const newDataTable: dataTableType[] = await loadVistaDeduccionesParticulares(periodoPagoActivo.idperiodopago)
 
-      // setDataForm(blankForm)
+
+      setDataTable(newDataTable)
       setPeriodoPagoActivo(periodoPagoActivo)
       setLoadingInfo(false)
 
@@ -142,10 +141,10 @@ export default function Form_Persona() {
 
     const newDataForm = {
       ...dataForm,
-
       monto: 0.0,
       descripcion: '',
-      empleado_idempleado: persona.idempleado,
+      idempleado: persona.idempleado,
+      idpersona: persona.idpersona,
       codigo_empleado: persona.codigo_empleado,
       periodopago_idperiodopago: periodoPagoActivo!.idperiodopago,
       nombre_completo: persona.nombre_completo
@@ -161,26 +160,72 @@ export default function Form_Persona() {
   }
 
 
-  const incluirDeduccion = () => {
+  const incluirDeduccion = async () => {
 
 
-    const newDataTable: dataTableType[] = [...dataTable,
-    {
-      codigo_empleado: dataForm.codigo_empleado,
-      idempleado: dataForm.idempleado,
-      nombre_completo: dataForm.nombre_completo,
-      descripcion: dataForm.descripcion,
-      monto: dataForm.monto,
-      idpersona: 0,
-      iddeduccionesparticulares: dataForm.iddeduccionesparticulares,
-      periodopago_idperiodopago: dataForm.periodopago_idperiodopago
+    if (!modifyStatus) {  // pregunto si se estan modificando los datos. 
+
+      const newDataTable: dataTableType[] = [...dataTable,
+      {
+        codigo_empleado: dataForm.codigo_empleado,
+        idempleado: dataForm.idempleado,
+        nombre_completo: dataForm.nombre_completo,
+        descripcion: dataForm.descripcion,
+        monto: dataForm.monto,
+        idpersona: dataForm.idpersona,
+        iddeduccionesparticulares: dataForm.iddeduccionesparticulares,
+        periodopago_idperiodopago: dataForm.periodopago_idperiodopago
+      }
+
+
+      ]
+      setDataTable(newDataTable)
+
+      const newDeduccionesParticulares: DeduccionesParticulares = {
+        iddeduccionesparticulares: 0, //en nuevo, se genere automaticamente
+        monto: dataForm.monto,
+        descripcion: dataForm.descripcion,
+        empleado_idempleado: dataForm.idempleado,
+        periodopago_idperiodopago: dataForm.periodopago_idperiodopago
+      }
+
+
+      const result = await guardarDeduccionesParticulares(newDeduccionesParticulares)
+      if (result == CRUD_Type.OK) {
+        notificador.showToastSucces("Deducción aplicada")
+      } else {
+        notificador.showToastError("No fue posible aplicar deducción.")
+      }
+
+    } else {
+
+
+      const newDeduccionesParticulares: DeduccionesParticulares = {
+        iddeduccionesparticulares: dataForm.iddeduccionesparticulares,
+        monto: dataForm.monto,
+        descripcion: dataForm.descripcion,
+        empleado_idempleado: dataForm.idempleado,
+        periodopago_idperiodopago: dataForm.periodopago_idperiodopago
+      }
+
+
+      const result = await modificarDeduccionesParticulares(newDeduccionesParticulares)
+      if (result == CRUD_Type.OK) {
+        notificador.showToastSucces("Deducción aplicada")
+
+        const newDataTable = [...dataTable]
+        newDataTable[dataForm.idx].descripcion = dataForm.descripcion
+        newDataTable[dataForm.idx].monto = dataForm.monto
+
+        setDataTable(newDataTable)
+        setDataForm(blankForm)
+        setModifyStatus(false)
+
+      } else {
+        notificador.showToastError("No fue posible aplicar deducción")
+      }
+
     }
-
-
-    ]
-
-
-    setDataTable(newDataTable)
 
   }
 
@@ -188,15 +233,22 @@ export default function Form_Persona() {
    * @description Borra los items de la tabla 
    * @param idx 
    */
-  const deleteItem = (idx: number) => {
+  const deleteItem = async (idx: number) => {
 
     //Borrar item 
     const newDataTable = [...dataTable]
     newDataTable.splice(idx, 1)
     setDataTable(newDataTable)
+    setModifyStatus(false)
+    setDataForm(blankForm)
 
 
-
+    const response = await borrarDeduccionesParticulares(dataTable[idx].iddeduccionesparticulares)
+    if (response == CRUD_Type.OK) {
+      notificador.showToastSucces("Deduccion eliminada!")
+    } else {
+      notificador.showToastError("No fue posible eliminar la deduccion... vuelva a cargar el formulario")
+    }
 
   }
 
@@ -204,7 +256,7 @@ export default function Form_Persona() {
 
     const newDataForm = {
       ...dataForm,
-
+      idx: idx,
       iddeduccionesparticulares: dataTable[idx].iddeduccionesparticulares,
       monto: dataTable[idx].monto,
       descripcion: dataTable[idx].descripcion,
@@ -214,7 +266,9 @@ export default function Form_Persona() {
       nombre_completo: dataTable[idx].nombre_completo,
     }
 
+
     setDataForm(newDataForm)
+    setModifyStatus(true)
 
 
 
@@ -289,7 +343,7 @@ export default function Form_Persona() {
             <Label htmlFor="monto" value="Monto" />
             <TextInput
               name="monto"
-              type="number"
+              type="Number"
               min={0}
               onChange={handleChanges}
               value={dataForm.monto == 0 ? '' : dataForm.monto}
@@ -300,9 +354,9 @@ export default function Form_Persona() {
           <div className="mt-auto  flex flex-col ">
 
             <Button
-              className="p-0 bg-orange-500"
+              className={`p-0   ${modifyStatus ? "bg-blue-600" : "bg-orange-500"}`}
               onClick={incluirDeduccion}>
-              <p className="font-semibold">Incluir</p>
+              <p className="font-semibold">{modifyStatus ? "Modificar" : "Añadir"} </p>
             </Button>
 
           </div>
