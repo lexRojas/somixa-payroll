@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+/*/* eslint-disable @typescript-eslint/no-unused-vars */
 
 
 "use client";
@@ -9,7 +9,7 @@ import { Roboto_Condensed } from "next/font/google";
 
 import { useRouter } from "next/navigation";
 import { ChangeEvent, useEffect, useState } from "react";
-import { DeduccionesParticulares, PeriodoPago } from "@prisma/client";
+import { PeriodoPago } from "@prisma/client";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { loadPeriodoPagoActivo } from "@/controller/periodo_pago";
@@ -20,6 +20,7 @@ import lupa from '@/../public/images/lupa-w.webp'
 import notify from "@/scripts/notify";
 import { Vista_Empleados } from "@/modelos/modelos";
 import ModalEmpleados from "@/components/ModalEmpleados";
+import { IconEdit, IconDelete } from "@/components/icons/Icons";
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
@@ -29,6 +30,18 @@ const roboto = Roboto_Condensed({
   weight: '500'
 })
 
+
+type dataTableType = {
+  idpersona: number,
+  idempleado: number,
+  codigo_empleado: string,
+  nombre_completo: string,
+  iddeduccionesparticulares: number,
+  descripcion: string,
+  monto: number,
+  periodopago_idperiodopago: string
+
+}
 export default function Form_Persona() {
 
   //Monto el navegador para ir a diferentes rutas
@@ -38,16 +51,24 @@ export default function Form_Persona() {
   const notificador = new notify()
 
   //Defino campos para validacion y mensajes de error
-  const blankForm = {}
+  const blankForm = {
+    iddeduccionesparticulares: 0,
+    monto: 0,
+    descripcion: '',
+    idempleado: 0,
+    codigo_empleado: '',
+    periodopago_idperiodopago: '',
+    nombre_completo: ''
+  }
 
-  const [dataTable, setDataTable] = useState<DeduccionesParticulares[]>([])
+  const [dataTable, setDataTable] = useState<dataTableType[]>([])
 
 
   //Defino mi variable de estado 
   const [dataForm, setDataForm] = useState(blankForm)
 
   const [loadingInfo, setLoadingInfo] = useState(false)
-  const [periodoPagoActivo, setPeriodoPagoActivo] = useState<PeriodoPago>()
+  const [periodoPagoActivo, setPeriodoPagoActivo] = useState<PeriodoPago | null>(null)
   const [validacion_OK, setValidacion] = useState(false)
   const [openModal, setOpenModal] = useState(false);
 
@@ -119,14 +140,85 @@ export default function Form_Persona() {
   const handleClose = () => setOpenModal(false);
   const handleResolve = async (persona: Vista_Empleados) => {
 
+    const newDataForm = {
+      ...dataForm,
+
+      monto: 0.0,
+      descripcion: '',
+      empleado_idempleado: persona.idempleado,
+      codigo_empleado: persona.codigo_empleado,
+      periodopago_idperiodopago: periodoPagoActivo!.idperiodopago,
+      nombre_completo: persona.nombre_completo
+
+    }
+
+    setDataForm(newDataForm)
+
+    setOpenModal(false)
 
 
 
   }
 
 
+  const incluirDeduccion = () => {
 
 
+    const newDataTable: dataTableType[] = [...dataTable,
+    {
+      codigo_empleado: dataForm.codigo_empleado,
+      idempleado: dataForm.idempleado,
+      nombre_completo: dataForm.nombre_completo,
+      descripcion: dataForm.descripcion,
+      monto: dataForm.monto,
+      idpersona: 0,
+      iddeduccionesparticulares: dataForm.iddeduccionesparticulares,
+      periodopago_idperiodopago: dataForm.periodopago_idperiodopago
+    }
+
+
+    ]
+
+
+    setDataTable(newDataTable)
+
+  }
+
+  /**
+   * @description Borra los items de la tabla 
+   * @param idx 
+   */
+  const deleteItem = (idx: number) => {
+
+    //Borrar item 
+    const newDataTable = [...dataTable]
+    newDataTable.splice(idx, 1)
+    setDataTable(newDataTable)
+
+
+
+
+  }
+
+  const modfyItem = (idx: number) => {
+
+    const newDataForm = {
+      ...dataForm,
+
+      iddeduccionesparticulares: dataTable[idx].iddeduccionesparticulares,
+      monto: dataTable[idx].monto,
+      descripcion: dataTable[idx].descripcion,
+      idempleado: dataTable[idx].idempleado,
+      codigo_empleado: dataTable[idx].codigo_empleado,
+      periodopago_idperiodopago: dataTable[idx].periodopago_idperiodopago,
+      nombre_completo: dataTable[idx].nombre_completo,
+    }
+
+    setDataForm(newDataForm)
+
+
+
+  }
 
   //Diseño de pagina 
   return (
@@ -159,7 +251,10 @@ export default function Form_Persona() {
           <div className="mt-2 flex flex-col basis-1/3">
             <Label value="Codigo Empleado" />
             <div className="flex flex-row gap-x-2">
-              <TextInput></TextInput>
+              <TextInput
+                value={dataForm.codigo_empleado}
+                disabled
+              />
               <div >
                 <Button className="py-1.5" onClick={() => setOpenModal(true)}><Image alt='Buscar' src={lupa} className="max-w-3" />  </Button>
               </div>
@@ -169,7 +264,10 @@ export default function Form_Persona() {
 
           <div className="mt-2 flex flex-col flex-grow">
             <Label value="Nombre del Empleado" />
-            <TextInput></TextInput>
+            <TextInput
+              value={dataForm.nombre_completo}
+              disabled
+            />
 
           </div>
 
@@ -178,18 +276,39 @@ export default function Form_Persona() {
 
         <div className="flex flex-row gap-2">
           <div className="mt-2 flex flex-col flex-grow">
-            <Label value="Descripción (Motivo)" />
-            <TextInput></TextInput>
+            <Label htmlFor="descripcion" value="Descripción (Motivo)" />
+            <TextInput
+              type="text"
+              name="descripcion"
+              value={dataForm.descripcion}
+              onChange={handleChanges}
+            />
           </div>
 
           <div className="mt-2 flex flex-col ">
-            <Label value="Monto" />
-            <TextInput></TextInput>
+            <Label htmlFor="monto" value="Monto" />
+            <TextInput
+              name="monto"
+              type="number"
+              min={0}
+              onChange={handleChanges}
+              value={dataForm.monto == 0 ? '' : dataForm.monto}
+            />
+
           </div>
 
+          <div className="mt-auto  flex flex-col ">
+
+            <Button
+              className="p-0 bg-orange-500"
+              onClick={incluirDeduccion}>
+              <p className="font-semibold">Incluir</p>
+            </Button>
+
+          </div>
         </div>
-        <div className="mt-3">
-          <Table hoverable>
+        <div className="mt-3 overflow-scroll max-h-96">
+          <Table hoverable className="text-xs">
             <Table.Head>
               <Table.HeadCell>Código</Table.HeadCell>
               <Table.HeadCell>Nombre</Table.HeadCell>
@@ -199,25 +318,31 @@ export default function Form_Persona() {
             </Table.Head>
 
             <Table.Body className="divide-y">
-              {/* 
-              {dataTable.map((value) => (
+
+              {dataTable.map((value, idx) => (
                 <Table.Row
-                  key={value.iddeduccionesgenerales}
+                  key={idx}
                   className="bg-white dark:border-gray-700 dark:bg-gray-800"
 
                 >
-                  <Table.Cell>{value.empleado_idempleado}</Table.Cell>
-                  <Table.Cell>{value.descripcion}</Table.Cell>
+                  <Table.Cell>{value.codigo_empleado}</Table.Cell>
+                  <Table.Cell>{value.nombre_completo}</Table.Cell>
                   <Table.Cell>{value.descripcion}</Table.Cell>
                   <Table.Cell>{value.monto}</Table.Cell>
 
-                  <Table.Cell className="flex justify-center cursor-pointer"> <Image src={check} alt="check" width={20} /> </Table.Cell>
+                  <Table.Cell className="flex justify-center">
+                    <div className="flex justify-between gap-1  ">
+                      <IconEdit className="cursor-pointer" onClick={() => modfyItem(idx)} />
+                      <IconDelete className="cursor-pointer" onClick={() => deleteItem(idx)} />
+                    </div>
+                  </Table.Cell>
                 </Table.Row>
-              ))} */}
+              ))}
 
             </Table.Body>
           </Table>
         </div>
+
 
 
       </div>

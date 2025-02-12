@@ -391,7 +391,7 @@ export default function Form_Persona() {
             <TextInput
               className="text-right"
               onChange={handleChanges}
-              value={dataForm.salario}
+              value={dataForm.salario == 0 ? '' : dataForm.salario}
               name="salario"
               type="number"
               min={0}

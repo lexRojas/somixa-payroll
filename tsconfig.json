@@ -22,6 +22,14 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/lib/crear_modelo.js", "src/app/api/middleware.ts"],
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "src/app/lib/crear_modelo.js",
+    "src/app/api/middleware.ts",
+    "src/components/icons/Icons.tsx"
+  ],
   "exclude": ["node_modules"]
 }

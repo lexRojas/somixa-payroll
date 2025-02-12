@@ -297,8 +297,8 @@ model DeduccionesParticulares {
   iddeduccionesparticulares Int  @id @default(autoincrement())
   monto Float
   descripcion String
-  empleado_idempleado Int?
-  periodopago_idperiodopago String?
+  empleado_idempleado Int
+  periodopago_idperiodopago String
   
   // Relaciones
   empleado         Empleado? @ignore  @relation(fields: [empleado_idempleado], references: [idempleado])
