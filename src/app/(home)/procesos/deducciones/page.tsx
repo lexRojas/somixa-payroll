@@ -1,3 +1,14 @@
+
+'use client'
+
+
+export default function Home() {
+
+  return (
+    <></>
+  );
+}
+
 // "use client";
 
 // import { Button, HR, Label, Spinner, Table, TextInput } from "flowbite-react";
