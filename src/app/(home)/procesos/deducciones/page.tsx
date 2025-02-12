@@ -19,6 +19,7 @@ import Image from "next/image";
 import lupa from '@/../public/images/lupa-w.webp'
 import notify from "@/scripts/notify";
 import { Vista_Empleados } from "@/modelos/modelos";
+import ModalEmpleados from "@/components/ModalEmpleados";
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
