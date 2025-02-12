@@ -4,13 +4,21 @@ import { jwtVerify } from "jose";
 
 export async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
+  const origin = req.nextUrl.origin;
 
+  console.log("middleware...." + origin);
   // Excluir rutas estáticas y de la API
   if (
     pathname.startsWith("/_next/") || // Archivos estáticos de Next.js
     pathname.startsWith("/api/") || // Rutas de la API
     pathname.startsWith("/favicon.ico") // Favicon
   ) {
+    if (pathname.startsWith("/api/")) {
+      if (origin != "https://somixa.vercel.app/") {
+        return NextResponse.redirect(new URL("/acceso_denegado", req.url));
+      }
+    } // Rutas de la API)
+
     return NextResponse.next();
   }
 
