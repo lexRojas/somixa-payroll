@@ -56,7 +56,9 @@ export default function Form_Persona() {
     proyecto_presupuesto: 0,
     puesto_idpuesto: 1,
     terminacion_idterminacion: 0,
-    unidad_pago: 1
+    unidad_pago: 1,
+    tipo_jornada: 1
+
   }
 
 
@@ -201,7 +203,7 @@ export default function Form_Persona() {
         fecha_salida: null,
         funcion: null,
         numero_transaccion: null,
-        tipo_cuenta: null
+        tipo_jornada: Number.parseInt(dataForm.tipo_jornada.toString())
       }
 
 
@@ -371,48 +373,61 @@ export default function Form_Persona() {
             </Select>
 
           </div>
-          <div>
-            <div className="mt-2 block">
-              <Label htmlFor="forma_de_pago" value="Forma de pago" />
+          {/*BLOQUE DE 4 */}
+          <div className="col-span-3  flex flex-row flex-wrap gap-2 ">
+            <div>
+              <div className="mt-2 block">
+                <Label htmlFor="forma_de_pago" value="Forma de pago" />
+              </div>
+              <Select
+                onChange={handleChanges}
+                value={dataForm.forma_de_pago}
+                name="forma_de_pago" >
+                <option value={1}>Semanal</option>
+                <option value={2}>Mensual</option>
+              </Select>
             </div>
-            <Select
-              onChange={handleChanges}
-              value={dataForm.forma_de_pago}
-              name="forma_de_pago" >
-              <option value={1}>Semanal</option>
-              <option value={2}>Mensual</option>
-            </Select>
-
-          </div>
-          <div >
-            <div className="mt-2 block">
-              <Label value="Salario" htmlFor="salario" />
+            <div className="flex-grow" >
+              <div className="mt-2 block">
+                <Label value="Salario" htmlFor="salario" />
+              </div>
+              <TextInput
+                className="text-right"
+                onChange={handleChanges}
+                value={dataForm.salario == 0 ? '' : dataForm.salario}
+                name="salario"
+                type="number"
+                min={0}
+                color={dataValidation.salario ? 'failure' : undefined}
+                helperText={dataValidation.salario}
+              />
             </div>
-            <TextInput
-              className="text-right"
-              onChange={handleChanges}
-              value={dataForm.salario == 0 ? '' : dataForm.salario}
-              name="salario"
-              type="number"
-              min={0}
-              color={dataValidation.salario ? 'failure' : undefined}
-              helperText={dataValidation.salario}
-            />
 
-          </div>
-
-          <div>
-            <div className="mt-2 block">
-              <Label htmlFor="unidad_pago" value="Unidad de Pago" />
+            <div>
+              <div className="mt-2 block">
+                <Label htmlFor="unidad_pago" value="Unidad de Pago" />
+              </div>
+              <Select
+                onChange={handleChanges}
+                value={dataForm.unidad_pago}
+                name="unidad_pago" >
+                <option value={1}>Hora</option>
+                <option value={2}>Monto Mensual</option>
+              </Select>
             </div>
-            <Select
-              onChange={handleChanges}
-              value={dataForm.unidad_pago}
-              name="unidad_pago" >
-              <option value={1}>Hora</option>
-              <option value={2}>Monto Mensual</option>
-            </Select>
-
+            <div>
+              <div className="mt-2 block">
+                <Label htmlFor="tipo_jornada" value="Tipo Jornada" />
+              </div>
+              <Select
+                onChange={handleChanges}
+                value={dataForm.tipo_jornada}
+                name="tipo_jornada" >
+                <option value={1}>Ordinaria</option>
+                <option value={2}>Acumulativa</option>
+                <option value={3}>Parcial-Ord</option>
+              </Select>
+            </div>
           </div>
 
           <div >

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "../../lib/prisma"; // Ajusta la ruta a tu archivo `prisma.ts`
-import { Prisma } from "@prisma/client";
-import { Empleado } from "@/modelos/modelos";
+import { Empleado, Prisma } from "@prisma/client";
 
 // Manejar solicitudes GET
 export async function GET() {
@@ -40,10 +39,11 @@ export async function POST(req: Request) {
       puesto_idpuesto,
       unidad_pago,
       terminacion_idterminacion,
+      tipo_jornada,
     } = body;
 
-    const nForma_Pago = Number.parseInt(forma_de_pago.toString());
-    const nUnidad_Pago = Number.parseInt(unidad_pago.toString());
+    const nForma_Pago = Number.parseInt(forma_de_pago!.toString());
+    const nUnidad_Pago = Number.parseInt(unidad_pago!.toString());
 
     const empleado = await prisma.empleado.create({
       data: {
@@ -61,7 +61,7 @@ export async function POST(req: Request) {
         numero_transaccion: null,
         salario,
         tipo_contrato,
-        tipo_cuenta: null,
+        tipo_jornada,
         banco_idbanco,
         persona_idpersona,
         poliza_numero_poliza,

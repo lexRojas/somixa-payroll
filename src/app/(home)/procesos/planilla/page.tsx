@@ -232,6 +232,16 @@ export default function Form_Persona() {
 
     if (validacion_OK) {
 
+
+      const hh_1 = calcularDiferenciaEnHoras(dataForm.horaInicio1, dataForm.horaFinal1) - dataForm.almuerzo1
+      const hh_2 = calcularDiferenciaEnHoras(dataForm.horaInicio2, dataForm.horaFinal2) - dataForm.almuerzo1
+      const hh_3 = calcularDiferenciaEnHoras(dataForm.horaInicio3, dataForm.horaFinal3) - dataForm.almuerzo1
+      const hh_4 = calcularDiferenciaEnHoras(dataForm.horaInicio4, dataForm.horaFinal4) - dataForm.almuerzo1
+      const hh_5 = calcularDiferenciaEnHoras(dataForm.horaInicio5, dataForm.horaFinal5) - dataForm.almuerzo1
+      const hh_6 = calcularDiferenciaEnHoras(dataForm.horaInicio6, dataForm.horaFinal6) - dataForm.almuerzo1
+      const hh_7 = calcularDiferenciaEnHoras(dataForm.horaInicio7, dataForm.horaFinal7) - dataForm.almuerzo1
+
+
       const newDataForm: registro_pagos_interfase = {
         ...dataForm,
 
@@ -239,21 +249,21 @@ export default function Form_Persona() {
         idperiodopago: periodoPagoActivo!.idperiodopago,
 
 
-        horas_ordinarias1: calcularDiferenciaEnHoras(dataForm.horaInicio1, dataForm.horaFinal1),
-        horas_ordinarias2: calcularDiferenciaEnHoras(dataForm.horaInicio2, dataForm.horaFinal2),
-        horas_ordinarias3: calcularDiferenciaEnHoras(dataForm.horaInicio3, dataForm.horaFinal3),
-        horas_ordinarias4: calcularDiferenciaEnHoras(dataForm.horaInicio4, dataForm.horaFinal4),
-        horas_ordinarias5: calcularDiferenciaEnHoras(dataForm.horaInicio5, dataForm.horaFinal5),
-        horas_ordinarias6: calcularDiferenciaEnHoras(dataForm.horaInicio6, dataForm.horaFinal6),
-        horas_ordinarias7: calcularDiferenciaEnHoras(dataForm.horaInicio7, dataForm.horaFinal7),
+        horas_ordinarias1: hh_1 > 8 ? 8 : hh_1,
+        horas_ordinarias2: hh_2 > 8 ? 8 : hh_2,
+        horas_ordinarias3: hh_3 > 8 ? 8 : hh_3,
+        horas_ordinarias4: hh_4 > 8 ? 8 : hh_4,
+        horas_ordinarias5: hh_5 > 8 ? 8 : hh_5,
+        horas_ordinarias6: hh_6 > 8 ? 8 : hh_6,
+        horas_ordinarias7: hh_7 > 8 ? 8 : hh_7,
 
-        horas_extras1: 0,
-        horas_extras2: 0,
-        horas_extras3: 0,
-        horas_extras4: 0,
-        horas_extras5: 0,
-        horas_extras6: 0,
-        horas_extras7: 0,
+        horas_extras1: hh_1 > 8 ? hh_1 - 8 : 0,
+        horas_extras2: hh_2 > 8 ? hh_2 - 8 : 0,
+        horas_extras3: hh_3 > 8 ? hh_3 - 8 : 0,
+        horas_extras4: hh_4 > 8 ? hh_4 - 8 : 0,
+        horas_extras5: hh_5 > 8 ? hh_5 - 8 : 0,
+        horas_extras6: hh_6 > 8 ? hh_6 - 8 : 0,
+        horas_extras7: hh_7 > 8 ? hh_7 - 8 : 0
       }
       guardarDatos(newDataForm)
     } else {
@@ -262,6 +272,9 @@ export default function Form_Persona() {
   }
 
   const guardarDatos = async (registro: registro_pagos_interfase) => {
+
+    console.log(JSON.stringify(registro))
+
     const response = await guardarRegistroPagos(registro)
 
     if (response == CRUD_Type.OK) {
@@ -350,11 +363,12 @@ export default function Form_Persona() {
       }
 
       setDataForm(newDataForm)
+      setValidacion(true)
     } else {
       notificador.showToastError("No hay datos de este empleado para este periodo")
 
 
-      const fechaInicio:Date = new Date(periodoPagoActivo!.fechainicio!)
+      const fechaInicio: Date = new Date(periodoPagoActivo!.fechainicio!)
 
 
       fijarJornadaInicial(fechaInicio, persona.idempleado, periodoPagoActivo!.idperiodopago)

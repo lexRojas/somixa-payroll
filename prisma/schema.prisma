@@ -94,6 +94,8 @@ model PeriodoPago {
   LibroSalarios LibroSalarios[]
 
   DeduccionesParticulares DeduccionesParticulares[]
+
+  LibroDeducciones LibroDeducciones[]
 }
 
 model Poliza {
@@ -149,7 +151,7 @@ model AccionPersonal {
   salario          Float
   tipoaccionpersonal String?
   tipo_contrato    String?
-  tipo_cuenta      Int?
+  tipo_jornada     Int?
   banco_idbanco    Int?
   poliza_numero_poliza String?
   proyecto_presupuesto Int?
@@ -214,9 +216,9 @@ model Empleado {
   numero_transaccion String?
   salario          Float
   tipo_contrato    String?
-  tipo_cuenta      Int?
+  tipo_jornada      Int?
   banco_idbanco    Int?
-  persona_idpersona Int?
+  persona_idpersona Int @unique
   poliza_numero_poliza String?
   proyecto_presupuesto Int?
   puesto_idpuesto  Int?
@@ -225,7 +227,7 @@ model Empleado {
   
   // Relaciones
   banco            Banco? @ignore @relation(fields: [banco_idbanco], references: [idbanco])
-  persona          Persona? @ignore @relation(fields: [persona_idpersona], references: [idpersona])
+  persona          Persona?  @relation(fields: [persona_idpersona], references: [idpersona])
   poliza           Poliza? @ignore @relation(fields: [poliza_numero_poliza], references: [numero_poliza])
   proyecto         Proyecto? @ignore @relation(fields: [proyecto_presupuesto], references: [presupuesto])
   puesto           Puesto? @ignore @relation(fields: [puesto_idpuesto], references: [idpuesto])
@@ -234,6 +236,8 @@ model Empleado {
   LibroSalarios LibroSalarios[]
 
   DeduccionesParticulares DeduccionesParticulares[]
+
+  LibroDeducciones LibroDeducciones[]
 }
 
 model LibroSalarios {
@@ -263,6 +267,18 @@ model LibroSalarios {
   periodopago      PeriodoPago? @ignore @relation(fields: [periodopago_idperiodopago], references: [idperiodopago])
 }
 
+model LibroDeducciones {
+	idlibrodeducciones Int      @id @default(autoincrement())
+	descripcion String  @db.VarChar(200)
+	montoaplicado Float
+	empleado_idempleado Int
+	periodopago_idperiodopago String  @db.VarChar(7)
+
+  // Relaciones
+  empleado         Empleado? @ignore  @relation(fields: [empleado_idempleado], references: [idempleado])
+  periodopago      PeriodoPago? @ignore @relation(fields: [periodopago_idperiodopago], references: [idperiodopago])
+
+}
 
 model Usuario {
   id       Int      @id @default(autoincrement())

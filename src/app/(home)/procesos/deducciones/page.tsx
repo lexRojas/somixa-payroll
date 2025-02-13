@@ -15,7 +15,7 @@ import '@/app/(home)/procesos/planilla/planilla.css'
 import Image from "next/image";
 import lupa from '@/../public/images/lupa-w.webp'
 import notify from "@/scripts/notify";
-import { Vista_Empleados } from "@/modelos/modelos";
+import { vista_deducciones_particulares_type, Vista_Empleados } from "@/modelos/modelos";
 import ModalEmpleados from "@/components/ModalEmpleados";
 import { IconEdit, IconDelete } from "@/components/icons/Icons";
 import { borrarDeduccionesParticulares, guardarDeduccionesParticulares, loadVistaDeduccionesParticulares, modificarDeduccionesParticulares } from "@/controller/deducciones_particulares";
@@ -30,17 +30,7 @@ const roboto = Roboto_Condensed({
 })
 
 
-type dataTableType = {
-  idpersona: number,
-  idempleado: number,
-  codigo_empleado: string,
-  nombre_completo: string,
-  iddeduccionesparticulares: number,
-  descripcion: string,
-  monto: number,
-  periodopago_idperiodopago: string
 
-}
 export default function Form_Persona() {
 
   //Monto el navegador para ir a diferentes rutas
@@ -62,7 +52,7 @@ export default function Form_Persona() {
     nombre_completo: ''
   }
 
-  const [dataTable, setDataTable] = useState<dataTableType[]>([])
+  const [dataTable, setDataTable] = useState<vista_deducciones_particulares_type[]>([])
 
 
   //Defino mi variable de estado 
@@ -94,7 +84,7 @@ export default function Form_Persona() {
       setLoadingInfo(true)
 
       const periodoPagoActivo: PeriodoPago = await loadPeriodoPagoActivo()
-      const newDataTable: dataTableType[] = await loadVistaDeduccionesParticulares(periodoPagoActivo.idperiodopago)
+      const newDataTable: vista_deducciones_particulares_type[] = await loadVistaDeduccionesParticulares(periodoPagoActivo.idperiodopago)
 
 
       setDataTable(newDataTable)
@@ -165,7 +155,7 @@ export default function Form_Persona() {
 
     if (!modifyStatus) {  // pregunto si se estan modificando los datos. 
 
-      const newDataTable: dataTableType[] = [...dataTable,
+      const newDataTable: vista_deducciones_particulares_type[] = [...dataTable,
       {
         codigo_empleado: dataForm.codigo_empleado,
         idempleado: dataForm.idempleado,
@@ -382,7 +372,7 @@ export default function Form_Persona() {
                   <Table.Cell>{value.codigo_empleado}</Table.Cell>
                   <Table.Cell>{value.nombre_completo}</Table.Cell>
                   <Table.Cell>{value.descripcion}</Table.Cell>
-                  <Table.Cell>{value.monto}</Table.Cell>
+                  <Table.Cell>{value.monto.toLocaleString()}</Table.Cell>
 
                   <Table.Cell className="flex justify-center">
                     <div className="flex justify-between gap-1  ">

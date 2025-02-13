@@ -1,3 +1,5 @@
+import { Persona } from "@prisma/client";
+
 export interface Usuario {
   nombre: string;
   login: string;
@@ -6,7 +8,8 @@ export interface Usuario {
   activo: boolean;
 }
 
-export interface Empleado {
+export interface Empleado_interface {
+  idempleado: number;
   activo: boolean;
   codigo_empleado: string;
   cuenta_bancaria: string;
@@ -21,7 +24,7 @@ export interface Empleado {
   numero_transaccion: string;
   salario: number;
   tipo_contrato: string;
-  tipo_cuenta: number;
+  tipo_jornada: number;
   banco_idbanco: number;
   persona_idpersona: number;
   poliza_numero_poliza: string;
@@ -29,6 +32,7 @@ export interface Empleado {
   puesto_idpuesto: number;
   terminacion_idterminacion: number;
   unidad_pago: number;
+  persona: Persona;
 }
 
 export interface Vista_Empleados {
@@ -104,3 +108,38 @@ export interface registro_pagos_interfase {
   horas_extras6: number;
   horas_extras7: number;
 }
+
+export type vista_deducciones_particulares_type = {
+  idpersona: number;
+  idempleado: number;
+  codigo_empleado: string;
+  nombre_completo: string;
+  iddeduccionesparticulares: number;
+  descripcion: string;
+  monto: number;
+  periodopago_idperiodopago: string;
+};
+
+export type vista_libro_salarios_type = {
+  empleado_idempleado: number;
+  periodopago_idperiodopago: string;
+  nombre_completo: string;
+  idlibrosalarios: number;
+  horas_dobles: number;
+  horas_extras: number;
+  horas_feriadosnobl: number;
+  horas_feriadosobl: number;
+  horas_ordinarias: number;
+  horas_triples: number;
+  monto_deducciones_asignadas: number;
+  monto_deducciones_ley: number;
+  monto_deducciones_prestamos: number;
+  monto_dobles: number;
+  monto_extras: number;
+  monto_feriadonobl: number;
+  monto_feriadosobl: number;
+  monto_ordinario: number;
+  monto_salario_bruto: number;
+  monto_salario_neto: number;
+  monto_triple: number;
+};
