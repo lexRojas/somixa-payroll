@@ -2,7 +2,7 @@
 
 import { Button, MegaMenu, Navbar } from "flowbite-react";
 import Image from "next/image";
-import logo from "@/../public/images/logo.png"
+import logo from "@/../public/images/logo.webp"
 import { useRouter } from "next/navigation";
 
 
@@ -22,7 +22,7 @@ export function MenuBar() {
         <div>
             <Navbar fluid rounded className="border-b-2" >
                 <Navbar.Brand href="#">
-                    <Image src={logo} className="mr-3 w-12" alt="Logo" />
+                    <Image src={logo} className="mr-3 w-20 p-0" alt="Logo" />
                     <span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white">Planillas SOMIXA</span>
                 </Navbar.Brand>
                 <div className="flex md:order-2">

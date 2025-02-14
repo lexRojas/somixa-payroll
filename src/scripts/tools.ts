@@ -103,3 +103,17 @@ export function calcularDiferenciaEnHoras(
 
   return resultado;
 }
+
+/**
+ * @description Toma los datos de date de Prima y los convierte a fecha sin importat UTC
+ * @param fecha
+ * @returns fecha tipo Date sin UTC
+ */
+export function extraerFechaFromPrismaDate(fecha: Date) {
+  // Obtener el día, mes y año
+  const dd = fecha.getUTCDate();
+  const mm = fecha.getMonth(); // Los meses comienzan en 0
+  const yy = fecha.getFullYear();
+
+  return new Date(yy, mm, dd);
+}

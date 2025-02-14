@@ -26,6 +26,7 @@ export async function POST(req: Request) {
       montoaplicado,
       empleado_idempleado,
       periodopago_idperiodopago,
+      librosalarios_idlibrosalarios,
     } = body;
 
     const data = await prisma.libroDeducciones.create({
@@ -34,6 +35,7 @@ export async function POST(req: Request) {
         montoaplicado,
         empleado_idempleado,
         periodopago_idperiodopago,
+        librosalarios_idlibrosalarios,
       },
     });
 

@@ -6,20 +6,26 @@ import { Roboto_Condensed } from "next/font/google";
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Calendario, DeduccionesGenerales, LibroDeducciones, PeriodoPago, RegistoPagos } from "@prisma/client";
+import { Calendario, DeduccionesGenerales, LibroDeducciones, LibroSalarios, PeriodoPago, RegistoPagos } from "@prisma/client";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { loadPeriodoPagoActivo } from "@/controller/periodo_pago";
 
 import '@/app/(home)/procesos/planilla/planilla.css'
 import notify from "@/scripts/notify";
-import { IconEdit, IconDelete } from "@/components/icons/Icons";
+import { IconEdit } from "@/components/icons/Icons";
 import { loadVistaDeduccionesParticulares } from "@/controller/deducciones_particulares";
 import { loadRegistroPagosSemanal } from "@/controller/registro_pagos";
 import { loadDeduccionesGenerales } from "@/controller/deducciones_generales";
 import { loadEmpleadoActivos } from "@/controller/empleado";
-import { Empleado_interface, vista_deducciones_particulares_type } from "@/modelos/modelos";
+import { Empleado_interface, LibroSalarios_interface, vista_deducciones_particulares_type } from "@/modelos/modelos";
 import { loadCalendarioXPeriodoPago } from "@/controller/calendario";
+import { extraerFechaFromPrismaDate } from "@/scripts/tools";
+import { ModalYesNo } from "@/components/ModalYesNo";
+import { borrarLibroSalarios_x_PeriodoPlanilla, guardarLibroSalarios, loadLibroSalarios_tabla } from "@/controller/libro_salarios";
+import { borrarLibroDeducciones_x_PeriodoPlanilla, guardarLibroDeducciones } from "@/controller/libro_deducciones";
+import { ModalBoletaPago } from "@/components/ModallBoletaPago";
+
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
@@ -97,6 +103,23 @@ export default function Form_Persona() {
   const [loadingInfo, setLoadingInfo] = useState(false)
   const [periodoPagoActivo, setPeriodoPagoActivo] = useState<PeriodoPago | null>(null)
   const [progresoPlanilla, setProgresoPlanilla] = useState(0)
+  const [fechaInicioPeriodo, setFechaInicioPeriodo] = useState<Date>(new Date())
+  const [fechaFinalPeriodo, setFechaFinalPeriodo] = useState<Date>(new Date())
+
+  const [totalEmpleado, setTotalEmpleado] = useState(0)
+  const [totalHorasOrd, setTotalHorasOrd] = useState(0)
+  const [totalHorasExt, setTotalHorasExt] = useState(0)
+  const [totalHorasDobles, setTotalHorasDobles] = useState(0)
+  const [totalHorasTriples, setTotalHorasTriples] = useState(0)
+  const [totalHorasFeriados, setTotalHorasFeriados] = useState(0)
+  const [totalBruto, setTotalBruto] = useState(0)
+  const [totalDeducciones, setTotalDeducciones] = useState(0)
+  const [totalPlanilla, setTotalPlanilla] = useState(0)
+  const [openModal, setOpenModal] = useState(false);
+  const [openModalBoleta, setOpenModalBoleta] = useState(false);
+  const [mensajeModal, setMensajeModal] = useState("");
+  const [mensajeAction, setMensajeAction] = useState("")
+
 
 
 
@@ -115,10 +138,82 @@ export default function Form_Persona() {
   useEffect(() => {
 
     const loadData = async () => {
-
       setLoadingInfo(true)
 
+      let totalHorasOrd = 0
+      let totalHorasExt = 0
+      let totalHorasDobles = 0
+      let totalHorasTriples = 0
+      let totalHorasFeriados = 0
+      let totalBruto = 0
+      let totalDeducciones = 0
+      let totalPlanilla = 0
+
       const periodoPagoActivo: PeriodoPago = await loadPeriodoPagoActivo()
+
+      const libroSalarios_tabla: LibroSalarios_interface[] = await loadLibroSalarios_tabla()
+
+      if (libroSalarios_tabla.length > 0) {
+
+        setTotalEmpleado(libroSalarios_tabla.length)
+
+        const newDataTable: DataTable_type[] = []
+
+        libroSalarios_tabla.forEach((registroSalario) => {
+
+          newDataTable.push({
+            empleado_idempleado: registroSalario.empleado_idempleado,
+            codigo_empleado: registroSalario.empleado.codigo_empleado,
+            periodopago_idperiodopago: registroSalario.periodopago_idperiodopago,
+            salario_hora: registroSalario.empleado.salario,
+            salario_mensual: registroSalario.empleado.salario,
+            nombre_completo: registroSalario.empleado.persona.nombre_completo!,
+            horas_dobles: registroSalario.horas_dobles,
+            horas_extras: registroSalario.horas_extras,
+            horas_feriadosnobl: registroSalario.horas_feriadosnobl,
+            horas_feriadosobl: registroSalario.horas_feriadosobl,
+            horas_ordinarias: registroSalario.horas_ordinarias,
+            horas_triples: registroSalario.horas_triples,
+            monto_deducciones_ley: registroSalario.monto_deducciones_ley,
+            monto_deducciones_prestamos: registroSalario.monto_deducciones_prestamos,
+            monto_dobles: registroSalario.monto_dobles,
+            monto_extras: registroSalario.monto_extras,
+            monto_feriadosobl: registroSalario.monto_feriadosobl,
+            monto_ordinario: registroSalario.monto_ordinario,
+            monto_salario_bruto: registroSalario.monto_salario_bruto,
+            monto_salario_neto: registroSalario.monto_salario_neto,
+            monto_triple: registroSalario.monto_triple
+          })
+          setDataTable(newDataTable)
+
+          totalHorasOrd += registroSalario.horas_ordinarias
+          totalHorasExt += registroSalario.horas_extras
+          totalHorasDobles += registroSalario.horas_dobles
+          totalHorasTriples += registroSalario.horas_triples
+          totalHorasFeriados += registroSalario.horas_feriadosobl
+          totalBruto += registroSalario.monto_salario_bruto
+          totalDeducciones += (registroSalario.monto_deducciones_ley + registroSalario.monto_deducciones_prestamos)
+          totalPlanilla += registroSalario.monto_salario_neto
+
+          setTotalHorasOrd(totalHorasOrd)
+          setTotalHorasExt(totalHorasExt)
+          setTotalHorasDobles(totalHorasDobles)
+          setTotalHorasTriples(totalHorasTriples)
+          setTotalHorasFeriados(totalHorasFeriados)
+          setTotalBruto(totalBruto)
+          setTotalDeducciones(totalDeducciones)
+          setTotalPlanilla(totalPlanilla)
+
+        })
+      }
+
+
+      const fechaInicio: Date = extraerFechaFromPrismaDate(new Date(periodoPagoActivo!.fechainicio!))
+      const fechaFinal: Date = extraerFechaFromPrismaDate(new Date(periodoPagoActivo!.fechafinal!))
+
+      setFechaInicioPeriodo(fechaInicio)
+      setFechaFinalPeriodo(fechaFinal)
+
 
       setPeriodoPagoActivo(periodoPagoActivo)
       setLoadingInfo(false)
@@ -136,11 +231,10 @@ export default function Form_Persona() {
 
 
   const procesarPlanilla = async () => {
-
-
     // Cargar informacion necesaria 
-
     setLoadingInfo(true)
+
+
 
 
     setDataTable([])
@@ -150,6 +244,13 @@ export default function Form_Persona() {
     const deduccionesGenerales: DeduccionesGenerales[] = await loadDeduccionesGenerales()
     const deduccionesParticulares: vista_deducciones_particulares_type[] = await loadVistaDeduccionesParticulares(periodoPagoActivo!.idperiodopago)
     const calendario: Calendario[] = await loadCalendarioXPeriodoPago(periodoPagoActivo!.idperiodopago)
+
+    // ELIMINO LA PLANILLA EXISTENTE 
+    setMensajeAction("Eliminando planilla existente...")
+    await borrarLibroDeducciones_x_PeriodoPlanilla(periodoPagoActivo!.idperiodopago)
+    await borrarLibroSalarios_x_PeriodoPlanilla(periodoPagoActivo!.idperiodopago)
+    setMensajeAction("")
+
 
     let progreso = 0
     let avance = 0
@@ -183,13 +284,22 @@ export default function Form_Persona() {
     let monto_salario_neto: number = 0;
     let monto_triple: number = 0;
 
+    //VARIABLES DE ESTADO DE LOS ENCABEZADOS 
+    let totalHorasOrd = 0
+    let totalHorasExt = 0
+    let totalHorasDobles = 0
+    let totalHorasTriples = 0
+    let totalHorasFeriados = 0
+    let totalBruto = 0
+    let totalDeducciones = 0
+    let totalPlanilla = 0
 
-
-
-    const total = empleados!.length
 
     // forma_pago:1 = semana  2: mensual 
     const empleados_pago_semanal = empleados!.filter((value) => (value.forma_de_pago == 1))
+    const total = empleados_pago_semanal!.length
+
+    setTotalEmpleado(total)
 
     //Recorro los empleados semanales  
     for (const empleado of empleados_pago_semanal) {
@@ -282,19 +392,24 @@ export default function Form_Persona() {
 
       // Ajusto Horas segun jornada 1:Ordinaria 2:Acumulativa 3:Parcial-Ord
 
-      if ((tipo_jornada == 2) && (horas_ordinarias + horas_extras) > 48) {
-        horas_extras = (horas_ordinarias + horas_extras - 48)
-        horas_ordinarias = 48
+      if (tipo_jornada == 2) {
+        if ((horas_ordinarias + horas_extras) > 48) {
+          horas_extras = (horas_ordinarias + horas_extras - 48)
+          horas_ordinarias = 48
+        } else {
+          horas_ordinarias += horas_extras
+          horas_extras = 0
+        }
       }
 
 
 
       // Calculo de salario bruto 
-      monto_ordinario = monto_ordinario + (horas_ordinarias * salario_hora)
-      monto_extras = monto_extras + (horas_extras * (salario_hora * 1.5))
-      monto_feriadosobl = monto_feriadosobl + (horas_feriadosobl * salario_hora) //debe ser la hora promedio, CORREGIR 
-      monto_dobles = monto_dobles + (horas_dobles * (salario_hora * 2))
-      monto_triple = monto_triple + (horas_triples * (salario_hora * 3))
+      monto_ordinario += (horas_ordinarias * salario_hora)
+      monto_extras += (horas_extras * (salario_hora * 1.5))
+      monto_feriadosobl += (horas_feriadosobl * salario_hora) //debe ser la hora promedio, CORREGIR 
+      monto_dobles += (horas_dobles * (salario_hora * 2))
+      monto_triple += (horas_triples * (salario_hora * 3))
 
       monto_salario_bruto = monto_ordinario +
         monto_extras +
@@ -331,7 +446,8 @@ export default function Form_Persona() {
               empleado_idempleado: empleado_idempleado,
               descripcion: deduccion.descripcion,
               montoaplicado: monto_deduccion,
-              periodopago_idperiodopago: periodopago_idperiodopago
+              periodopago_idperiodopago: periodopago_idperiodopago,
+              librosalarios_idlibrosalarios: 0
             })
 
           } else { // si el tipo = "M" => aplica un monto absoluto 
@@ -343,7 +459,8 @@ export default function Form_Persona() {
               empleado_idempleado: empleado_idempleado,
               descripcion: deduccion.descripcion,
               montoaplicado: monto_deduccion,
-              periodopago_idperiodopago: periodopago_idperiodopago
+              periodopago_idperiodopago: periodopago_idperiodopago,
+              librosalarios_idlibrosalarios: 0
             })
           }
         }
@@ -362,7 +479,8 @@ export default function Form_Persona() {
                 empleado_idempleado: empleado_idempleado,
                 descripcion: deduccion.descripcion,
                 montoaplicado: monto_deduccion,
-                periodopago_idperiodopago: periodopago_idperiodopago
+                periodopago_idperiodopago: periodopago_idperiodopago,
+                librosalarios_idlibrosalarios: 0
               })
 
             } else { // si el tipo = "M" => aplica un monto absoluto 
@@ -374,7 +492,8 @@ export default function Form_Persona() {
                 empleado_idempleado: empleado_idempleado,
                 descripcion: deduccion.descripcion,
                 montoaplicado: monto_deduccion,
-                periodopago_idperiodopago: periodopago_idperiodopago
+                periodopago_idperiodopago: periodopago_idperiodopago,
+                librosalarios_idlibrosalarios: 0
               })
             }
           } else {
@@ -388,7 +507,8 @@ export default function Form_Persona() {
                   empleado_idempleado: empleado_idempleado,
                   descripcion: deduccion.descripcion,
                   montoaplicado: monto_deduccion,
-                  periodopago_idperiodopago: periodopago_idperiodopago
+                  periodopago_idperiodopago: periodopago_idperiodopago,
+                  librosalarios_idlibrosalarios: 0
                 })
 
               } else { // si el tipo = "M" => aplica un monto absoluto 
@@ -400,7 +520,8 @@ export default function Form_Persona() {
                   empleado_idempleado: empleado_idempleado,
                   descripcion: deduccion.descripcion,
                   montoaplicado: monto_deduccion,
-                  periodopago_idperiodopago: periodopago_idperiodopago
+                  periodopago_idperiodopago: periodopago_idperiodopago,
+                  librosalarios_idlibrosalarios: 0
                 })
               }
             }
@@ -418,7 +539,8 @@ export default function Form_Persona() {
         empleado_idempleado: empleado_idempleado,
         descripcion: "Deducciones particulares (vales)",
         montoaplicado: monto_deducciones_prestamos,
-        periodopago_idperiodopago: periodopago_idperiodopago
+        periodopago_idperiodopago: periodopago_idperiodopago,
+        librosalarios_idlibrosalarios: 0
       })
 
       monto_salario_neto = monto_salario_bruto - monto_deducciones_ley - monto_deducciones_prestamos
@@ -450,33 +572,232 @@ export default function Form_Persona() {
       }
 
       setDataTable((prevDataTable) => [...prevDataTable, newDataTable])
-      setLoadingInfo(false)
+
+      totalHorasOrd += horas_ordinarias
+      totalHorasExt += horas_extras
+      totalHorasDobles += horas_dobles
+      totalHorasTriples += horas_triples
+      totalHorasFeriados += horas_feriadosobl
+      totalBruto += monto_salario_bruto
+      totalDeducciones += (monto_deducciones_ley + monto_deducciones_prestamos)
+      totalPlanilla += monto_salario_neto
+
+      setTotalHorasOrd(totalHorasOrd)
+      setTotalHorasExt(totalHorasExt)
+      setTotalHorasDobles(totalHorasDobles)
+      setTotalHorasTriples(totalHorasTriples)
+      setTotalHorasFeriados(totalHorasFeriados)
+      setTotalBruto(totalBruto)
+      setTotalDeducciones(totalDeducciones)
+      setTotalPlanilla(totalPlanilla)
+
+
+      //Construyo el set de datos para guardar en LibroSalario ->
+      const newLibroSalarios: LibroSalarios = {
+        idlibrosalarios: 0,
+        empleado_idempleado: empleado_idempleado,
+        periodopago_idperiodopago: periodopago_idperiodopago,
+        horas_dobles: horas_dobles,
+        horas_extras: horas_extras,
+        horas_feriadosnobl: 0,
+        horas_feriadosobl: horas_feriadosobl,
+        horas_ordinarias: horas_ordinarias,
+        horas_triples: horas_triples,
+        monto_deducciones_ley: monto_deducciones_ley,
+        monto_deducciones_prestamos: monto_deducciones_prestamos,
+        monto_deducciones_asignadas: 0,
+        monto_dobles: monto_dobles,
+        monto_extras: monto_extras,
+        monto_feriadosobl: monto_feriadosobl,
+        monto_ordinario: monto_ordinario,
+        monto_salario_bruto: monto_salario_bruto,
+        monto_salario_neto: monto_salario_neto,
+        monto_triple: monto_triple,
+        monto_feriadonobl: 0
+      }
+
+      const libro = await guardarLibroSalarios(newLibroSalarios)
+
+      libroDeducciones_Empleado.forEach((deduccion) => {
+
+        const newDeduccion = {
+          ...deduccion,
+          librosalarios_idlibrosalarios: libro!.idlibrosalarios!
+        }
+
+        guardarLibroDeducciones(newDeduccion)
+
+      })
+
     }//dejo de recorrer empleado 
+    setLoadingInfo(false)
   }
+
+
+  const handleClose = () => setOpenModal(false);
+
+
+  const handleResolve = (yes: boolean) => {
+
+    setOpenModal(false)
+
+    if (yes) {
+      procesarPlanilla()
+    }
+  }
+
+  const modalProcesarPlanillas = () => {
+    /*
+          IMPORTANTE: CADA VEZ QUE PROCESA PLANILLA SE BORRAN LAS ENTRADAS DEL LIBRO DE PAGOS DE ESE PERIODO PLANILLA
+        */
+
+    setMensajeModal("EL PROCESO DE GENERAR PLANILLA ELIMINA LOS CALCULOS ANTERIORES. ESTA DE ACUERDO?")
+    setOpenModal(true)
+
+  }
+
+
+  const handleCloseBoleta = () => setOpenModalBoleta(false);
+  const [idempleadoBoleta, setIdEmpleadoBoleta] = useState(0)
+  const [idperiodopagoBoleta, setIdPeriodoPagoBoleta] = useState("")
+
+
+  function generarBoletaPago(value: DataTable_type): void {
+
+    setIdEmpleadoBoleta(value.empleado_idempleado)
+    setIdPeriodoPagoBoleta(value.periodopago_idperiodopago)
+    setOpenModalBoleta(true)
+
+
+  }
+
   //Diseño de pagina 
   return (
     <div className="flex flex-col  sm:m-auto bg-white bg-opacity-60 sm:w-full mx-2 rounded-md border-solid border-2 border-green-700 ">
+
+      {openModal && <ModalYesNo
+
+        onClose={handleClose}
+        resolveSelection={handleResolve}
+        show={openModal}
+        mensaje={mensajeModal}
+      />
+      }
+
+      {openModalBoleta && <ModalBoletaPago
+
+        onClose={handleCloseBoleta}
+        show={openModalBoleta}
+        idempleado={idempleadoBoleta}
+        idperiodopago={idperiodopagoBoleta}
+      />
+      }
+
+
       <ToastContainer />
-      <div className="flex">
-        <div className="flex w-[70%] justify-center my-auto">
-          <p className={`${roboto.className} p-2  text-xl text-center  text-blue-700 `}>PROCESO DE APLICACION PLANILLAS || PERIODO -&gt;</p>
-          {loadingInfo && <div className="flex justify-center">
-            <Spinner aria-label="Cargando catalogos" size="xl" />
-          </div>
-          }
+      <div className="flex flex-row ">
+        <div className="flex  flex-grow justify-center my-auto">
+          <p className={`${roboto.className} p-2 text-lg md:text-xl text-center  text-blue-700 `}>PROCESO DE APLICACION PLANILLAS || PERIODO -&gt;</p>
         </div>
 
-        <div className="flex  w-[30%] justify-center bg-yellow-100">
+        <div className="flex  basis-48 justify-center bg-yellow-100">
           <div className="my-auto flex ">
             <Label className="w-full text-lg md:text-3xl text-center  text-red-600 font-semibold"> {periodoPagoActivo?.idperiodopago}</Label>
           </div>
         </div>
+        <div className="flex  basis-48 justify-center bg-yellow-100">
+          <div className="my-auto flex ">
+            <Label className="w-full text-lg md:text-3xl text-center  text-red-600 font-semibold"> {fechaInicioPeriodo.toLocaleDateString()}</Label>
+          </div>
+        </div>
+        <div className="flex justify-center bg-yellow-100">
+          <div className="my-auto flex ">
+            <Label className="w-full text-lg md:text-3xl text-center  text-red-600 font-semibold"> al</Label>
+          </div>
+        </div>
+
+        <div className="flex  basis-48 justify-center bg-yellow-100">
+          <div className="my-auto flex ">
+            <Label className="w-full text-lg md:text-3xl text-center  text-red-600 font-semibold"> {fechaFinalPeriodo.toLocaleDateString()}</Label>
+          </div>
+        </div>
+
+        {loadingInfo && <div className="flex justify-center">
+          <Spinner aria-label="Cargando catalogos" size="xl" />
+        </div>
+        }
 
       </div>
       <HR className="bg-black my-0" />
-      <div>
+      <div className="flex flex-col ">
+        <div className="flex  flex-row  flex-wrap justify-evenly gap-2 p-3">
+          {/* CUATRO: TOTAL EMPLEADOS */}
+          <div className="flex flex-col  border border-black rounded-xl md:shadow-lg md:shadow-slate-400 ring-1 ring-red-600  bg-yellow-200 p-1 md:p-3">
+            <p className="m-auto text-xs md:text-base">Total Empleados</p>
+            <HR className="bg-black my-0" />
+            <p className="m-auto  md:text-2xl md:font-bold  pt-4 text-xs  ">{totalEmpleado.toLocaleString()}</p>
+          </div>
+
+          {/* CUATRO: HORAS ORD */}
+          <div className="flex flex-col  border border-black rounded-xl md:shadow-lg md:shadow-slate-400 ring-1 ring-red-600  bg-cyan-200 p-1 md:p-3">
+            <p className="m-auto text-xs md:text-base">Horas Ord.</p>
+            <HR className="bg-black my-0" />
+            <p className="m-auto  md:text-2xl md:font-bold  pt-4 text-xs ">{totalHorasOrd.toLocaleString()}</p>
+          </div>
+
+          {/* CUATRO: HORAS EXT */}
+          <div className="flex flex-col  border border-black rounded-xl md:shadow-lg md:shadow-slate-400 ring-1 ring-red-600  bg-red-200 p-1 md:p-3">
+            <p className="m-auto text-xs md:text-base">Horas Ext.</p>
+            <HR className="bg-black my-0" />
+            <p className="m-auto  md:text-2xl md:font-bold  pt-4 text-xs ">{totalHorasExt.toLocaleString()}</p>
+          </div>
+
+          {/* CUATRO: HORAS DOBLES */}
+          <div className="flex flex-col  border border-black rounded-xl md:shadow-lg md:shadow-slate-400 ring-1 ring-red-600  bg-red-200 p-1 md:p-3">
+            <p className="m-auto text-xs md:text-base">Horas Dobles</p>
+            <HR className="bg-black my-0" />
+            <p className="m-auto  md:text-2xl md:font-bold  pt-4 text-xs ">{totalHorasDobles.toLocaleString()}</p>
+          </div>
+
+          {/* CUATRO: HORAS TRIPLES */}
+          <div className="flex flex-col  border border-black rounded-xl md:shadow-lg md:shadow-slate-400 ring-1 ring-red-600  bg-red-200 p-1 md:p-3">
+            <p className="m-auto text-xs md:text-base">Horas Triples</p>
+            <HR className="bg-black my-0" />
+            <p className="m-auto  md:text-2xl md:font-bold  pt-4 text-xs ">{totalHorasTriples.toLocaleString()}</p>
+          </div>
+
+          {/* CUATRO: HORAS FERIADOS */}
+          <div className="flex flex-col  border border-black rounded-xl md:shadow-lg md:shadow-slate-400 ring-1 ring-red-600  bg-red-200 p-1 md:p-3">
+            <p className="m-auto text-xs md:text-base">Horas Feriados</p>
+            <HR className="bg-black my-0" />
+            <p className="m-auto  md:text-2xl md:font-bold  pt-4 text-xs ">{totalHorasFeriados.toLocaleString()}</p>
+          </div>
+
+          {/* CUATRO: TOTAL SALARIO BRUTOS */}
+          <div className="flex flex-col  border border-black rounded-xl md:shadow-lg md:shadow-slate-400 ring-1 ring-red-600   p-1 md:p-3">
+            <p className="m-auto text-xs md:text-base">TOTAL BRUTO</p>
+            <HR className="bg-black my-0" />
+            <p className="m-auto  md:text-2xl md:font-bold  pt-4 text-xs ">{totalBruto.toLocaleString()}</p>
+          </div>
 
 
+          {/* CUATRO: TOTAL DEDUCIONES */}
+          <div className="flex flex-col  border border-black rounded-xl md:shadow-lg md:shadow-slate-400 ring-1 ring-red-600  bg-violet-300 p-1 md:p-3">
+            <p className="m-auto text-xs md:text-base">DEDUCIONES</p>
+            <HR className="bg-black my-0" />
+            <p className="m-auto  md:text-2xl md:font-bold  pt-4  text-xs">{totalDeducciones.toLocaleString()}</p>
+          </div>
+
+          {/* CUATRO: TOTAL SALARIO NETOS */}
+          <div className="flex flex-col  border border-black rounded-xl md:shadow-lg md:shadow-slate-400 ring-1 ring-red-600  text-red-600 p-1 md:p-3">
+            <p className="m-auto text-xs md:text-base">TOTAL PLANILLA</p>
+            <HR className="bg-black my-0" />
+            <p className="m-auto  md:text-2xl md:font-bold  pt-4  text-xs">{totalPlanilla.toLocaleString()}</p>
+          </div>
+        </div>
+        <div className="flex justify-start pl-4 text-xl text-red-700 font-bold animate-pulse">
+          {mensajeAction && <p>{mensajeAction}</p>}
+        </div>
         <div className="p-4">
           <Progress
             progress={progresoPlanilla}
@@ -496,9 +817,9 @@ export default function Form_Persona() {
 
         <div className="mt-3 overflow-scroll max-h-96">
           <Table hoverable className="text-xs">
-            <Table.Head>
+            <Table.Head className="sticky top-0 z-10">
               <Table.HeadCell>Código</Table.HeadCell>
-              <Table.HeadCell>Nombre</Table.HeadCell>
+              <Table.HeadCell >Nombre</Table.HeadCell>
               <Table.HeadCell>Salario Hora</Table.HeadCell>
               <Table.HeadCell>Horas Ord</Table.HeadCell>
               <Table.HeadCell>Horas Ext</Table.HeadCell>
@@ -521,22 +842,22 @@ export default function Form_Persona() {
 
                 >
                   <Table.Cell>{value.codigo_empleado}</Table.Cell>
-                  <Table.Cell>{value.nombre_completo}</Table.Cell>
+                  <Table.Cell >{value.nombre_completo}</Table.Cell>
                   <Table.Cell>{value.salario_hora.toLocaleString()}</Table.Cell>
-                  <Table.Cell>{value.horas_ordinarias}</Table.Cell>
-                  <Table.Cell>{value.horas_extras}</Table.Cell>
-                  <Table.Cell>{value.horas_dobles}</Table.Cell>
-                  <Table.Cell>{value.horas_triples}</Table.Cell>
-                  <Table.Cell>{value.horas_feriadosobl}</Table.Cell>
-                  <Table.Cell>{value.monto_salario_bruto.toLocaleString()}</Table.Cell>
+                  <Table.Cell>{value.horas_ordinarias.toLocaleString()}</Table.Cell>
+                  <Table.Cell>{value.horas_extras.toLocaleString()}</Table.Cell>
+                  <Table.Cell>{value.horas_dobles.toLocaleString()}</Table.Cell>
+                  <Table.Cell>{value.horas_triples.toLocaleString()}</Table.Cell>
+                  <Table.Cell>{value.horas_feriadosobl.toLocaleString()}</Table.Cell>
+                  <Table.Cell className="bg-blue-400 bg-opacity-10">{value.monto_salario_bruto.toLocaleString()}</Table.Cell>
                   <Table.Cell>{value.monto_deducciones_ley.toLocaleString()}</Table.Cell>
                   <Table.Cell>{value.monto_deducciones_prestamos.toLocaleString()}</Table.Cell>
-                  <Table.Cell>{value.monto_salario_neto.toLocaleString()}</Table.Cell>
+                  <Table.Cell className="bg-green-400 bg-opacity-10" >{value.monto_salario_neto.toLocaleString()}</Table.Cell>
 
                   <Table.Cell className="flex justify-center">
                     <div className="flex justify-between gap-1  ">
-                      <IconEdit className="cursor-pointer" />
-                      <IconDelete className="cursor-pointer" />
+                      <IconEdit className="cursor-pointer" onClick={() => generarBoletaPago(value)} />
+
                     </div>
                   </Table.Cell>
                 </Table.Row>
@@ -553,8 +874,9 @@ export default function Form_Persona() {
       <HR className="my-0 bg-black" />
 
       <div className="flex flex-row p-4 gap-3 justify-center">
-        <Button color="failure" onClick={procesarPlanilla}> Procesar </Button>
-        <Button onClick={() => navegate.push("/")}> Cancelar </Button>
+        <Button color="failure" onClick={modalProcesarPlanillas}> Procesar </Button>
+        <Button color="blue" > Generar Boletas Pago </Button>
+        <Button onClick={() => navegate.push("/")}> Salir </Button>
       </div>
     </div>
   );

@@ -220,24 +220,22 @@ model Empleado {
   banco_idbanco    Int?
   persona_idpersona Int @unique
   poliza_numero_poliza String?
-  proyecto_presupuesto Int?
-  puesto_idpuesto  Int?
+  proyecto_presupuesto Int
+  puesto_idpuesto  Int
   terminacion_idterminacion Int?
   unidad_pago Int?
+  LibroSalarios LibroSalarios[]
+  DeduccionesParticulares DeduccionesParticulares[]
+  LibroDeducciones LibroDeducciones[]
   
   // Relaciones
   banco            Banco? @ignore @relation(fields: [banco_idbanco], references: [idbanco])
   persona          Persona?  @relation(fields: [persona_idpersona], references: [idpersona])
   poliza           Poliza? @ignore @relation(fields: [poliza_numero_poliza], references: [numero_poliza])
-  proyecto         Proyecto? @ignore @relation(fields: [proyecto_presupuesto], references: [presupuesto])
-  puesto           Puesto? @ignore @relation(fields: [puesto_idpuesto], references: [idpuesto])
+  proyecto         Proyecto  @relation(fields: [proyecto_presupuesto], references: [presupuesto])
+  puesto           Puesto  @relation(fields: [puesto_idpuesto], references: [idpuesto])
   terminacion      Terminacion? @ignore @relation(fields: [terminacion_idterminacion], references: [idterminacion])
 
-  LibroSalarios LibroSalarios[]
-
-  DeduccionesParticulares DeduccionesParticulares[]
-
-  LibroDeducciones LibroDeducciones[]
 }
 
 model LibroSalarios {
@@ -259,12 +257,15 @@ model LibroSalarios {
   monto_salario_bruto Float
   monto_salario_neto Float
   monto_triple      Float
-  empleado_idempleado Int?
-  periodopago_idperiodopago String?
+  empleado_idempleado Int
+  periodopago_idperiodopago String
+
+  LibroDeducciones LibroDeducciones[]
   
   // Relaciones
-  empleado         Empleado? @ignore  @relation(fields: [empleado_idempleado], references: [idempleado])
-  periodopago      PeriodoPago? @ignore @relation(fields: [periodopago_idperiodopago], references: [idperiodopago])
+  empleado         Empleado  @relation(fields: [empleado_idempleado], references: [idempleado])
+  periodopago      PeriodoPago  @relation(fields: [periodopago_idperiodopago], references: [idperiodopago])
+
 }
 
 model LibroDeducciones {
@@ -273,10 +274,12 @@ model LibroDeducciones {
 	montoaplicado Float
 	empleado_idempleado Int
 	periodopago_idperiodopago String  @db.VarChar(7)
+  librosalarios_idlibrosalarios Int
 
   // Relaciones
-  empleado         Empleado? @ignore  @relation(fields: [empleado_idempleado], references: [idempleado])
-  periodopago      PeriodoPago? @ignore @relation(fields: [periodopago_idperiodopago], references: [idperiodopago])
+  empleado         Empleado    @relation(fields: [empleado_idempleado], references: [idempleado])
+  periodopago      PeriodoPago  @relation(fields: [periodopago_idperiodopago], references: [idperiodopago])
+  libroSalario     LibroSalarios @relation(fields: [librosalarios_idlibrosalarios], references: [idlibrosalarios])
 
 }
 

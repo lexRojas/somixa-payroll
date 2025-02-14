@@ -1,4 +1,4 @@
-import { Persona } from "@prisma/client";
+import { LibroDeducciones, Persona, Proyecto, Puesto } from "@prisma/client";
 
 export interface Usuario {
   nombre: string;
@@ -33,6 +33,8 @@ export interface Empleado_interface {
   terminacion_idterminacion: number;
   unidad_pago: number;
   persona: Persona;
+  proyecto: Proyecto;
+  puesto: Puesto;
 }
 
 export interface Vista_Empleados {
@@ -120,10 +122,24 @@ export type vista_deducciones_particulares_type = {
   periodopago_idperiodopago: string;
 };
 
-export type vista_libro_salarios_type = {
-  empleado_idempleado: number;
-  periodopago_idperiodopago: string;
+export interface Persona_interface {
+  idpersona: number;
+  apellido1: string;
+  apellido2: string;
+  condicion: string;
+  direccion: string | null;
+  correo_electronico: string | null;
+  genero: string;
+  nombre1: string;
+  nombre2: string | null;
   nombre_completo: string;
+  telefono: string | null;
+  tipoasegurado: string | null;
+  estado_civil_idestado_civil1: number;
+  nacionalidad_id_nacionalidad: number;
+}
+
+export interface LibroSalarios_interface {
   idlibrosalarios: number;
   horas_dobles: number;
   horas_extras: number;
@@ -142,4 +158,8 @@ export type vista_libro_salarios_type = {
   monto_salario_bruto: number;
   monto_salario_neto: number;
   monto_triple: number;
-};
+  empleado_idempleado: number;
+  periodopago_idperiodopago: string;
+  empleado: Empleado_interface;
+  LibroDeducciones: LibroDeducciones[];
+}

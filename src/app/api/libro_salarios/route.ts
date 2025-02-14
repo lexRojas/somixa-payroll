@@ -43,6 +43,8 @@ export async function POST(req: Request) {
       periodopago_idperiodopago,
     } = body;
 
+    
+
     const data = await prisma.libroSalarios.create({
       data: {
         horas_dobles,
