@@ -10,10 +10,8 @@ import { DeduccionesParticulares, PeriodoPago } from "@prisma/client";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { loadPeriodoPagoActivo } from "@/controller/periodo_pago";
-
 import '@/app/(home)/procesos/planilla/planilla.css'
-import Image from "next/image";
-import lupa from '@/../public/images/lupa-w.webp'
+import { MdOutlineSearch as Lupa } from "react-icons/md";
 import notify from "@/scripts/notify";
 import { vista_deducciones_particulares_type, Vista_Empleados } from "@/modelos/modelos";
 import ModalEmpleados from "@/components/ModalEmpleados";
@@ -300,7 +298,7 @@ export default function Form_Persona() {
                 disabled
               />
               <div >
-                <Button className="py-1.5" onClick={() => setOpenModal(true)}><Image alt='Buscar' src={lupa} className="max-w-3" />  </Button>
+                <Button className="py-1.5" onClick={() => setOpenModal(true)}><Lupa />  </Button>
               </div>
             </div>
 

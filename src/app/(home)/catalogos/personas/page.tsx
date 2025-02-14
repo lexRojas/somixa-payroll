@@ -9,8 +9,8 @@ import { EstadoCivil, Nacionalidad, Persona } from "@prisma/client";
 import notify from "@/scripts/notify";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
-import Image from "next/image";
-import lupa from '@/../public/images/lupa-w.webp'
+
+import { MdOutlineSearch as Lupa } from "react-icons/md";
 import ModalPersonas from "@/components/ModalPersonas";
 import { loadNacionalidad } from "@/controller/nacionalidad";
 import { loadEstadoCivil } from "@/controller/estado_civil";
@@ -261,7 +261,7 @@ export default function Form_Persona() {
           </div>
 
           <div className="flex self-end h-10">
-            <Button onClick={() => setOpenModal(true)}><Image alt='Buscar' src={lupa} className="w-5" />  </Button>
+            <Button onClick={() => setOpenModal(true)}><Lupa size={20}/>  </Button>
           </div>
         </div>
 

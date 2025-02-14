@@ -1,7 +1,6 @@
 import { Button, Modal, Table, TextInput } from "flowbite-react"
 import { ChangeEvent, useEffect, useState } from "react"
-import check from '@/../public/images/check.webp'
-import Image from "next/image";
+import { MdAdsClick } from "react-icons/md";
 import { Persona } from "@prisma/client";
 
 
@@ -120,7 +119,7 @@ function ModalPersonas(props: ModalPersonasProps) {
                                 <Table.Cell>{value.idpersona}</Table.Cell>
                                 <Table.Cell>{value.nombre_completo}</Table.Cell>
                                 <Table.Cell onClick={() => resolveSelection(value)} className="flex justify-center cursor-pointer">
-                                     <Image src={check} alt="check" width={20} /> 
+                                     <MdAdsClick /> 
                                 </Table.Cell>
                             </Table.Row>
                         ))}

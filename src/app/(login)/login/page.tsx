@@ -6,11 +6,7 @@ import { Roboto_Condensed } from "next/font/google";
 import { useRouter } from "next/navigation";
 import { verificarAcceso } from "../../lib/data";
 
-import denegado from "@/../public/images/denegado.webp"
-
-
-import Image from "next/image";
-
+import { MdOutlineNoEncryptionGmailerrorred as Denegado } from "react-icons/md";
 
 const roboto = Roboto_Condensed({
   style: 'normal',
@@ -135,7 +131,7 @@ export default function Home() {
 
       {accessDenegate && <div className="flex flex-row p-3">
         <div>
-          <Image src={denegado} alt="denegado" className="logo" />
+          <Denegado size={50} color="red" />
         </div  >
         <div className="flex items-center translate-x-3  align-middle text-lg text-red-900 font-bold pl-3">
           <p>Usuario o clave incorrecta</p>
