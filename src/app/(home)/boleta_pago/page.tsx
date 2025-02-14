@@ -30,7 +30,7 @@ export default function first() {
     const generarBoletasPago = () => {
 
 
-        converPDF(containerRef)
+        converPDF(containerRef, "boleta_pago")
 
 
     }
