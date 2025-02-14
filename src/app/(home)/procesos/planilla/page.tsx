@@ -532,35 +532,35 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   border-t  p-1">
               <Label htmlFor="horaInicio1" className="text-center block mb-0 text-sm font-medium text-gray-900">Entrada (HH:MM)</Label>
-              <TextInput
+              <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaInicio1}
                 name="horaInicio1"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   border-t  p-1">
               <Label htmlFor="horaFinal1" className="text-center block mb-0 text-sm font-medium text-gray-900">Salida (HH:MM)</Label>
-              <TextInput
+              <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaFinal1}
                 name="horaFinal1"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-t  border-r p-1   rounded-se-xl">
               <Label htmlFor="almuerzo1" className="text-center block mb-0 text-sm font-medium text-gray-900">H Almuerzo</Label>
-              <TextInput
+              <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.almuerzo1}
                 name="almuerzo1"
                 type="number"
                 placeholder="1"
-                sizing="sm"
               />
             </div>
 
@@ -586,35 +586,35 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaInicio2}
                 name="horaInicio2"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaFinal2}
                 name="horaFinal2"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-r p-1   ">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.almuerzo2}
                 name="almuerzo2"
                 type="number"
                 placeholder="1"
-                sizing="sm"
               />
             </div>
 
@@ -640,35 +640,35 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-500 border-black   p-1">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaInicio3}
                 name="horaInicio3"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-500 border-black   p-1">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaFinal3}
                 name="horaFinal3"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-500 border-black   border-r p-1   ">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.almuerzo3}
                 name="almuerzo3"
                 type="number"
                 placeholder="1"
-                sizing="sm"
               />
             </div>
 
@@ -694,35 +694,35 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaInicio4}
                 name="horaInicio4"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaFinal4}
                 name="horaFinal4"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-r p-1   ">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.almuerzo4}
                 name="almuerzo4"
                 type="number"
                 placeholder="1"
-                sizing="sm"
               />
             </div>
 
@@ -748,35 +748,35 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaInicio5}
                 name="horaInicio5"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaFinal5}
                 name="horaFinal5"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-r p-1   ">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.almuerzo5}
                 name="almuerzo5"
                 type="number"
                 placeholder="1"
-                sizing="sm"
               />
             </div>
 
@@ -802,35 +802,35 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaInicio6}
                 name="horaInicio6"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaFinal6}
                 name="horaFinal6"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-r p-1   ">
 
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.almuerzo6}
                 name="almuerzo6"
                 type="number"
                 placeholder="1"
-                sizing="sm"
               />
             </div>
 
@@ -853,33 +853,33 @@ export default function Form_Persona() {
               </div>
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   border-b p-1">
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaInicio7}
                 name="horaInicio7"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black    border-b p-1">
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaFinal7}
                 name="horaFinal7"
                 type="time"
                 placeholder="HH:MM"
-                sizing="sm"
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black    border-b border-r p-1   rounded-ee-xl">
-              <TextInput
+            <input
+                className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.almuerzo7}
                 name="almuerzo7"
                 type="number"
                 placeholder="1"
-                sizing="sm"
               />
             </div>
           </div>

@@ -17,7 +17,7 @@
   appearance: none; 
 } */
 
-select {
+.custom-select>select {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -25,9 +25,8 @@ select {
   border: 1px solid #ccc;
   background-color: #fff;
   position: relative;
-  width: minmax(4rem, 6rem);
-  font-size: x-small;
-  border-radius: 10px;
+  width: 80%;
+  font-size: clamp(0.8rem, 2vw, 1rem);
   align-self: self-end;
   margin: auto;
 }
@@ -35,12 +34,33 @@ select {
 option {
   padding-right: 5px;
 }
-select::after {
+.custom-select> select::after {
   content: "\2193"; /* Unicode para la flecha hacia abajo */
-  font-size: 10px; /* Ajusta el tamaño de la flecha */
+  font-size: clamp(0.5rem, 1vw, 1rem); /* Ajusta el tamaño de la flecha */
   position: absolute;
+  width: 1px;
   right: 10px;
   top: 50%;
   transform: translateY(-50%); /* Centra la flecha verticalmente */
   pointer-events: none; /* Asegura que la flecha no interfiera con la selección */
+}
+
+.custom-input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+
+  padding: 5px 1px 5px 5px; /* Espaciado interno */
+  border: 1px solid #ccc;
+  background-color: #fff;
+  position: relative;
+  width: 80%;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+
+  align-self: self-end;
+  margin-left: auto;
+  margin-right: auto;
 }
