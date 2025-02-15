@@ -40,3 +40,4 @@ yarn-error.log*
 next-env.d.ts
 
 src/app/api/reportes/route.ts
+doc

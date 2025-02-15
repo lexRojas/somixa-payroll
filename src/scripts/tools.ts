@@ -117,3 +117,18 @@ export function extraerFechaFromPrismaDate(fecha: Date) {
 
   return new Date(yy, mm, dd);
 }
+
+export function extraerFechaToStr(fecha: Date): string {
+  // Obtener el día, mes y año
+
+  const newDate:Date = new Date(fecha)
+
+
+  const dd = newDate.getUTCDate();
+  const mm = newDate.getMonth()+1; // Los meses comienzan en 0
+  const yy = newDate.getFullYear();
+
+  const fecha_str = `${dd.toString().padStart(2, "0")}-${mm.toString().padStart(2, "0")}-${yy}`;
+
+  return fecha_str;
+}
