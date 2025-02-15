@@ -52,12 +52,12 @@ export default function Form_Persona() {
     asistencia7: "TRA",
 
     fecha1: new Date(),
-    horaInicio1: "08:00",
+    horaInicio1: "07:00",
     horaFinal1: "17:00",
     almuerzo1: 1,
 
     fecha2: new Date(),
-    horaInicio2: "08:00",
+    horaInicio2: "07:00",
     horaFinal2: "17:00",
     almuerzo2: 1,
 
@@ -67,22 +67,22 @@ export default function Form_Persona() {
     almuerzo3: 1,
 
     fecha4: new Date(),
-    horaInicio4: "08:00",
+    horaInicio4: "07:00",
     horaFinal4: "17:00",
     almuerzo4: 1,
 
     fecha5: new Date(),
-    horaInicio5: "08:00",
+    horaInicio5: "07:00",
     horaFinal5: "17:00",
     almuerzo5: 1,
 
     fecha6: new Date(),
-    horaInicio6: "08:00",
+    horaInicio6: "07:00",
     horaFinal6: "17:00",
     almuerzo6: 1,
 
     fecha7: new Date(),
-    horaInicio7: "08:00",
+    horaInicio7: "07:00",
     horaFinal7: "14:00",
     almuerzo7: 1,
 
@@ -586,7 +586,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaInicio2}
@@ -597,7 +597,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaFinal2}
@@ -608,7 +608,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-r p-1   ">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.almuerzo2}
@@ -640,7 +640,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-500 border-black   p-1">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaInicio3}
@@ -651,7 +651,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-500 border-black   p-1">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaFinal3}
@@ -662,7 +662,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-500 border-black   border-r p-1   ">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.almuerzo3}
@@ -694,7 +694,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaInicio4}
@@ -705,7 +705,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaFinal4}
@@ -716,7 +716,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-r p-1   ">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.almuerzo4}
@@ -748,7 +748,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaInicio5}
@@ -759,7 +759,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaFinal5}
@@ -770,7 +770,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-r p-1   ">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.almuerzo5}
@@ -802,7 +802,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaInicio6}
@@ -813,7 +813,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaFinal6}
@@ -824,7 +824,7 @@ export default function Form_Persona() {
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-r p-1   ">
 
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.almuerzo6}
@@ -853,7 +853,7 @@ export default function Form_Persona() {
               </div>
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   border-b p-1">
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaInicio7}
@@ -863,7 +863,7 @@ export default function Form_Persona() {
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black    border-b p-1">
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.horaFinal7}
@@ -873,7 +873,7 @@ export default function Form_Persona() {
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black    border-b border-r p-1   rounded-ee-xl">
-            <input
+              <input
                 className="custom-input"
                 onChange={handleChanges}
                 value={dataForm.almuerzo7}
