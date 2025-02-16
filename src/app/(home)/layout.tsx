@@ -6,6 +6,7 @@ import "@/app/globals.css";
 
 import Footer from "@/components/Footer";
 import { MenuBar } from "@/components/menu";
+import InfoPeriodo from "@/components/InfoPeriodo";
 
 
 
@@ -30,8 +31,13 @@ export default function RootLayout({
           <main className="flex flex-grow flex-col container">
             {children}
           </main>
-          <footer className="flex flex-wrap items-center justify-center">
+          <footer className="flex flex-wrap ">
+
+
+            <InfoPeriodo />
             <Footer />
+
+
           </footer >
         </div>
       </body >
