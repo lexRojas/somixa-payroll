@@ -24,6 +24,15 @@ export const loadLibroSalarios_tabla_empleado = async (
   }
 };
 
+//libroSalarios extendido con empleados y persona
+export const loadLibroSalarios_planilla = async (idperiodopago: string) => {
+  const response = await fetch(`/api/libro_salarios_planilla/${idperiodopago}`);
+  if (response.ok) {
+    const data = await response.json();
+    return data;
+  }
+};
+
 //guardar persona
 export const guardarLibroSalarios = async (
   data: LibroSalarios,

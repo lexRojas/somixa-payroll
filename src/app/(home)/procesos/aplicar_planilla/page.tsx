@@ -22,7 +22,7 @@ import { Empleado_interface, LibroSalarios_interface, vista_deducciones_particul
 import { loadCalendarioXPeriodoPago } from "@/controller/calendario";
 import { extraerFechaFromPrismaDate } from "@/scripts/tools";
 import { ModalYesNo } from "@/components/ModalYesNo";
-import { borrarLibroSalarios_x_PeriodoPlanilla, guardarLibroSalarios, loadLibroSalarios_tabla } from "@/controller/libro_salarios";
+import { borrarLibroSalarios_x_PeriodoPlanilla, guardarLibroSalarios, loadLibroSalarios_planilla, loadLibroSalarios_tabla } from "@/controller/libro_salarios";
 import { borrarLibroDeducciones_x_PeriodoPlanilla, guardarLibroDeducciones } from "@/controller/libro_deducciones";
 import { ModalBoletaPago } from "@/components/ModallBoletaPago";
 
@@ -151,7 +151,7 @@ export default function Form_Persona() {
 
       const periodoPagoActivo: PeriodoPago = await loadPeriodoPagoActivo()
 
-      const libroSalarios_tabla: LibroSalarios_interface[] = await loadLibroSalarios_tabla()
+      const libroSalarios_tabla: LibroSalarios_interface[] = await loadLibroSalarios_planilla(periodoPagoActivo.idperiodopago)
 
       if (libroSalarios_tabla.length > 0) {
 

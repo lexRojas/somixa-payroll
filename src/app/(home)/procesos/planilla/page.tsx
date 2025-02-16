@@ -171,7 +171,33 @@ export default function Form_Persona() {
       flagError26 ||
       flagError27
 
-    console.log(erroresFlag)
+    if (name == 'horaInicio3' && value && dataForm.horaFinal3) {
+      const horas = calcularDiferenciaEnHoras(value, dataForm.horaFinal3)
+      console.log(horas)
+      if (horas > 0) {
+        setDataForm((prevState) => ({
+          ...prevState,
+          ["asistencia3"]: "TRA"
+        }))
+
+      }
+    }
+
+    if (name == 'horaFinal3' && value && dataForm.horaInicio3) {
+      const horas = calcularDiferenciaEnHoras(dataForm.horaInicio3,value )
+      console.log(horas)
+      if (horas > 0) {
+        setDataForm((prevState) => ({
+          ...prevState,
+          ["asistencia3"]: "TRA"
+        }))
+
+      }
+    }
+
+
+
+
 
     if (erroresFlag) {
       setError('La hora inicial debe ser menor que la hora final')
