@@ -1,16 +1,16 @@
 import { NextResponse } from "next/server";
-import prisma from "../../lib/prisma"; // Ajusta la ruta a tu archivo `prisma.ts`
+import prisma from "@/app/lib/prisma";
 import { Prisma } from "@prisma/client";
 
 // Manejar solicitudes GET
 export async function GET() {
   try {
-    const proyecto = await prisma.proyecto.findMany();
-    return NextResponse.json(proyecto, { status: 200 });
+    const banco = await prisma.banco.findMany();
+    return NextResponse.json(banco, { status: 200 });
   } catch (error) {
-    console.error("Error al obtener proyectos:", error);
+    console.error("Error al obtener estados civiles:", error);
     return NextResponse.json(
-      { error: "Error al obtener los proyectos" },
+      { error: "Error al obtener los estados civiles" },
       { status: 500 },
     );
   }
@@ -20,39 +20,39 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { presupuesto, proyecto } = body;
+    const { descripcion_corta, descripcion_larga, estado } = body;
 
     // Validación básica
-    if (!presupuesto) {
+    if (!descripcion_corta) {
       return NextResponse.json(
         { error: "descripcion corta es obligatoria" },
         { status: 400 },
       );
     }
 
-    const nuevo_proyecto = await prisma.proyecto.create({
-      data: { presupuesto, proyecto },
+    const banco = await prisma.banco.create({
+      data: { descripcion_corta, descripcion_larga, estado },
     });
 
-    return NextResponse.json(nuevo_proyecto, { status: 201 });
+    return NextResponse.json(banco, { status: 201 });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       // Manejo de error de cliente duplicado
       if (error.code === "P2002") {
         // Prisma error code for unique constraint violation
         return NextResponse.json(
-          { error: "El proyecto con este id ya existe" },
+          { error: "El banco con este id ya existe" },
           { status: 409 }, // Conflict status code
         );
       }
     }
 
     // Log de error general
-    console.error("Error al crear un proyecto", error);
+    console.error("Error al crear un banco", error);
 
     // Respuesta genérica en caso de error inesperado
     return NextResponse.json(
-      { error: "No fue posible crear el puesto" },
+      { error: "No fue posible crear el banco" },
       { status: 500 },
     );
   }

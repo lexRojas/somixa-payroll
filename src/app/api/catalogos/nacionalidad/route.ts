@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import prisma from "../../lib/prisma"; // Ajusta la ruta a tu archivo `prisma.ts`
+import prisma from "@/app/lib/prisma";
 import { Prisma } from "@prisma/client";
 
 // Manejar solicitudes GET

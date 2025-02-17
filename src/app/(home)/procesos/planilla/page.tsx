@@ -52,38 +52,36 @@ export default function Form_Persona() {
     asistencia7: "TRA",
 
     fecha1: new Date(),
-    horaInicio1: "07:00",
-    horaFinal1: "17:00",
-    almuerzo1: 1,
-
     fecha2: new Date(),
-    horaInicio2: "07:00",
-    horaFinal2: "17:00",
-    almuerzo2: 1,
-
     fecha3: new Date(),
-    horaInicio3: "00:00",
-    horaFinal3: "00:00",
-    almuerzo3: 1,
-
     fecha4: new Date(),
-    horaInicio4: "07:00",
-    horaFinal4: "17:00",
-    almuerzo4: 1,
-
     fecha5: new Date(),
-    horaInicio5: "07:00",
-    horaFinal5: "17:00",
-    almuerzo5: 1,
-
     fecha6: new Date(),
-    horaInicio6: "07:00",
-    horaFinal6: "17:00",
-    almuerzo6: 1,
-
     fecha7: new Date(),
+
+
+    horaInicio1: "07:00",
+    horaInicio2: "07:00",
+    horaInicio3: "00:00",
+    horaInicio4: "07:00",
+    horaInicio5: "07:00",
+    horaInicio6: "07:00",
     horaInicio7: "07:00",
+
+    horaFinal1: "17:00",
+    horaFinal2: "17:00",
+    horaFinal3: "00:00",
+    horaFinal4: "17:00",
+    horaFinal5: "17:00",
+    horaFinal6: "17:00",
     horaFinal7: "14:00",
+
+    almuerzo1: 1,
+    almuerzo2: 1,
+    almuerzo3: 1,
+    almuerzo4: 1,
+    almuerzo5: 1,
+    almuerzo6: 1,
     almuerzo7: 1,
 
     horas_ordinarias1: 0,
@@ -254,7 +252,6 @@ export default function Form_Persona() {
       notificador.showToastError("No se puede generar planilla sin un empleado definido")
     }
 
-
     if (validacion_OK) {
 
 
@@ -392,11 +389,10 @@ export default function Form_Persona() {
     } else {
       notificador.showToastError("No hay datos de este empleado para este periodo")
 
-
       const fechaInicio: Date = new Date(periodoPagoActivo!.fechainicio!)
 
-
       fijarJornadaInicial(fechaInicio, persona.idempleado, periodoPagoActivo!.idperiodopago)
+      setValidacion(true)
 
     }
     setOpenModal(false)
@@ -456,9 +452,34 @@ export default function Form_Persona() {
       fecha5: dia5,
       fecha6: dia6,
       fecha7: dia7,
+
+      horaInicio1: "07:00",
+      horaInicio2: "07:00",
+      horaInicio3: "00:00",
+      horaInicio4: "07:00",
+      horaInicio5: "07:00",
+      horaInicio6: "07:00",
+      horaInicio7: "07:00",
+  
+      horaFinal1: "17:00",
+      horaFinal2: "17:00",
+      horaFinal3: "00:00",
+      horaFinal4: "17:00",
+      horaFinal5: "17:00",
+      horaFinal6: "17:00",
+      horaFinal7: "14:00",
+  
+      almuerzo1: 1,
+      almuerzo2: 1,
+      almuerzo3: 1,
+      almuerzo4: 1,
+      almuerzo5: 1,
+      almuerzo6: 1,
+      almuerzo7: 1,
     }
 
     setDataForm(newJornadaInicial)
+    
   }
 
   //Diseño de pagina 

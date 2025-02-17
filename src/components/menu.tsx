@@ -35,7 +35,7 @@ export function MenuBar() {
                             <ul className="">
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/personas">Personas</a></li>
                                 <hr></hr>
-                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="#">Ausencias</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/asistencia">Asistencias</a></li>
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="#">Nacionalidades</a></li>
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="#">Estados Civiles</a></li>
                                 <hr></hr>

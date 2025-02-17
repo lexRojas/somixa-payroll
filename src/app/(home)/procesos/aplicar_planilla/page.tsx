@@ -874,7 +874,11 @@ export default function Form_Persona() {
       <HR className="my-0 bg-black" />
 
       <div className="flex flex-row p-4 gap-3 justify-center">
-        <Button color="failure" onClick={modalProcesarPlanillas}> Procesar </Button>
+        <Button
+          color="failure"
+          onClick={modalProcesarPlanillas}
+          disabled={loadingInfo}
+        > Procesar </Button>
         <Button color="blue" > Generar Boletas Pago </Button>
         <Button onClick={() => navegate.push("/")}> Salir </Button>
       </div>

@@ -1,16 +1,16 @@
 import { NextResponse } from "next/server";
-import prisma from "../../lib/prisma"; // Ajusta la ruta a tu archivo `prisma.ts`
+import prisma from "@/app/lib/prisma";
 import { Prisma } from "@prisma/client";
 
 // Manejar solicitudes GET
 export async function GET() {
   try {
-    const asistencia = await prisma.asistencia.findMany();
-    return NextResponse.json(asistencia, { status: 200 });
+    const proyecto = await prisma.proyecto.findMany();
+    return NextResponse.json(proyecto, { status: 200 });
   } catch (error) {
-    console.error("Error al obtener estados civiles:", error);
+    console.error("Error al obtener proyectos:", error);
     return NextResponse.json(
-      { error: "Error al obtener los estados civiles" },
+      { error: "Error al obtener los proyectos" },
       { status: 500 },
     );
   }
@@ -20,39 +20,39 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { descripcion_larga, sigla } = body;
+    const { presupuesto, proyecto } = body;
 
     // Validación básica
-    if (!descripcion_larga) {
+    if (!presupuesto) {
       return NextResponse.json(
         { error: "descripcion corta es obligatoria" },
         { status: 400 },
       );
     }
 
-    const asistencia = await prisma.asistencia.create({
-      data: { descripcion_larga, sigla },
+    const nuevo_proyecto = await prisma.proyecto.create({
+      data: { presupuesto, proyecto },
     });
 
-    return NextResponse.json(asistencia, { status: 201 });
+    return NextResponse.json(nuevo_proyecto, { status: 201 });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       // Manejo de error de cliente duplicado
       if (error.code === "P2002") {
         // Prisma error code for unique constraint violation
         return NextResponse.json(
-          { error: "ya existe" },
+          { error: "El proyecto con este id ya existe" },
           { status: 409 }, // Conflict status code
         );
       }
     }
 
     // Log de error general
-    console.error("Error al crear ", error);
+    console.error("Error al crear un proyecto", error);
 
     // Respuesta genérica en caso de error inesperado
     return NextResponse.json(
-      { error: "No fue posible crear el usuario" },
+      { error: "No fue posible crear el puesto" },
       { status: 500 },
     );
   }
