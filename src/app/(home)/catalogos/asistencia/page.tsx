@@ -1,9 +1,7 @@
 'use client'
 
 import { ChangeEvent, useEffect, useState } from "react";
-import { Table, Pagination, Flowbite, TextInput, Spinner, HR, Button } from "flowbite-react";
-import { customThemePagination, customThemeTableHead } from "@/scripts/themes";
-import { IconDelete, IconEdit } from "@/components/icons/Icons";
+import { TextInput, Spinner, HR, Button } from "flowbite-react";
 import { Roboto_Condensed } from "next/font/google";
 import { useRouter } from "next/navigation";
 import notify from "@/scripts/notify";
@@ -11,6 +9,7 @@ import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { Asistencia } from "@prisma/client";
 import { loadAsistencia } from "@/controller/asistencia";
+import TablasFiltros from "@/components/TablaFiltros";
 
 
 const roboto = Roboto_Condensed({
@@ -36,20 +35,12 @@ export default function Page() {
     }
 
 
-    const itemsPerPage = 5; // Mostrar 10 registros por página
-    const [currentPage, setCurrentPage] = useState(1);
     const [loadingInfo, setLoadingInfo] = useState(false)
     const [dataForm, setDataForm] = useState(blankForm)
     const [data, setData] = useState<Asistencia[]>([])
     const [modifyStatus, setModifyStatus] = useState(false)
 
-    // Calcular los datos a mostrar en la página actual
-    const indexOfLastItem = currentPage * itemsPerPage;
-    const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-    const currentData = data.slice(indexOfFirstItem, indexOfLastItem);
 
-    // Calcular el número total de páginas
-    const totalPages = Math.ceil(data!.length / itemsPerPage);
 
     useEffect(() => {
 
@@ -90,7 +81,6 @@ export default function Page() {
 
     const modifyItem = (item: Asistencia) => {
         setModifyStatus(true)
-
 
         setDataForm(prevState => ({
             ...prevState,
@@ -146,60 +136,33 @@ export default function Page() {
                 </div>
             </div>
 
-            <div className="overflow-x-auto p-3">
-                <Flowbite theme={{ theme: customThemeTableHead }}>
-                    <Table hoverable striped >
-                        <Table.Head className="bg-slate-700 ">
-                            <Table.HeadCell>ID</Table.HeadCell>
-                            <Table.HeadCell>Nombre</Table.HeadCell>
-                            <Table.HeadCell>Email</Table.HeadCell>
-                            <Table.HeadCell>Acciones</Table.HeadCell>
-                        </Table.Head>
-                        <Table.Body className="divide-y">
-                            {currentData!.map((item, index) => (
-                                <Table.Row key={index} className="bg-white dark:border-gray-700 dark:bg-gray-800">
-                                    <Table.Cell>{item.id}</Table.Cell>
-                                    <Table.Cell>{item.sigla}</Table.Cell>
-                                    <Table.Cell>{item.descripcion_larga}</Table.Cell>
-                                    <Table.Cell className="flex justify-center">
-                                        <div className="flex justify-between gap-1  ">
-                                            <IconEdit onClick={() => modifyItem(item)} className="cursor-pointer" height={15} />
-                                            <IconDelete onClick={() => deleteItem(item)} className="cursor-pointer" height={15} />
-                                        </div>
-                                    </Table.Cell>
-                                </Table.Row>
-                            ))}
-                        </Table.Body>
-                    </Table>
-                </Flowbite>
+            <TablasFiltros
+                data={data}
+                fields={[
+                    { field: 'id', label: 'ID', defaultfilter: false },
+                    { field: 'sigla', label: 'Sigla', defaultfilter: false },
+                    { field: 'descripcion_larga', label: 'Descripcion Larga', defaultfilter: true },
 
-            </div>
+                ]}
+                itemsPerPage={5}
+                handleModifyItem={modifyItem}
+                handleDeleteItem={deleteItem}
+            />
+
+
             <HR className="bg-black my-0" />
-
-            <div className="flex flex-col  sm:flex-row gap-2 p-4">
-                <Flowbite theme={{ theme: customThemePagination }}>
-                    {/* Paginación */}
-                    <div className="flex justify-center items-center ">
-                        <Pagination
-                            currentPage={currentPage}
-                            totalPages={totalPages}
-                            onPageChange={(page) => setCurrentPage(page)}
-                            showIcons
-                        />
-                    </div>
-                </Flowbite>
-                <div className="flex flex-row flex-grow justify-evenly">
-                    <Button
-                        className="flex"
-                        disabled={loadingInfo}
-                        onClick={guardarDatos}
-                    > {modifyStatus ? 'Guardar' : 'Nuevo'}
-                    </Button>
-                    <Button
-                        className="flex"
-                        onClick={() => navegate.push("/")}> Cancelar </Button>
-                </div>
+            <div className="flex flex-row flex-grow  p-2 justify-evenly">
+                <Button
+                    className="flex"
+                    disabled={loadingInfo}
+                    onClick={guardarDatos}
+                > {modifyStatus ? 'Guardar' : 'Nuevo'}
+                </Button>
+                <Button
+                    className="flex"
+                    onClick={() => navegate.push("/")}> Cancelar </Button>
             </div>
+
         </div >
     );
 };
