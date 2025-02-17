@@ -1,7 +1,7 @@
 'use client'
 
 import { ChangeEvent, useEffect, useState } from "react";
-import { Table, Pagination, Flowbite, TextInput, Select, Spinner, HR, Button } from "flowbite-react";
+import { Table, Pagination, Flowbite, TextInput, Spinner, HR, Button } from "flowbite-react";
 import { customThemePagination, customThemeTableHead } from "@/scripts/themes";
 import { IconDelete, IconEdit } from "@/components/icons/Icons";
 import { Roboto_Condensed } from "next/font/google";
@@ -102,12 +102,13 @@ export default function Page() {
     }
 
     const deleteItem = (item: Asistencia) => {
-
+        console.log(item)
 
     }
 
     const guardarDatos = () => {
 
+        notificador.showToastSucces('Registros actualizados..')
         setModifyStatus(false)
 
     }
