@@ -39,6 +39,7 @@ export async function PUT(
     }
 
     const body = await request.json();
+    console.log(body);
 
     if (isNaN(id)) {
       return NextResponse.json(

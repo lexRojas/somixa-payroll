@@ -9,8 +9,8 @@ type TablasFiltrosProps<T extends Record<string, unknown>> = {
     data: T[]
     fields: { field: string; label: string, defaultfilter: boolean }[];
     itemsPerPage: number;
-    handleModifyItem: (item: T) => void,
-    handleDeleteItem: (item: T) => void,
+    handleModifyItem: (item: T, idx?: number) => void,
+    handleDeleteItem: (item: T, idx?: number) => void,
 }
 
 export default function TablasFiltros<T extends Record<string, unknown>>(props: TablasFiltrosProps<T>) {
@@ -106,8 +106,8 @@ export default function TablasFiltros<T extends Record<string, unknown>>(props: 
                                     ))}
                                     <Table.Cell className="flex justify-center">
                                         <div className="flex justify-between gap-1">
-                                            <IconEdit onClick={() => handleModifyItem(value)} className="cursor-pointer" height={15} />
-                                            <IconDelete onClick={() => handleDeleteItem(value)} className="cursor-pointer" height={15} />
+                                            <IconEdit onClick={() => handleModifyItem(value, index + ((currentPage - 1) * itemsPerPage))} className="cursor-pointer" height={15} />
+                                            <IconDelete onClick={() => handleDeleteItem(value, index + ((currentPage - 1) * itemsPerPage))} className="cursor-pointer" height={15} />
                                         </div>
                                     </Table.Cell>
                                 </Table.Row>

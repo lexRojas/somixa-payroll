@@ -8,8 +8,9 @@ import notify from "@/scripts/notify";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import { Asistencia } from "@prisma/client";
-import { loadAsistencia } from "@/controller/asistencia";
+import { borrarAsistencia, guardarAsistencia, loadAsistencia, modificarAsistencia } from "@/controller/asistencia";
 import TablasFiltros from "@/components/TablaFiltros";
+import { CRUD_Type } from "@/controller/tipos";
 
 
 const roboto = Roboto_Condensed({
@@ -34,37 +35,29 @@ export default function Page() {
         sigla: ''
     }
 
+    const blankErrorForm = {
+        descripcion_larga: '',
+        sigla: ''
+    }
 
     const [loadingInfo, setLoadingInfo] = useState(false)
     const [dataForm, setDataForm] = useState(blankForm)
+    const [errorForm, setErrorForm] = useState(blankErrorForm)
     const [data, setData] = useState<Asistencia[]>([])
     const [modifyStatus, setModifyStatus] = useState(false)
 
-
-
     useEffect(() => {
-
         const loadData = async () => {
             setLoadingInfo(true)
-
             const newAsistencias: Asistencia[] = await loadAsistencia()
             if (newAsistencias!) {
                 setData(newAsistencias)
             } else {
                 setData([])
             }
-
             setLoadingInfo(false)
-
         }
-
         loadData()
-
-
-
-        return () => {
-
-        }
     }, [])
 
 
@@ -75,6 +68,18 @@ export default function Page() {
             [name]: value
         }))
 
+        if (value.length == 0) {
+            setErrorForm(prevState => ({
+                ...prevState,
+                [name]: 'No puede dejarse en blanco'
+            }))
+        } else {
+            setErrorForm(prevState => ({
+                ...prevState,
+                [name]: ''
+            }))
+        }
+
     }
 
 
@@ -82,24 +87,79 @@ export default function Page() {
     const modifyItem = (item: Asistencia) => {
         setModifyStatus(true)
 
+
         setDataForm(prevState => ({
             ...prevState,
+            id: item.id,
             sigla: item.sigla!,
             descripcion_larga: item.descripcion_larga!
         }))
 
+        setErrorForm(blankErrorForm)
+
 
     }
 
-    const deleteItem = (item: Asistencia) => {
-        console.log(item)
+    const deleteItem = async (item: Asistencia) => {
 
+        const borrarDatos = await borrarAsistencia(item.id)
+
+        if (borrarDatos == CRUD_Type.OK) {
+            const filterData = data.filter((value) => (value.id != item.id))
+            setData(filterData)
+            notificador.showToastSucces('Asistencia eliminada')
+            setDataForm(blankForm)
+            setErrorForm(blankErrorForm)
+        } else {
+            notificador.showToastError('No fue posible borrar el dato.! ')
+        }
     }
 
-    const guardarDatos = () => {
+    const guardarDatos = async () => {
 
-        notificador.showToastSucces('Registros actualizados..')
-        setModifyStatus(false)
+        //busco en mi objeto de error si hubo algun error <> ''
+        const hasContent = Object.values(errorForm).some(value => value !== '');
+        console.log(hasContent)
+
+        if (hasContent) {
+            notificador.showToastError('Hay errores que debe corregir..!')
+            setModifyStatus(false)
+            return;
+        }
+
+        if (modifyStatus) { // se esta modificando un item 
+
+            const newItem: Asistencia = dataForm
+            const result = await modificarAsistencia(newItem)
+
+            if (result == CRUD_Type.OK) {
+                //modifico el data sin volver a consultar la DB 
+                const updatedData = data.map(item =>
+                    item.id === dataForm.id ? { ...item, descripcion_larga: dataForm.descripcion_larga } : item
+                );
+                setData(updatedData)
+                setModifyStatus(false)
+                notificador.showToastSucces('Elemento modificado! ')
+            } else {
+                notificador.showToastError('No fue posible modificar elemento! ')
+                return
+            }
+
+        } else {
+
+            const newItem: Asistencia = dataForm
+            const result = await guardarAsistencia(newItem)
+
+            if (result!) {
+                //si se incluyo el data sin volver a consultar la DB 
+
+                setData(prevState => [...prevState, result])
+                notificador.showToastSucces('Elemento añadido! ')
+            } else {
+                notificador.showToastError('No fue posible añadir elemento! ')
+            }
+        }
+
 
     }
     return (
@@ -123,7 +183,9 @@ export default function Page() {
                         value={dataForm.sigla}
                         name="sigla"
                         maxLength={3}
-                        onChange={handleChanges} />
+                        onChange={handleChanges}
+                        color={errorForm.sigla ? 'failure' : undefined}
+                        helperText={errorForm.sigla} />
                 </div>
 
                 <div className="flex flex-col flex-grow">
@@ -132,7 +194,10 @@ export default function Page() {
                         type="text"
                         value={dataForm.descripcion_larga}
                         name="descripcion_larga"
-                        onChange={handleChanges} />
+                        onChange={handleChanges}
+                        color={errorForm.descripcion_larga ? 'failure' : undefined}
+                        helperText={errorForm.descripcion_larga}
+                    />
                 </div>
             </div>
 
@@ -151,15 +216,15 @@ export default function Page() {
 
 
             <HR className="bg-black my-0" />
-            <div className="flex flex-row flex-grow  p-2 justify-evenly">
+            <div className="flex flex-row flex-grow  py-2 px-11 justify-center gap-2">
                 <Button
-                    className="flex"
+                    className="flex-1"
                     disabled={loadingInfo}
                     onClick={guardarDatos}
-                > {modifyStatus ? 'Guardar' : 'Nuevo'}
+                > {modifyStatus ? 'Modificar' : 'Guarda Nuevo'}
                 </Button>
                 <Button
-                    className="flex"
+                    className="flex-1"
                     onClick={() => navegate.push("/")}> Cancelar </Button>
             </div>
 
