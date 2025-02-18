@@ -182,7 +182,7 @@ export default function Form_Persona() {
     }
 
     if (name == 'horaFinal3' && value && dataForm.horaInicio3) {
-      const horas = calcularDiferenciaEnHoras(dataForm.horaInicio3,value )
+      const horas = calcularDiferenciaEnHoras(dataForm.horaInicio3, value)
       console.log(horas)
       if (horas > 0) {
         setDataForm((prevState) => ({
@@ -192,10 +192,6 @@ export default function Form_Persona() {
 
       }
     }
-
-
-
-
 
     if (erroresFlag) {
       setError('La hora inicial debe ser menor que la hora final')
@@ -256,12 +252,12 @@ export default function Form_Persona() {
 
 
       const hh_1 = calcularDiferenciaEnHoras(dataForm.horaInicio1, dataForm.horaFinal1) - dataForm.almuerzo1
-      const hh_2 = calcularDiferenciaEnHoras(dataForm.horaInicio2, dataForm.horaFinal2) - dataForm.almuerzo1
-      const hh_3 = calcularDiferenciaEnHoras(dataForm.horaInicio3, dataForm.horaFinal3) - dataForm.almuerzo1
-      const hh_4 = calcularDiferenciaEnHoras(dataForm.horaInicio4, dataForm.horaFinal4) - dataForm.almuerzo1
-      const hh_5 = calcularDiferenciaEnHoras(dataForm.horaInicio5, dataForm.horaFinal5) - dataForm.almuerzo1
-      const hh_6 = calcularDiferenciaEnHoras(dataForm.horaInicio6, dataForm.horaFinal6) - dataForm.almuerzo1
-      const hh_7 = calcularDiferenciaEnHoras(dataForm.horaInicio7, dataForm.horaFinal7) - dataForm.almuerzo1
+      const hh_2 = calcularDiferenciaEnHoras(dataForm.horaInicio2, dataForm.horaFinal2) - dataForm.almuerzo2
+      const hh_3 = calcularDiferenciaEnHoras(dataForm.horaInicio3, dataForm.horaFinal3) - dataForm.almuerzo3
+      const hh_4 = calcularDiferenciaEnHoras(dataForm.horaInicio4, dataForm.horaFinal4) - dataForm.almuerzo4
+      const hh_5 = calcularDiferenciaEnHoras(dataForm.horaInicio5, dataForm.horaFinal5) - dataForm.almuerzo5
+      const hh_6 = calcularDiferenciaEnHoras(dataForm.horaInicio6, dataForm.horaFinal6) - dataForm.almuerzo6
+      const hh_7 = calcularDiferenciaEnHoras(dataForm.horaInicio7, dataForm.horaFinal7) - dataForm.almuerzo7
 
 
       const newDataForm: registro_pagos_interfase = {
@@ -287,6 +283,7 @@ export default function Form_Persona() {
         horas_extras6: hh_6 > 8 ? hh_6 - 8 : 0,
         horas_extras7: hh_7 > 8 ? hh_7 - 8 : 0
       }
+      console.log(newDataForm)
       guardarDatos(newDataForm)
     } else {
       notificador.showToastError("Existen dados pendientes o valores incorrectos")
@@ -460,7 +457,7 @@ export default function Form_Persona() {
       horaInicio5: "07:00",
       horaInicio6: "07:00",
       horaInicio7: "07:00",
-  
+
       horaFinal1: "17:00",
       horaFinal2: "17:00",
       horaFinal3: "00:00",
@@ -468,7 +465,7 @@ export default function Form_Persona() {
       horaFinal5: "17:00",
       horaFinal6: "17:00",
       horaFinal7: "14:00",
-  
+
       almuerzo1: 1,
       almuerzo2: 1,
       almuerzo3: 1,
@@ -479,7 +476,7 @@ export default function Form_Persona() {
     }
 
     setDataForm(newJornadaInicial)
-    
+
   }
 
   //Diseño de pagina 
@@ -608,6 +605,7 @@ export default function Form_Persona() {
                 name="almuerzo1"
                 type="number"
                 placeholder="1"
+        
               />
             </div>
 
@@ -716,7 +714,7 @@ export default function Form_Persona() {
                 name="almuerzo3"
                 type="number"
                 placeholder="1"
-              />
+                           />
             </div>
 
 
@@ -770,6 +768,7 @@ export default function Form_Persona() {
                 name="almuerzo4"
                 type="number"
                 placeholder="1"
+             
               />
             </div>
 
@@ -824,6 +823,7 @@ export default function Form_Persona() {
                 name="almuerzo5"
                 type="number"
                 placeholder="1"
+          
               />
             </div>
 
@@ -878,6 +878,7 @@ export default function Form_Persona() {
                 name="almuerzo6"
                 type="number"
                 placeholder="1"
+          
               />
             </div>
 
@@ -927,6 +928,7 @@ export default function Form_Persona() {
                 name="almuerzo7"
                 type="number"
                 placeholder="1"
+           
               />
             </div>
           </div>
