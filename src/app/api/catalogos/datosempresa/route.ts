@@ -1,0 +1,67 @@
+import { NextResponse } from "next/server";
+import prisma from "@/app/lib/prisma";
+import { Prisma } from "@prisma/client";
+
+// Manejar solicitudes GET
+export async function GET() {
+  try {
+    const data = await prisma.datosEmpresa.findMany();
+    return NextResponse.json(data, { status: 200 });
+  } catch (error) {
+    console.error("Error al obtener estados civiles:", error);
+    return NextResponse.json(
+      { error: "Error al obtener los estados civiles" },
+      { status: 500 },
+    );
+  }
+}
+
+// Manejar solicitudes POST
+export async function POST(req: Request) {
+  try {
+    const body = await req.json();
+    const {  lugar, personafirmacartas, puestopersonafc } = body;
+
+    // Validación básica
+    if (!personafirmacartas) {
+      return NextResponse.json(
+        { error: "campo obligatorio" },
+        { status: 400 },
+      );
+    }
+
+    const data = await prisma.datosEmpresa.create({
+      data: {  lugar, personafirmacartas, puestopersonafc },
+    });
+
+    return NextResponse.json(data, { status: 201 });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      // Manejo de error de cliente duplicado
+      if (error.code === "P2002") {
+        // Prisma error code for unique constraint violation
+        return NextResponse.json(
+          { error: "El usuario con este login ya existe" },
+          { status: 409 }, // Conflict status code
+        );
+      }
+    }
+
+    // Log de error general
+    console.error("Error al crear un usuario", error);
+
+    // Respuesta genérica en caso de error inesperado
+    return NextResponse.json(
+      { error: "No fue posible crear el usuario" },
+      { status: 500 },
+    );
+  }
+}
+
+// Manejar otros métodos HTTP no soportados
+export async function DELETE() {
+  return NextResponse.json(
+    { error: "DELETE no está soportado en esta ruta" },
+    { status: 405 },
+  );
+}

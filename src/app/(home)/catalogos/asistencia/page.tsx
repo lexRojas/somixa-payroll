@@ -61,11 +61,13 @@ export default function Page() {
     }, [])
 
 
-    const handleChanges = (e: ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target
+    const handleChanges = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+        const { name, type, value } = e.target
         setDataForm(prevState => ({
             ...prevState,
-            [name]: value
+            [name]: e.target instanceof HTMLInputElement && type == "checkbox"
+                ? e.target.checked
+                : value
         }))
 
         if (value.length == 0) {
@@ -139,6 +141,9 @@ export default function Page() {
                 );
                 setData(updatedData)
                 setModifyStatus(false)
+                setDataForm(blankForm)
+                setErrorForm(blankErrorForm)
+
                 notificador.showToastSucces('Elemento modificado! ')
             } else {
                 notificador.showToastError('No fue posible modificar elemento! ')
@@ -158,6 +163,19 @@ export default function Page() {
             } else {
                 notificador.showToastError('No fue posible añadir elemento! ')
             }
+        }
+
+
+    }
+
+    const cancelarEdicion = () => {
+
+        if (modifyStatus) { // se esta modificando un item 
+            setModifyStatus(false)
+            setDataForm(blankForm)
+            setErrorForm(blankErrorForm)
+        } else {
+            navegate.push("/")
         }
 
 
@@ -225,7 +243,7 @@ export default function Page() {
                 </Button>
                 <Button
                     className="flex-1"
-                    onClick={() => navegate.push("/")}> Cancelar </Button>
+                    onClick={cancelarEdicion}> {modifyStatus ? 'Cancelar edición' : 'Salir'} </Button>
             </div>
 
         </div >

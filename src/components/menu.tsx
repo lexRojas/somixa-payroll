@@ -33,13 +33,21 @@ export function MenuBar() {
                     <MegaMenu.Dropdown toggle={<>Catálogos</>}>
                         <div className="w-40 p-3">
                             <ul className="">
-                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/personas">Personas</a></li>
+
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/personas">Persona</a></li>
                                 <hr></hr>
-                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/asistencia">Asistencias</a></li>
-                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="#">Nacionalidades</a></li>
-                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="#">Estados Civiles</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/proyecto">Proyecto</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/asistencia">Asistencia</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/nacionalidad">Nacionalidad</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/estadocivil">Estados Civil</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/puesto">Puesto</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/poliza">Poliza</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/banco">Banco</a></li>
                                 <hr></hr>
-                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="">Calendario</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/periodopago">Periodo de Pago</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/calendario">Calendario</a></li>
+                                <hr></hr>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/catalogos/datosempresa">Datos Empresa</a></li>
                             </ul>
                         </div>
                     </MegaMenu.Dropdown>

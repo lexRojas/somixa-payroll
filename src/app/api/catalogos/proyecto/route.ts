@@ -20,10 +20,10 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { presupuesto, proyecto } = body;
+    const {  proyecto } = body;
 
     // Validación básica
-    if (!presupuesto) {
+    if (!proyecto) {
       return NextResponse.json(
         { error: "descripcion corta es obligatoria" },
         { status: 400 },
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     }
 
     const nuevo_proyecto = await prisma.proyecto.create({
-      data: { presupuesto, proyecto },
+      data: {  proyecto },
     });
 
     return NextResponse.json(nuevo_proyecto, { status: 201 });
