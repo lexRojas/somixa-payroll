@@ -479,7 +479,7 @@ export default function Form_Persona() {
 
   }
 
-  //Diseño de pagina 
+  //Diseño de pagina completo
   return (
     <div className="flex flex-col max-w-2xl m-auto bg-white bg-opacity-60 sm:w-full rounded-md border-solid border-2 border-green-700 ">
       <ToastContainer />
@@ -605,7 +605,7 @@ export default function Form_Persona() {
                 name="almuerzo1"
                 type="number"
                 placeholder="1"
-        
+
               />
             </div>
 
@@ -714,7 +714,7 @@ export default function Form_Persona() {
                 name="almuerzo3"
                 type="number"
                 placeholder="1"
-                           />
+              />
             </div>
 
 
@@ -768,7 +768,7 @@ export default function Form_Persona() {
                 name="almuerzo4"
                 type="number"
                 placeholder="1"
-             
+
               />
             </div>
 
@@ -823,7 +823,7 @@ export default function Form_Persona() {
                 name="almuerzo5"
                 type="number"
                 placeholder="1"
-          
+
               />
             </div>
 
@@ -878,7 +878,7 @@ export default function Form_Persona() {
                 name="almuerzo6"
                 type="number"
                 placeholder="1"
-          
+
               />
             </div>
 
@@ -928,7 +928,7 @@ export default function Form_Persona() {
                 name="almuerzo7"
                 type="number"
                 placeholder="1"
-           
+
               />
             </div>
           </div>
