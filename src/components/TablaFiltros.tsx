@@ -1,9 +1,13 @@
 'use client'
 
 import { customThemeTableHead, customThemePagination } from "@/scripts/themes"
-import { TextInput, Select, Flowbite, Table, Pagination } from "flowbite-react"
+import { TextInput, Select, Flowbite, Table, Pagination, Checkbox } from "flowbite-react"
 import { IconEdit, IconDelete } from "./icons/Icons"
 import { ChangeEvent, useState, useEffect } from "react"
+import { converDateTo_yyyy_MM_dd, convertDateToDDMMYYYY, } from "@/scripts/tools"
+import { isDate } from "node:util/types"
+
+
 
 type TablasFiltrosProps<T extends Record<string, unknown>> = {
     data: T[]
@@ -59,6 +63,10 @@ export default function TablasFiltros<T extends Record<string, unknown>>(props: 
         }));
     };
 
+    const isValidDate = (value: unknown): value is Date => {
+        return value instanceof Date && !isNaN(value.getTime());
+    };
+
     return (
         <div>
             {/* FILTROS */}
@@ -94,16 +102,52 @@ export default function TablasFiltros<T extends Record<string, unknown>>(props: 
                     <Table hoverable striped>
                         <Table.Head className="bg-slate-700">
                             {fields.map((field, idx) => (
-                                <Table.HeadCell key={idx}>{field.label}</Table.HeadCell>
+                                <Table.HeadCell className="text-center" key={idx}>{field.label}</Table.HeadCell>
                             ))}
                             <Table.HeadCell>Acciones</Table.HeadCell>
                         </Table.Head>
                         <Table.Body className="divide-y">
                             {currentData.map((value, index) => (
                                 <Table.Row key={index} className="bg-white dark:border-gray-700 dark:bg-gray-800">
-                                    {fields.map((field, idx) => (
-                                        <Table.Cell key={idx}>{String(value[field.field])}</Table.Cell>
-                                    ))}
+                                    {fields.map((field, idx) => {
+                                        const cellValue = value[field.field] as Date | string | boolean | number;
+                                        let esFecha = false
+                                        let cellDate = new Date()
+
+                                        try {
+                                            cellDate = new Date(cellValue.toString())
+                                            esFecha = isValidDate(cellDate)
+
+                                        } catch {
+                                            esFecha = false
+                                        }
+
+                                        if (esFecha) {
+
+                                            return (
+                                                <Table.Cell key={idx}>
+                                                    {convertDateToDDMMYYYY(cellDate)}
+
+                                                </Table.Cell>
+                                            );
+                                        } else {
+
+                                            return (
+                                                <Table.Cell key={idx}>
+                                                    {typeof cellValue === "string" && cellValue}
+                                                    {typeof cellValue === "boolean" && <div className="flex justify-center">
+                                                        <Checkbox readOnly disabled checked={cellValue} />
+                                                    </div>}
+                                                    {typeof cellValue === "number" && Number.parseInt(cellValue.toString()).toLocaleString()}
+
+                                                </Table.Cell>
+                                            );
+                                        }
+                                    }
+
+
+
+                                    )}
                                     <Table.Cell className="flex justify-center">
                                         <div className="flex justify-between gap-1">
                                             <IconEdit onClick={() => handleModifyItem(value, index + ((currentPage - 1) * itemsPerPage))} className="cursor-pointer" height={15} />

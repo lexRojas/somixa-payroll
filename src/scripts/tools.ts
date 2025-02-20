@@ -1,10 +1,11 @@
 export function convertDateToDDMMYYYY(fecha: Date): string {
-  const mi_fecha = new Date(fecha);
+  const newDate = new Date(fecha);
 
   // Obtener el día, mes y año
-  const dia = String(mi_fecha.getDate()).padStart(2, "0"); // Asegura que el día tenga dos dígitos
-  const mes = String(mi_fecha.getMonth() + 1).padStart(2, "0"); // Los meses en JavaScript son 0-11, por eso sumamos 1
-  const anio = mi_fecha.getFullYear();
+
+  const dia = newDate.getUTCDate();
+  const mes = newDate.getMonth() + 1; // Los meses comienzan en 0
+  const anio = newDate.getFullYear();
 
   // Formatear la fecha en el formato 'dd-mm-YYYY'
   const fechaFormateada = `${dia}-${mes}-${anio}`;
@@ -20,7 +21,7 @@ export function convertDateToYYYYMMDD(fecha: Date): string {
   const mes = String(mi_fecha.getMonth() + 1).padStart(2, "0"); // Los meses en JavaScript son 0-11, por eso sumamos 1
   const anio = mi_fecha.getFullYear();
 
-  // Formatear la fecha en el formato 'dd-mm-YYYY'
+  // Formatear la fecha en el formato 'YYY-mm-dd'
   const fechaFormateada = `${anio}-${mes}-${dia}`;
 
   return fechaFormateada;
@@ -121,14 +122,33 @@ export function extraerFechaFromPrismaDate(fecha: Date) {
 export function extraerFechaToStr(fecha: Date): string {
   // Obtener el día, mes y año
 
-  const newDate:Date = new Date(fecha)
-
+  const newDate: Date = new Date(fecha);
 
   const dd = newDate.getUTCDate();
-  const mm = newDate.getMonth()+1; // Los meses comienzan en 0
+  const mm = newDate.getMonth() + 1; // Los meses comienzan en 0
   const yy = newDate.getFullYear();
 
   const fecha_str = `${dd.toString().padStart(2, "0")}-${mm.toString().padStart(2, "0")}-${yy}`;
 
   return fecha_str;
 }
+
+export function converDateTo_yyyy_MM_dd(fecha: Date): string {
+  const newDate: Date = new Date(fecha);
+
+  const dd = newDate.getUTCDate();
+  const mm = newDate.getMonth() + 1; // Los meses comienzan en 0
+  const yy = newDate.getFullYear();
+
+  const fecha_str = `${yy}-${mm.toString().padStart(2, "0")}-${dd.toString().padStart(2, "0")}`;
+
+  return fecha_str;
+}
+
+export const isString = (value: unknown): value is string =>
+  typeof value === "string";
+export const isBoolean = (value: unknown): value is boolean =>
+  typeof value === "boolean";
+
+export const isNumber = (value: unknown): value is number =>
+  typeof value === "number";

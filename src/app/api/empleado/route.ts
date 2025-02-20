@@ -20,8 +20,7 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body: Empleado = await req.json();
-    console.log("servidor...");
-    console.log(body);
+
     const {
       activo,
       codigo_empleado,

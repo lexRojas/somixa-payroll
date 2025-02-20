@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/app/lib/prisma";
-import { Prisma } from "@prisma/client";
+import { PeriodoPago, Prisma } from "@prisma/client";
 
 export async function DELETE(
   request: Request,
@@ -38,7 +38,7 @@ export async function PUT(
       );
     }
 
-    const body = await request.json();
+    const body: PeriodoPago = await request.json();
     console.log(body);
 
     // Actualizar la persona
@@ -61,7 +61,7 @@ export async function PUT(
 
     // Respuesta genérica en caso de error inesperado
     return NextResponse.json(
-      { error: "No fue posible actualizar la id" },
+      { error: "No fue posible actualizar la id:" + error },
       { status: 500 },
     );
   }

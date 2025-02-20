@@ -44,7 +44,7 @@ export const modificarPeriodoPago = async (
 ): Promise<CRUD_Type> => {
   try {
     const response = await fetch(
-      `/api/catalogos/periodopago/${data.idperiodopago}`,
+      `/api/periodo_pago/${data.idperiodopago}`,
       {
         method: "PUT",
         headers: {
@@ -53,6 +53,7 @@ export const modificarPeriodoPago = async (
         body: JSON.stringify(data),
       },
     );
+    console.log(JSON.stringify(data))
     if (response.ok) {
       return CRUD_Type.OK;
     } else {
@@ -71,7 +72,7 @@ export const guardarPeriodoPago = async (
   data: PeriodoPago,
 ): Promise<PeriodoPago | null> => {
   try {
-    const response = await fetch(`/api/catalogos/periodopago`, {
+    const response = await fetch(`/api/periodo_pago`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -89,9 +90,9 @@ export const guardarPeriodoPago = async (
   }
 };
 
-export const borrarPeriodoPago = async (id: number): Promise<CRUD_Type> => {
+export const borrarPeriodoPago = async (id: string): Promise<CRUD_Type> => {
   try {
-    const response = await fetch(`/api/catalogos/periodopago/${id}`, {
+    const response = await fetch(`/api/periodo_pago/${id}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
