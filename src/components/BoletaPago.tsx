@@ -123,30 +123,30 @@ export default function BoletaPago(props: typePropsBoleta) {
 
 
                         <span>Horas Ordinarias:</span>
-                        <span className="m-auto">{libroSalario &&libroSalario?.horas_ordinarias.toLocaleString()}</span>
-                        <span className="m-auto">{libroSalario &&libroSalario?.monto_ordinario.toLocaleString()}</span>
+                        <span className="m-auto">{libroSalario && libroSalario?.horas_ordinarias.toLocaleString()}</span>
+                        <span className="m-auto">{libroSalario && libroSalario?.monto_ordinario.toLocaleString()}</span>
 
                         <span>Horas Extras:</span>
-                        <span className="m-auto">{libroSalario &&libroSalario?.horas_extras.toLocaleString()}</span>
-                        <span className="m-auto">{libroSalario &&libroSalario?.monto_extras.toLocaleString()}</span>
+                        <span className="m-auto">{libroSalario && libroSalario?.horas_extras.toLocaleString()}</span>
+                        <span className="m-auto">{libroSalario && libroSalario?.monto_extras.toLocaleString()}</span>
 
                         <span>Horas Dobles:</span>
-                        <span className="m-auto">{libroSalario &&libroSalario?.horas_dobles.toLocaleString()}</span>
-                        <span className="m-auto">{libroSalario &&libroSalario?.monto_dobles.toLocaleString()}</span>
+                        <span className="m-auto">{libroSalario && libroSalario?.horas_dobles.toLocaleString()}</span>
+                        <span className="m-auto">{libroSalario && libroSalario?.monto_dobles.toLocaleString()}</span>
 
                         <span>Horas Triples:</span>
-                        <span className="m-auto">{libroSalario &&libroSalario?.horas_triples.toLocaleString()}</span>
-                        <span className="m-auto">{libroSalario &&libroSalario?.monto_triple.toLocaleString()}</span>
+                        <span className="m-auto">{libroSalario && libroSalario?.horas_triples.toLocaleString()}</span>
+                        <span className="m-auto">{libroSalario && libroSalario?.monto_triple.toLocaleString()}</span>
 
                         <span>Horas Feriados:</span>
-                        <span className="m-auto">{libroSalario &&libroSalario?.horas_feriadosobl.toLocaleString()}</span>
-                        <span className="m-auto">{libroSalario &&libroSalario?.monto_feriadonobl.toLocaleString()}</span>
+                        <span className="m-auto">{libroSalario && libroSalario?.horas_feriadosobl.toLocaleString()}</span>
+                        <span className="m-auto">{libroSalario && libroSalario?.monto_feriadonobl.toLocaleString()}</span>
 
                     </div>
                     <HR className="bg-black my-0" />
                     <div className="grid grid-cols-2 p-3 font-semibold ">
                         <span>TOTAL SALARIO BRUTO:</span>
-                        <span className="m-auto">{libroSalario &&libroSalario?.monto_salario_bruto.toLocaleString()}</span>
+                        <span className="m-auto">{libroSalario && libroSalario?.monto_salario_bruto.toLocaleString()}</span>
                     </div>
                 </div>
                 <div className="flex flex-col basis-1/2 border border-black  m-3 ">
@@ -159,7 +159,7 @@ export default function BoletaPago(props: typePropsBoleta) {
                         <span className="m-auto">DETALLE</span>
                         <span className="m-auto">MONTO</span>
                         <div className="col-span-2 ">
-                            {libroSalario &&libroSalario?.LibroDeducciones && libroSalario.LibroDeducciones.map((value, idx) => (
+                            {libroSalario && libroSalario?.LibroDeducciones && libroSalario.LibroDeducciones.map((value, idx) => (
                                 <div key={idx} className="grid grid-cols-[70%_30%] ">
                                     <span className="ml-0">{value.descripcion}</span>
                                     <span className="ml-auto pr-1">{value.montoaplicado.toLocaleString()}</span>
