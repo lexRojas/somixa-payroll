@@ -8,9 +8,9 @@ import { render } from "@react-email/render";
 export async function POST(req: NextRequest) {
   const body = await req.json();
 
-  const { toEmails, subject, htmlBody } = body;
+  const { subject, idperiodopago, idempleado } = body;
 
-  if (!toEmails || !subject || !htmlBody) {
+  if (!subject || !idperiodopago || !idempleado) {
     return NextResponse.json({ error: "Faltan parámetros requeridos" });
   }
 
@@ -25,8 +25,8 @@ export async function POST(req: NextRequest) {
 
     const data = await prisma.libroSalarios.findFirst({
       where: {
-        periodopago_idperiodopago: "PLA0825",
-        empleado_idempleado: 79,
+        periodopago_idperiodopago: idperiodopago,
+        empleado_idempleado: idempleado,
       },
       include: {
         empleado: {
@@ -38,19 +38,31 @@ export async function POST(req: NextRequest) {
 
     const htmlContent = await BoletaPago_static({ libroSalario: data });
 
-    const textHTML = await render(htmlContent);
+    const textHTML = await render(htmlContent, {
+      pretty: true,
+    });
 
-    const mailOptions = {
-      from: `"Soporte" <${process.env.EMAIL_USER}>`,
-      to: toEmails.join(","), // Convertimos la lista de emails en string
-      subject: subject,
-      html: textHTML,
-    };
+    const correo = data!.empleado.persona?.correo_electronico;
 
-    const info = await transporter.sendMail(mailOptions);
+    if (correo) {
+      const mailOptions = {
+        from: `"Sistema Planillas SOMIXA" <${process.env.EMAIL_USER}>`,
+        to: [correo], // Convertimos la lista de emails en string
+        subject: subject,
+        html: textHTML,
+      };
+
+      const info = await transporter.sendMail(mailOptions);
+
+      return NextResponse.json({
+        message: "Correo enviado",
+        messageId: info.messageId,
+      });
+    }
+
     return NextResponse.json({
-      message: "Correo enviado",
-      messageId: info.messageId,
+      message: "No se encontro direccion de correo",
+      messageId: 0,
     });
   } catch (error) {
     console.error("Error enviando correo:", error);

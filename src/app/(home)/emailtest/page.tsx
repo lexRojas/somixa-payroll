@@ -7,18 +7,16 @@ import { Button } from "flowbite-react"
 const emailtest = () => {
 
     async function sendEmail() {
-        const response = await fetch('/api/correo', {
+        await fetch('/api/correo', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                toEmails: ['legalcr.rojas@gmail.com'],
-                subject: 'Correo de Prueba',
-                htmlBody: '<h1>¡Hola! RODRIGO </h1><p>Este es un mensaje de prueba.</p>',
+                subject: 'BOLETA DE PAGO - SOMIXA',
+                idperiodopago: 'PLA0825',
+                idempleado: 80
+
             }),
         });
-
-        const data = await response.json();
-        console.log(data);
     }
 
 

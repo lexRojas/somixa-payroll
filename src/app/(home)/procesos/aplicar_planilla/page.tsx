@@ -671,6 +671,33 @@ export default function Form_Persona() {
 
   }
 
+
+  const sendBoletasPagoEmail = async () => {
+
+
+    const sender = async (idempleado: number, idperiodopago: string) => {
+      const response = await fetch('/api/correo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          subject: 'BOLETA DE PAGO - SOMIXA',
+          idperiodopago: idperiodopago,
+          idempleado: idempleado
+
+        }),
+      });
+
+      const data = await response.json();
+      console.log(data);
+    }
+
+    dataTable.forEach((item) => {
+      sender(item.empleado_idempleado, item.periodopago_idperiodopago)
+    })
+
+
+  }
+
   //Diseño de pagina 
   return (
     <div className="flex flex-col  sm:m-auto bg-white bg-opacity-60 sm:w-full mx-2 rounded-md border-solid border-2 border-green-700 ">
@@ -879,7 +906,7 @@ export default function Form_Persona() {
           onClick={modalProcesarPlanillas}
           disabled={loadingInfo}
         > Procesar </Button>
-        <Button color="blue" > Generar Boletas Pago </Button>
+        <Button onClick={sendBoletasPagoEmail} color="blue" > Enviar boletas x correo </Button>
         <Button onClick={() => navegate.push("/")}> Salir </Button>
       </div>
     </div>

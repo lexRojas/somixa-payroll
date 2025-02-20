@@ -1,24 +1,20 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { Roboto_Condensed } from "next/font/google";
-import { HR, Label } from "flowbite-react";
+import {
+    Html,
+    Head,
+    Body,
+    Container,
+    Text,
+} from "@react-email/components";
 
-import { PeriodoPago } from "@prisma/client";
-import { extraerFechaFromPrismaDate } from "@/scripts/tools";
 import prisma from "@/app/lib/prisma";
-
-//Cargo el tipo de letra del titulo 
-const roboto = Roboto_Condensed({
-
-    style: 'normal',
-    subsets: ['latin'],
-    weight: '600'
-})
+import { convertDateToDDMMYYYY, extraerFechaFromPrismaDate } from "@/scripts/tools";
+import { PeriodoPago } from "@prisma/client";
 
 type typePropsBoleta = {
     libroSalario: any
 }
-
 export default async function BoletaPago_static(props: typePropsBoleta) {
 
     const { libroSalario } = props
@@ -36,155 +32,133 @@ export default async function BoletaPago_static(props: typePropsBoleta) {
 
     const montoDeducciones = libroSalario.monto_deducciones_prestamos + libroSalario.monto_deducciones_ley
 
-
-
     return (
-        <div className="flex flex-col max-w-4xl sm:m-auto bg-white bg-opacity-60 sm:w-full mx-2 rounded-md border-solid border-2 border-green-700 ">
+        <Html>
+            <Head>
+                <title>Boleta de Pago</title>
+            </Head>
+            <Body>
+                <Container style={{ padding: "20px", backgroundColor: "#f3f4f6", borderRadius: "8px" }}>
+                    <Text style={{ textAlign: "center", fontSize: "20px", fontWeight: "bold", color: "black" }}>
+                        SOMIXA S.A. (Cédula Jurídica: 3-101-218224)
+                    </Text>
 
-            <div className="grid grid-cols-2 ">
+                    <Text style={{ textAlign: "center", fontSize: "20px", fontWeight: "bold", color: "#1d4ed8" }}>
+                        BOLETA DE PAGO
+                    </Text>
+                    <Text style={{ textAlign: "center", fontSize: "16px", color: "#1d4ed8" }}>
+                        {`Periodo de pago: ${periodoPagoActivo!.idperiodopago} (${convertDateToDDMMYYYY(fechaInicio)} al ${convertDateToDDMMYYYY(fechaFinal)})`}
+                    </Text>
+                    <hr style={{ marginTop: "2px", marginBottom: "1px" }} />
+                    <table>
+                        <tbody>
 
-                <div className="flex  flex-col justify-center mx-auto">
-                    <p className={`${roboto.className} p-1 text-lg md:text-2xl text-center  text-blue-700 `}>BOLETA DE PAGO</p>
-                    <p className={`${roboto.className} p-1 text-lg md:text-xl text-center  text-blue-700 `}>
-                        {`Periodo de pago: ${periodoPagoActivo?.idperiodopago} ( ${fechaInicio?.toLocaleDateString()} al ${fechaFinal?.toLocaleDateString()}  ) `}
-                    </p>
-                </div>
+                            <tr>
+                                <td> <strong>Código:</strong></td>
+                                <td>{libroSalario.empleado.codigo_empleado}</td>
+                            </tr>
+                            <tr>
+                                <td> <strong>Nombre:</strong></td>
+                                <td>{libroSalario.empleado.persona.nombre_completo}</td>
+                            </tr>
+                            <tr>
+                                <td> <strong>Puesto:</strong></td>
+                                <td>{libroSalario.empleado.puesto.descripcion.toUpperCase()}</td>
+                            </tr>
 
-            </div>
-            <HR className="bg-black my-0" />
-            <div className="flex flex-col p-3">
+                            <tr>
+                                <td> <strong>Proyecto:</strong></td>
+                                <td>{libroSalario.empleado.proyecto.proyecto.toUpperCase()}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <hr style={{ marginTop: "2px", marginBottom: "1px" }} />
+                    <h2 style={{ textAlign: "center", color: "green" }}>DETALLE DE INGRESOS</h2>
+                    <hr style={{ marginTop: "1px", marginBottom: "2px" }} />
+                    <table style={{ width: "100%" }}>
+                        <thead style={{ fontWeight: "bold", textAlign: "center" }}>
 
-                <div className="flex flex-row gap-2">
+                            <tr>
+                                <th>Detalle de Ingresos</th>
+                                <th>Cantidad</th>
+                                <th>Monto</th>
+                            </tr>
 
-                    <div className="flex flex-row basis-2/5">
-                        <Label value="CODIGO EMPLEADO: " />
-                        <Label className="pl-2" value={libroSalario && libroSalario.empleado && libroSalario.empleado.codigo_empleado} />
-                    </div>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Horas Ordinarias</td>
+                                <td style={{ textAlign: "center" }}> {libroSalario.horas_ordinarias.toLocaleString()}</td>
+                                <td style={{ textAlign: "right" }}> {parseFloat(libroSalario.monto_ordinario.toFixed(2)).toLocaleString()}</td>
+                            </tr>
+                            <tr>
+                                <td>Horas extras</td>
+                                <td style={{ textAlign: "center" }}> {libroSalario.horas_extras.toLocaleString()}</td>
+                                <td style={{ textAlign: "right" }}> {parseFloat(libroSalario.monto_extras.toFixed(2)).toLocaleString()}</td>
+                            </tr>
 
-                    <div className="flex flex-row">
-                        <Label value="NOMBRE COMPLETO: " />
-                        <Label className="pl-2" value={libroSalario && libroSalario.empleado && libroSalario.empleado.persona ? libroSalario.empleado.persona.nombre_completo! : ""} />
-                    </div>
+                            <tr>
+                                <td>Horas dobles (Dom)</td>
+                                <td style={{ textAlign: "center" }}> {libroSalario.horas_dobles.toLocaleString()}</td>
+                                <td style={{ textAlign: "right" }}> {parseFloat(libroSalario.monto_dobles.toFixed(2)).toLocaleString()}</td>
+                            </tr>
 
-                </div>
+                            <tr>
+                                <td>Horas triples (Extras Dom)</td>
+                                <td style={{ textAlign: "center" }}> {libroSalario.horas_triples.toLocaleString()}</td>
+                                <td style={{ textAlign: "right" }}> {parseFloat(libroSalario.monto_triple.toFixed(2)).toLocaleString()}</td>
+                            </tr>
 
-                <div className="flex flex-row mt-2  gap-2">
-
-                    <div className="flex flex-row basis-2/5">
-                        <Label value="PUESTO: " />
-                        <Label className="pl-2" value={libroSalario && libroSalario.empleado && libroSalario.empleado.puesto ? libroSalario.empleado.puesto.descripcion!.toUpperCase() : ""} />
-                    </div>
-                    <div className="flex flex-row">
-                        <Label value="PROYECTO: " />
-                        <Label className="pl-2" value={libroSalario && libroSalario.empleado && libroSalario.empleado.proyecto ? libroSalario.empleado.proyecto.proyecto!.toUpperCase() : ""} />
-                    </div>
-
-
-                </div>
-
-
-
-            </div>
-            <HR className="bg-black my-0" />
-
-
-            <div className="flex flex-row gap-3 w-full">
-                <div className="flex flex-col basis-1/2 border border-black  m-3 ">
-                    <p className="m-auto font-semibold py-2">DETALLE DE INGRESOS</p>
-                    <HR className="bg-black my-0" />
-
-                    <div className="grid grid-cols-3 p-3">
-                        <span className="m-auto">DETALLE</span>
-                        <span className="m-auto">CANTIDAD</span>
-                        <span className="m-auto">MONTO</span>
+                            <tr>
+                                <td>Horas feriados</td>
+                                <td style={{ textAlign: "center" }}> {libroSalario.horas_feriadosobl.toLocaleString()}</td>
+                                <td style={{ textAlign: "right" }}> {parseFloat(libroSalario.monto_feriadosobl.toFixed(2)).toLocaleString()}</td>
+                            </tr>
 
 
-                        <span>Horas Ordinarias:</span>
-                        <span className="m-auto">{libroSalario && libroSalario?.horas_ordinarias.toLocaleString()}</span>
-                        <span className="m-auto">{libroSalario && libroSalario?.monto_ordinario.toLocaleString()}</span>
+                        </tbody>
+                    </table>
+                    <hr style={{ marginTop: "2px", marginBottom: "2px" }} />
+                    <Text style={{ fontWeight: "bold", textAlign: "right" }}>Total Salario Bruto: {parseFloat(libroSalario.monto_salario_bruto.toFixed(2)).toLocaleString()}</Text>
 
-                        <span>Horas Extras:</span>
-                        <span className="m-auto">{libroSalario && libroSalario?.horas_extras.toLocaleString()}</span>
-                        <span className="m-auto">{libroSalario && libroSalario?.monto_extras.toLocaleString()}</span>
+                    <hr style={{ marginTop: "2px", marginBottom: "1px" }} />
+                    <h2 style={{ textAlign: "center", color: "red" }}>DETALLE DE DEDUCCIONES</h2>
+                    <hr style={{ marginTop: "1px", marginBottom: "2px" }} />
 
-                        <span>Horas Dobles:</span>
-                        <span className="m-auto">{libroSalario && libroSalario?.horas_dobles.toLocaleString()}</span>
-                        <span className="m-auto">{libroSalario && libroSalario?.monto_dobles.toLocaleString()}</span>
+                    <table style={{ width: "100%" }}>
 
-                        <span>Horas Triples:</span>
-                        <span className="m-auto">{libroSalario && libroSalario?.horas_triples.toLocaleString()}</span>
-                        <span className="m-auto">{libroSalario && libroSalario?.monto_triple.toLocaleString()}</span>
+                        <thead style={{ fontWeight: "bold", textAlign: "center" }}>
 
-                        <span>Horas Feriados:</span>
-                        <span className="m-auto">{libroSalario && libroSalario?.horas_feriadosobl.toLocaleString()}</span>
-                        <span className="m-auto">{libroSalario && libroSalario?.monto_feriadonobl.toLocaleString()}</span>
+                            <tr>
+                                <th>Motivo deduccion</th>
+                                <th>Monto</th>
+                            </tr>
 
-                    </div>
-                    <HR className="bg-black my-0" />
-                    <div className="grid grid-cols-2 p-3 font-semibold ">
-                        <span>TOTAL SALARIO BRUTO:</span>
-                        <span className="m-auto">{libroSalario && libroSalario?.monto_salario_bruto.toLocaleString()}</span>
-                    </div>
-                </div>
-                <div className="flex flex-col basis-1/2 border border-black  m-3 ">
-                    <div className="flex">
-                        <p className="m-auto font-semibold py-2">DETALLE DE DEDUCCIONES</p>
-                    </div>
-                    <HR className="bg-black my-0" />
+                        </thead>
+                        <tbody>
 
-                    <div className="grid grid-cols-[70%_30%] flex-grow p-3">
-                        <span className="m-auto">DETALLE</span>
-                        <span className="m-auto">MONTO</span>
-                        <div className="col-span-2 ">
-                            {libroSalario && libroSalario?.LibroDeducciones && libroSalario.LibroDeducciones.map((value, idx) => (
-                                <div key={idx} className="grid grid-cols-[70%_30%] ">
-                                    <span className="ml-0">{value.descripcion}</span>
-                                    <span className="ml-auto pr-1">{value.montoaplicado.toLocaleString()}</span>
-                                </div>
+                            {libroSalario.LibroDeducciones.map((deduccion: { descripcion: any; montoaplicado: number; }, idx: any) => (
+                                <tr key={idx}>
+                                    <td>{deduccion.descripcion}</td>
+                                    <td style={{ textAlign: "right" }}>{parseFloat(deduccion.montoaplicado.toFixed(2)).toLocaleString()}</td>
+                                </tr>
                             ))}
-                        </div>
+                        </tbody>
 
+                    </table>
+                    <hr style={{ marginTop: "2px", marginBottom: "2px" }} />
+                    <Text style={{ fontWeight: "bold", textAlign: "right" }}>Total Deducciones: {parseFloat(montoDeducciones.toFixed(2)).toLocaleString()}</Text>
+
+
+                    <div style={{ textAlign: "center", marginTop: "10px", fontWeight: "bold", border: "solid 1px black" }}>
+                        <h1 style={{ fontSize: "1.3rem" }}>Salario Neto: {parseFloat(libroSalario.monto_salario_neto.toFixed(2)).toLocaleString()}</h1>
                     </div>
 
-                    <HR className="bg-black my-0" />
-
-                    <div className="grid grid-cols-2 p-3 font-semibold ">
-                        <span>TOTAL  DEDUCCIONES:</span>
-                        <span className="ml-auto pr-1">{montoDeducciones.toLocaleString()}</span>
-                    </div>
-                </div>
-            </div>
-
-            <div className="flex flex-row gap-3 w-full">
-                <div className="flex flex-col basis-1/2 border border-black  m-3 ">
-                    <p className="m-auto font-semibold py-2">RECIBIDO CONFORME DEL EMPLEADO</p>
-                    <HR className="bg-black my-0" />
-                    <div className="flex flex-col p-3">
-                        <div className="h-14 bg-slate-100">
-
-                        </div>
-
-
-                        <HR className="bg-black my-0" />
-                        <span className="m-auto">{libroSalario && libroSalario.empleado && libroSalario.empleado.persona ? libroSalario.empleado.persona.nombre_completo! : ""} </span>
-
-
-                    </div>
-
-                </div>
-                <div className="flex flex-col basis-1/2 border border-black  m-3 ">
-                    <div className="flex">
-                        <p className="m-auto font-semibold py-2">SALARIO NETO</p>
-                    </div>
-                    <HR className="bg-black my-0" />
-
-                    <div className="flex flex-grow justify-center  items-center p-3">
-                        <p className={`${roboto.className} text-2xl `} >{libroSalario && libroSalario?.monto_salario_neto.toLocaleString()}  </p>
-                    </div>
-                </div>
-            </div>
-
-
-        </div>
-    )
+                    <hr style={{ marginTop: "2px", marginBottom: "2px" }} />
+                    <p>NOTA:</p>
+                    <p>Verifique su información de pago, en caso de tener dudas o reclamos debe plantearle la inquietud a su supervisor inmediato. </p>
+                </Container>
+            </Body>
+        </Html>
+    );
 }

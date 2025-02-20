@@ -1,48 +1,30 @@
-'use client'
-
-import BoletaPago from "@/components/BoletaPago"
-import { loadLibroSalarios_tabla_empleado } from "@/controller/libro_salarios"
-import { LibroSalarios_interface } from "@/modelos/modelos"
-import { converPDF } from "@/scripts/converPDF"
-import { Button } from "flowbite-react"
-import { useEffect, useRef, useState } from "react"
 
 
-export default function first() {
-
-    const [libroSalario, setLibroSalario] = useState<LibroSalarios_interface>()
-    const containerRef = useRef<HTMLDivElement>(null)
-
-    useEffect(() => {
-        loadData()
-
-    }, [])
+import prisma from "@/app/lib/prisma";
+import BoletaPago_static from "@/components/BoletaPago_static"
 
 
-    const loadData = async () => {
-        const libroSalarios_tabla: LibroSalarios_interface = await loadLibroSalarios_tabla_empleado("PLA0725", 79)
 
-        console.log(libroSalarios_tabla)
-
-        setLibroSalario(libroSalarios_tabla)
-    }
-
-    const generarBoletasPago = () => {
+export default  async function first() {
 
 
-        converPDF(containerRef, "boleta_pago")
-
-
-    }
-
+    const data = await prisma.libroSalarios.findFirst({
+        where: {
+            periodopago_idperiodopago: "PLA0825",
+            empleado_idempleado: 79,
+        },
+        include: {
+            empleado: {
+                include: { persona: true, proyecto: true, puesto: true },
+            },
+            LibroDeducciones: true,
+        },
+    });
 
     return (
         <div>
-            <div ref={containerRef}>
-                {libroSalario && <BoletaPago libroSalario={libroSalario} />}
-            </div>
-            <Button onClick={generarBoletasPago}                >
-                Generar PDF</Button>
+            <BoletaPago_static libroSalario={data} />
+
         </div>
     )
 

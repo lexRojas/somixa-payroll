@@ -140,7 +140,7 @@ export default function BoletaPago(props: typePropsBoleta) {
 
                         <span>Horas Feriados:</span>
                         <span className="m-auto">{libroSalario && libroSalario?.horas_feriadosobl.toLocaleString()}</span>
-                        <span className="m-auto">{libroSalario && libroSalario?.monto_feriadonobl.toLocaleString()}</span>
+                        <span className="m-auto">{libroSalario && libroSalario?.monto_feriadosobl.toLocaleString()}</span>
 
                     </div>
                     <HR className="bg-black my-0" />
