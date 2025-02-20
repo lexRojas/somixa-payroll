@@ -1,16 +1,15 @@
 'use client'
 
 import { ChangeEvent, useEffect, useState } from "react";
-import { TextInput, Spinner, HR, Button, Checkbox, } from "flowbite-react";
+import { TextInput, Spinner, HR, Button, } from "flowbite-react";
 import { Roboto_Condensed } from "next/font/google";
 import { useRouter } from "next/navigation";
 import notify from "@/scripts/notify";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
-import { DatosEmpresa, EstadoCivil, } from "@prisma/client";
+import { DatosEmpresa,  } from "@prisma/client";
 import TablasFiltros from "@/components/TablaFiltros";
 import { CRUD_Type } from "@/controller/tipos";
-import { borrarEstadoCivil, guardarEstadoCivil, loadEstadoCivil, modificarEstadoCivil } from "@/controller/estado_civil";
 import { borrarDatosEmpresa, guardarDatosEmpresa, loadDatosEmpresa, modificarDatosEmpresa } from "@/controller/datosempresa";
 
 

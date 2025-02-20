@@ -7,12 +7,11 @@ import { useRouter } from "next/navigation";
 import notify from "@/scripts/notify";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
-import { EstadoCivil, PeriodoPago, } from "@prisma/client";
+import { PeriodoPago, } from "@prisma/client";
 import TablasFiltros from "@/components/TablaFiltros";
 import { CRUD_Type } from "@/controller/tipos";
-import { borrarEstadoCivil, guardarEstadoCivil, loadEstadoCivil, modificarEstadoCivil } from "@/controller/estado_civil";
 import { borrarPeriodoPago, guardarPeriodoPago, loadPeriodoPago, modificarPeriodoPago } from "@/controller/periodo_pago";
-import { converDateTo_yyyy_MM_dd, convertDateFrom, convertDateToYYYYMMDD } from "@/scripts/tools";
+import { converDateTo_yyyy_MM_dd, convertDateFrom } from "@/scripts/tools";
 
 
 const roboto = Roboto_Condensed({
