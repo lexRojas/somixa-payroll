@@ -1,6 +1,6 @@
 'use client'
 
-import { LibroSalarios_interface } from "@/modelos/modelos"
+import { LibroSalarios_interface, PeriodosPlanillasType } from "@/modelos/modelos"
 import { useEffect, useState } from "react"
 import { Roboto_Condensed } from "next/font/google";
 import { HR, Label } from "flowbite-react";
@@ -10,6 +10,7 @@ import logo from "@/../public/images/logo.webp"
 import { PeriodoPago } from "@prisma/client";
 import { loadPeriodoPagoActivo } from "@/controller/periodo_pago";
 import { extraerFechaFromPrismaDate } from "@/scripts/tools";
+import { loadVistaPeriodosQuincenales } from "@/controller/vista_periodos_quincenales";
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
@@ -32,6 +33,7 @@ export default function BoletaPago(props: typePropsBoleta) {
     const [fechaInicio, setFechaInicio] = useState<Date>()
     const [fechaFinal, setFechaFinal] = useState<Date>()
     const [montoDeducciones, setMontoDeduccion] = useState(0)
+    const [periodo, setPeriodo] = useState('')
 
 
     useEffect(() => {
@@ -39,15 +41,36 @@ export default function BoletaPago(props: typePropsBoleta) {
         const loadData = async () => {
 
 
-            const periodoPagoActivo: PeriodoPago = await loadPeriodoPagoActivo()
-            const fechaInicio: Date = extraerFechaFromPrismaDate(new Date(periodoPagoActivo!.fechainicio!))
-            const fechaFinal: Date = extraerFechaFromPrismaDate(new Date(periodoPagoActivo!.fechafinal!))
+
+            if (libroSalario.empleado.unidad_pago == 1) {//empleado x semana 
+
+                const periodoPagoActivo: PeriodoPago = await loadPeriodoPagoActivo()
+                const fechaInicio: Date = extraerFechaFromPrismaDate(new Date(periodoPagoActivo!.fechainicio!))
+                const fechaFinal: Date = extraerFechaFromPrismaDate(new Date(periodoPagoActivo!.fechafinal!))
+
+                setPeriodo(periodoPagoActivo.idperiodopago)
+                setFechaInicio(fechaInicio)
+                setFechaFinal(fechaFinal)
+
+            } else {
+
+
+                const periodoPagoQuincenal: PeriodosPlanillasType[] = await loadVistaPeriodosQuincenales()
+
+                const periodoFilter = periodoPagoQuincenal.find(value => (value.periodo == libroSalario.periodopago_idperiodopago))
+                if (periodoFilter) {
+                    console.log(periodoFilter)
+                    setPeriodo(periodoFilter.periodo)
+                    setFechaInicio(extraerFechaFromPrismaDate(new Date(periodoFilter?.fecha_inicio)))
+                    setFechaFinal(extraerFechaFromPrismaDate(new Date(periodoFilter?.fecha_final)))
+                }
+
+            }
+
 
 
             const totalDeducciones = libroSalario.monto_deducciones_prestamos + libroSalario.monto_deducciones_ley
 
-            setFechaInicio(fechaInicio)
-            setFechaFinal(fechaFinal)
 
             setMontoDeduccion(totalDeducciones)
 
@@ -69,7 +92,7 @@ export default function BoletaPago(props: typePropsBoleta) {
                 <div className="flex  flex-col justify-center mx-auto">
                     <p className={`${roboto.className} p-1 text-lg md:text-2xl text-center  text-blue-700 `}>BOLETA DE PAGO</p>
                     <p className={`${roboto.className} p-1 text-lg md:text-xl text-center  text-blue-700 `}>
-                        {`Periodo de pago: ${periodoPagoActivo?.idperiodopago} ( ${fechaInicio?.toLocaleDateString()} al ${fechaFinal?.toLocaleDateString()}  ) `}
+                        {`Periodo de pago: ${periodo} ( ${fechaInicio?.toLocaleDateString()} al ${fechaFinal?.toLocaleDateString()}  ) `}
                     </p>
                 </div>
 
