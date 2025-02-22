@@ -4,7 +4,7 @@ import { customThemeTableHead, customThemePagination } from "@/scripts/themes"
 import { TextInput, Select, Flowbite, Table, Pagination, Checkbox } from "flowbite-react"
 import { IconEdit, IconDelete } from "./icons/Icons"
 import { ChangeEvent, useState, useEffect } from "react"
-import { convertDateToDDMMYYYY, } from "@/scripts/tools"
+import { dateFromISOString, } from "@/scripts/tools"
 
 
 
@@ -125,7 +125,7 @@ export default function TablasFiltros<T extends Record<string, unknown>>(props: 
 
                                             return (
                                                 <Table.Cell key={idx}>
-                                                    {convertDateToDDMMYYYY(cellDate)}
+                                                    {dateFromISOString(cellDate.toISOString().split("T")[0]).toLocaleDateString()}
 
                                                 </Table.Cell>
                                             );

@@ -1,12 +1,21 @@
 import { DeduccionesParticulares } from "@prisma/client";
 import { CRUD_Type } from "./tipos";
 
+export const loadVistaDeduccionesPeriodo = async (periodo: string) => {
+  const response = await fetch(`/api/vista_deducciones_periodo/${periodo}`);
+  if (response.ok) {
+    const data = await response.json();
+    return data;
+  }
+};
+
 export const loadVistaDeduccionesParticulares = async (
   periodo_pago: string,
 ) => {
   const response = await fetch(`/api/vista_deducciones/${periodo_pago}`);
   if (response.ok) {
     const data = await response.json();
+
     return data;
   }
 };

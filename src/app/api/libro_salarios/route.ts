@@ -41,9 +41,12 @@ export async function POST(req: Request) {
       monto_triple,
       empleado_idempleado,
       periodopago_idperiodopago,
+      dias_TRA,
+      dias_DES,
+      dias_AUS,
+      dias_VAC,
+      dias_FER,
     } = body;
-
-    
 
     const data = await prisma.libroSalarios.create({
       data: {
@@ -66,6 +69,11 @@ export async function POST(req: Request) {
         monto_triple,
         empleado_idempleado,
         periodopago_idperiodopago,
+        dias_TRA,
+        dias_DES,
+        dias_AUS,
+        dias_VAC,
+        dias_FER,
       },
     });
 

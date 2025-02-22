@@ -56,7 +56,12 @@ type DataTable_type = {
   monto_ordinario: number,
   monto_salario_bruto: number,
   monto_salario_neto: number,
-  monto_triple: number
+  monto_triple: number,
+  dias_TRA: number,
+  dias_DES: number,
+  dias_AUS: number,
+  dias_VAC: number,
+  dias_FER: number,
 
 }
 
@@ -92,6 +97,11 @@ export default function Form_Persona() {
     monto_salario_bruto: 0,
     monto_salario_neto: 0,
     monto_triple: 0,
+    dias_TRA: 0,
+    dias_DES: 0,
+    dias_AUS: 0,
+    dias_VAC: 0,
+    dias_FER: 0
 
   }]
 
@@ -182,7 +192,12 @@ export default function Form_Persona() {
             monto_ordinario: registroSalario.monto_ordinario,
             monto_salario_bruto: registroSalario.monto_salario_bruto,
             monto_salario_neto: registroSalario.monto_salario_neto,
-            monto_triple: registroSalario.monto_triple
+            monto_triple: registroSalario.monto_triple,
+            dias_TRA: 0,
+            dias_DES: 0,
+            dias_AUS: 0,
+            dias_VAC: 0,
+            dias_FER: 0
           })
           setDataTable(newDataTable)
 
@@ -568,7 +583,11 @@ export default function Form_Persona() {
         monto_salario_bruto: monto_salario_bruto,
         monto_salario_neto: monto_salario_neto,
         monto_triple: monto_triple,
-
+        dias_TRA: 0,
+        dias_DES: 0,
+        dias_AUS: 0,
+        dias_VAC: 0,
+        dias_FER: 0
       }
 
       setDataTable((prevDataTable) => [...prevDataTable, newDataTable])
@@ -613,7 +632,12 @@ export default function Form_Persona() {
         monto_salario_bruto: monto_salario_bruto,
         monto_salario_neto: monto_salario_neto,
         monto_triple: monto_triple,
-        monto_feriadonobl: 0
+        monto_feriadonobl: 0,
+        dias_TRA: 0,
+        dias_DES: 0,
+        dias_AUS: 0,
+        dias_VAC: 0,
+        dias_FER: 0,
       }
 
       const libro = await guardarLibroSalarios(newLibroSalarios)

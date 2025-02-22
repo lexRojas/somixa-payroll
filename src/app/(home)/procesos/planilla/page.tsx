@@ -621,7 +621,7 @@ export default function Form_Persona() {
                 <select
                   name="asistencia2"
                   onChange={handleChanges}
-
+                  value={dataForm.asistencia2}
                 >
                   {asistencia && asistencia.map((value) => (
                     <option key={value.id} value={value.sigla?.toUpperCase()}> {value.sigla?.toUpperCase()} </option>

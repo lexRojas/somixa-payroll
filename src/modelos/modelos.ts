@@ -162,4 +162,45 @@ export interface LibroSalarios_interface {
   periodopago_idperiodopago: string;
   empleado: Empleado_interface;
   LibroDeducciones: LibroDeducciones[];
+  dias_TRA: number | null;
+  dias_AUS: number | null;
+  dias_DES: number | null;
+  dias_FER: number | null;
+  dias_VAC: number | null;
 }
+
+export type VistaPlanillasType = {
+  periodo: string; // Suponiendo que el periodo es un string, si es un número, cambiar a number
+  empleado_idempleado: number;
+  nombre_completo: string;
+  tipo_pago: "Hora" | "Mensual"; // Según los valores en la consulta
+  salario: number;
+  TRA: number; // Asistencias por trabajo
+  AUS: number; // Asistencias por ausencias
+  DES: number; // Descansos
+  FER: number; // Feriados
+  VAC: number; // Vacaciones
+  horas_ord: number; // Horas ordinarias
+  horas_ext: number; // Horas extras
+  horas_dobles: number; // Horas dobles
+  horas_triples: number; // Horas triples
+  horas_feriado: number; // Horas en feriado
+};
+
+export type PeriodosPlanillasType = {
+  periodo: string;
+  fecha_inicio: Date;
+  fecha_final: Date;
+};
+
+export type RegistoPagosGeneralType = {
+  idregistropagos: number;
+  fecha: string; // Se recomienda usar string en formato 'YYYY-MM-DD' si no necesitas manejarlo como Date en TS
+  horas_ordinarias: number;
+  horas_extras: number;
+  idsiglaasistencia: string;
+  empleado_idempleado: number;
+  periodopago_idperiodopago: number;
+  tipo_pago: string;
+  p_mes: string;
+};

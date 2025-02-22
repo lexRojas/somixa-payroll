@@ -174,7 +174,8 @@ export default function Form_Persona() {
         monto: dataForm.monto,
         descripcion: dataForm.descripcion,
         empleado_idempleado: dataForm.idempleado,
-        periodopago_idperiodopago: dataForm.periodopago_idperiodopago
+        periodopago_idperiodopago: dataForm.periodopago_idperiodopago,
+        fecha: new Date()
       }
 
 
@@ -193,7 +194,8 @@ export default function Form_Persona() {
         monto: dataForm.monto,
         descripcion: dataForm.descripcion,
         empleado_idempleado: dataForm.idempleado,
-        periodopago_idperiodopago: dataForm.periodopago_idperiodopago
+        periodopago_idperiodopago: dataForm.periodopago_idperiodopago,
+        fecha: new Date()
       }
 
 

@@ -55,9 +55,12 @@ export function MenuBar() {
                         <div className="w-40 p-3">
                             <ul className="">
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300   "><a href="/procesos/empleados">Contratar Empleados</a></li>
+                                <hr></hr>
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/procesos/fijar_planilla">Fijas periodo planillas</a></li>
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/procesos/deducciones">Registrar Deducciones</a></li>
-                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/procesos/aplicar_planilla">Aplicar Planillas</a></li>
+                                <hr></hr>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/procesos/aplicar_planilla">Planilla Semanal</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/procesos/aplicar_planilla_mensual">Planilla Quincenal</a></li>
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="#">....</a></li>
                             </ul>
                         </div>

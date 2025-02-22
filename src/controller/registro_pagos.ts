@@ -47,3 +47,11 @@ export const loadRegistroPagosSemanal = async (idperiodopago: string) => {
     return data;
   }
 };
+
+export const loadRegistroPagosGeneral = async (idperiodopago: string) => {
+  const response = await fetch(`/api/registro_pagos_general/${idperiodopago}`);
+  if (response.ok) {
+    const data = await response.json();
+    return data;
+  }
+};

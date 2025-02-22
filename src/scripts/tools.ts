@@ -1,5 +1,23 @@
+export function dateFromISOString(fecha: string): Date {
+  // Obtener el día, mes y año
+
+  const dia = parseInt(fecha.split("-")[2]);
+  const mes = parseInt(fecha.split("-")[1]) - 1;
+  const anio = parseInt(fecha.split("-")[0]);
+
+  // Formatear la fecha en el formato 'dd-mm-YYYY'
+  const fechaFormateada = new Date(anio, mes, dia);
+
+  console.log(anio, dia, mes);
+  console.log(fechaFormateada);
+
+  return fechaFormateada;
+}
+
 export function convertDateToDDMMYYYY(fecha: Date): string {
+  console.log(fecha);
   const newDate = new Date(fecha);
+  console.log(newDate);
 
   // Obtener el día, mes y año
 

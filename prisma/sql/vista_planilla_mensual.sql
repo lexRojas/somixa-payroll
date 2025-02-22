@@ -1,25 +1,22 @@
 SELECT 
-	empleado_idempleado,
-	nombre_completo,
-	tipo_pago,
-	Salario,
-	horas_ord,
-	horas_ext,
-	horas_dobles,
-	horas_triples,
-	horas_feriado,
-	CASE 
-		WHEN b.tipo_pago='Hora' 
-		THEN (b.horas_ord * b.salario) + 
-		     (b.horas_ext * b.salario * 1.5) + 
-		     (b.horas_dobles * b.salario * 2) +
-		     (b.horas_triples * b.salario * 3) +
-		     (b.horas_feriado * b.salario )
-		WHEN b.tipo_pago='Mensual' 
-		THEN b.salario 
-	END as salario_bruto	
+	b.periodo,
+	b.empleado_idempleado,
+	b.nombre_completo,
+	b.tipo_pago,
+	b.Salario,
+	ifnull(asistencias.TRA,0) TRA,
+	ifnull(asistencias.AUS,0) AUS,
+	ifnull(asistencias.DES,0) DES,
+	ifnull(asistencias.FER,0) FER,
+	ifnull(asistencias.VAC,0) VAC,
+	b.horas_ord,
+	b.horas_ext,
+	b.horas_dobles,
+	b.horas_triples,
+	b.horas_feriado
 FROM (
 	SELECT 
+		a.periodo,
 		a.empleado_idempleado,
 		a.nombre_completo,
 		a.tipo_pago,
@@ -53,6 +50,7 @@ FROM (
 			    rp.empleado_idempleado,  
 			    p.nombre_completo, 
 				em.tipo_jornada,		     
+				c.p_mes as periodo,
 			    CASE 
 			        WHEN em.unidad_pago = 1 THEN 'Hora' 
 			        ELSE 'Mensual' 
@@ -67,7 +65,21 @@ FROM (
 			INNER JOIN planillas.Calendario c ON date(c.fecha) = date(rp.fecha)
 			INNER JOIN planillas.Empleado em ON rp.empleado_idempleado  = em.idempleado
 			INNER JOIN planillas.Persona p ON em.persona_idpersona  = p.idpersona 
-			WHERE (c.p_mes = 'M0225') and (rp.idsiglaasistencia = 'TRA')
-			GROUP BY  rp.periodopago_idperiodopago, rp.empleado_idempleado, p.nombre_completo, em.unidad_pago, em.salario,em.tipo_jornada
+			WHERE (c.p_mes = ?) and (rp.idsiglaasistencia = 'TRA')
+			GROUP BY  c.p_mes, rp.periodopago_idperiodopago, rp.empleado_idempleado, p.nombre_completo, em.unidad_pago, em.salario,em.tipo_jornada
 		) AS a
-	GROUP BY a.empleado_idempleado,	a.nombre_completo,	a.tipo_pago,a.salario) AS b
+	GROUP BY a.periodo,a.empleado_idempleado,	a.nombre_completo,	a.tipo_pago,a.salario
+	) AS b
+	LEFT JOIN (
+					select 
+						c.p_mes,
+						rp.empleado_idempleado ,
+						sum(CASE WHEN rp.idsiglaasistencia in ('TRA') THEN 1 ELSE 0 END) TRA,
+						sum(CASE WHEN rp.idsiglaasistencia in ('ASP','ACP','ACC','ENF') THEN 1 ELSE 0 END) AUS, 
+						sum(CASE WHEN rp.idsiglaasistencia in ('DES') THEN 1 ELSE 0 END) DES,
+						sum(CASE WHEN rp.idsiglaasistencia in ('FER') THEN 1 ELSE 0 END) FER,
+					    sum(CASE WHEN rp.idsiglaasistencia in ('VAC') THEN 1 ELSE 0 END) VAC
+					from RegistoPagos rp 
+					inner join Calendario c on date(rp.fecha) = date(c.fecha) 
+					GROUP by c.p_mes ,rp.empleado_idempleado
+				) asistencias on asistencias.p_mes  = b.periodo and asistencias.empleado_idempleado  = b.empleado_idempleado

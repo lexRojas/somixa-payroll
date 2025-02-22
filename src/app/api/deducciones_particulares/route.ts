@@ -23,6 +23,7 @@ export async function POST(request: Request) {
       descripcion,
       empleado_idempleado,
       periodopago_idperiodopago,
+      fecha,
     } = body;
 
     // Actualizar la persona
@@ -35,6 +36,7 @@ export async function POST(request: Request) {
         descripcion,
         empleado_idempleado,
         periodopago_idperiodopago,
+        fecha: fecha,
       }, // Actualiza con los datos proporcionados en el cuerpo
     });
 
