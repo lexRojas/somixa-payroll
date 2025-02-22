@@ -8,16 +8,15 @@ export function dateFromISOString(fecha: string): Date {
   // Formatear la fecha en el formato 'dd-mm-YYYY'
   const fechaFormateada = new Date(anio, mes, dia);
 
-  console.log(anio, dia, mes);
-  console.log(fechaFormateada);
+
 
   return fechaFormateada;
 }
 
 export function convertDateToDDMMYYYY(fecha: Date): string {
-  console.log(fecha);
+ 
   const newDate = new Date(fecha);
-  console.log(newDate);
+
 
   // Obtener el día, mes y año
 
