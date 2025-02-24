@@ -82,8 +82,8 @@ export default function Page() {
         setDataForm(prevState => ({
             ...prevState,
             idperiodopago: item.idperiodopago,
-            fechainicio: converDateTo_yyyy_MM_dd(item.fechainicio),
-            fechafinal: converDateTo_yyyy_MM_dd(item.fechafinal),
+            fechainicio: item.fechainicio,
+            fechafinal: item.fechafinal,
             abierto: item.abierto
 
         }))
