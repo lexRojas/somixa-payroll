@@ -10,6 +10,7 @@ import logo from "@/../public/images/logo.webp"
 import { PeriodoPago } from "@prisma/client";
 import { loadPeriodoPagoActivo } from "@/controller/periodo_pago";
 import { loadVistaPeriodosQuincenales } from "@/controller/vista_periodos_quincenales";
+import { getFormateDate } from "@/scripts/tools";
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
@@ -29,8 +30,8 @@ export default function BoletaPago(props: typePropsBoleta) {
 
 
     const [periodoPagoActivo, setPeriodoPagoActivo] = useState<PeriodoPago>()
-    const [fechaInicio, setFechaInicio] = useState<Date>()
-    const [fechaFinal, setFechaFinal] = useState<Date>()
+    const [fechaInicio, setFechaInicio] = useState('')
+    const [fechaFinal, setFechaFinal] = useState('')
     const [montoDeducciones, setMontoDeduccion] = useState(0)
     const [periodo, setPeriodo] = useState('')
 
@@ -44,8 +45,8 @@ export default function BoletaPago(props: typePropsBoleta) {
             if (libroSalario.empleado.unidad_pago == 1) {//empleado x semana 
 
                 const periodoPagoActivo: PeriodoPago = await loadPeriodoPagoActivo()
-                const fechaInicio: Date = extraerFechaFromPrismaDate(new Date(periodoPagoActivo!.fechainicio!))
-                const fechaFinal: Date = extraerFechaFromPrismaDate(new Date(periodoPagoActivo!.fechafinal!))
+                const fechaInicio = periodoPagoActivo!.fechainicio!
+                const fechaFinal = periodoPagoActivo!.fechafinal!
 
                 setPeriodo(periodoPagoActivo.idperiodopago)
                 setFechaInicio(fechaInicio)
@@ -60,8 +61,8 @@ export default function BoletaPago(props: typePropsBoleta) {
                 if (periodoFilter) {
                     console.log(periodoFilter)
                     setPeriodo(periodoFilter.periodo)
-                    setFechaInicio(extraerFechaFromPrismaDate(new Date(periodoFilter?.fecha_inicio)))
-                    setFechaFinal(extraerFechaFromPrismaDate(new Date(periodoFilter?.fecha_final)))
+                    setFechaInicio(periodoFilter?.fecha_inicio)
+                    setFechaFinal(periodoFilter?.fecha_final)
                 }
 
             }
@@ -91,7 +92,7 @@ export default function BoletaPago(props: typePropsBoleta) {
                 <div className="flex  flex-col justify-center mx-auto">
                     <p className={`${roboto.className} p-1 text-lg md:text-2xl text-center  text-blue-700 `}>BOLETA DE PAGO</p>
                     <p className={`${roboto.className} p-1 text-lg md:text-xl text-center  text-blue-700 `}>
-                        {`Periodo de pago: ${periodo} ( ${fechaInicio?.toLocaleDateString()} al ${fechaFinal?.toLocaleDateString()}  ) `}
+                        {`Periodo de pago: ${periodo} ( ${getFormateDate(fechaInicio)} al ${getFormateDate(fechaFinal)}  ) `}
                     </p>
                 </div>
 

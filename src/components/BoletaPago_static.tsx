@@ -10,6 +10,7 @@ import {
 
 import prisma from "@/app/lib/prisma";
 import { PeriodoPago } from "@prisma/client";
+import { getFormateDate } from "@/scripts/tools";
 
 type typePropsBoleta = {
     libroSalario: any
@@ -31,8 +32,8 @@ export default async function BoletaPago_static(props: typePropsBoleta) {
         })
 
         periodo = periodoPagoActivo!.idperiodopago
-        fechaInicio = getFormateDate(periodoPagoActivo!.fechainicio!)
-        fechaFinal = getFormateDate(periodoPagoActivo!.fechafinal!)
+        fechaInicio = periodoPagoActivo!.fechainicio!
+        fechaFinal = periodoPagoActivo!.fechafinal!
 
     } else { //empleado mensual 
 
@@ -64,8 +65,8 @@ export default async function BoletaPago_static(props: typePropsBoleta) {
         if (formattedData.length > 0) {
 
             periodo = libroSalario!.periodopago_idperiodopago
-            fechaInicio = extraerFechaFromPrismaDate(new Date(formattedData[0].fecha_inicio))
-            fechaFinal = extraerFechaFromPrismaDate(new Date(formattedData[0].fecha_final))
+            fechaInicio = formattedData[0].fecha_inicio
+            fechaFinal = formattedData[0].fecha_final
         }
     }
 
@@ -92,7 +93,7 @@ export default async function BoletaPago_static(props: typePropsBoleta) {
                         BOLETA DE PAGO
                     </Text>
                     <Text style={{ textAlign: "center", fontSize: "16px", color: "#1d4ed8" }}>
-                        {`Periodo de pago: ${periodo} (${convertDateToDDMMYYYY(fechaInicio)} al ${convertDateToDDMMYYYY(fechaFinal)})`}
+                        {`Periodo de pago: ${periodo} (${getFormateDate(fechaInicio!)} al ${getFormateDate(fechaFinal!)})`}
                     </Text>
                     <hr style={{ marginTop: "2px", marginBottom: "1px" }} />
                     <table>

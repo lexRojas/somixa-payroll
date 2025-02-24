@@ -4,7 +4,7 @@ import { customThemeTableHead, customThemePagination } from "@/scripts/themes"
 import { TextInput, Select, Flowbite, Table, Pagination, Checkbox } from "flowbite-react"
 import { IconEdit, IconDelete } from "./icons/Icons"
 import { ChangeEvent, useState, useEffect } from "react"
-import { dateFromISOString, } from "@/scripts/tools"
+import { getFormateDate, } from "@/scripts/tools"
 
 
 
@@ -19,6 +19,7 @@ type TablasFiltrosProps<T extends Record<string, unknown>> = {
 export default function TablasFiltros<T extends Record<string, unknown>>(props: TablasFiltrosProps<T>) {
 
     const { data, fields, itemsPerPage, handleModifyItem, handleDeleteItem } = props
+
 
     const [currentPage, setCurrentPage] = useState(1);
     const [filteredData, setFilteredData] = useState<T[]>(data); // Estado para datos filtrados
@@ -63,7 +64,28 @@ export default function TablasFiltros<T extends Record<string, unknown>>(props: 
     };
 
     const isValidDate = (value: unknown): value is Date => {
-        return value instanceof Date && !isNaN(value.getTime());
+
+        const fechaStr: string = String(value)
+
+        // Primero, comprobamos que el formato sea "yyyy-mm-dd"
+        const regex = /^\d{4}-\d{2}-\d{2}$/;
+        if (!regex.test(fechaStr)) {
+            return false;
+        }
+
+        // Separamos la cadena en año, mes y día
+        const [anio, mes, dia] = fechaStr.split('-').map(Number);
+
+        // Creamos un objeto Date (recordar que el mes en Date es 0-indexado)
+        const fecha = new Date(anio, mes - 1, dia);
+
+        // Verificamos que el objeto Date coincida con los valores ingresados
+        return (
+            fecha.getFullYear() === anio &&
+            fecha.getMonth() === mes - 1 &&
+            fecha.getDate() === dia
+        );
+
     };
 
     return (
@@ -110,22 +132,15 @@ export default function TablasFiltros<T extends Record<string, unknown>>(props: 
                                 <Table.Row key={index} className="bg-white dark:border-gray-700 dark:bg-gray-800">
                                     {fields.map((field, idx) => {
                                         const cellValue = value[field.field] as Date | string | boolean | number;
-                                        let esFecha = false
-                                        let cellDate = new Date()
-
-                                        try {
-                                            cellDate = new Date(cellValue.toString())
-                                            esFecha = isValidDate(cellDate)
-
-                                        } catch {
-                                            esFecha = false
-                                        }
+                                        const esFecha = isValidDate(cellValue)
 
                                         if (esFecha) {
 
+                                            const fechaStr = String(cellValue)
+
                                             return (
                                                 <Table.Cell key={idx}>
-                                                    {dateFromISOString(cellDate.toISOString().split("T")[0]).toLocaleDateString()}
+                                                    {getFormateDate(fechaStr)}
 
                                                 </Table.Cell>
                                             );
