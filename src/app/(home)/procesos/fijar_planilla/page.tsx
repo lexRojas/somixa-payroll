@@ -10,6 +10,7 @@ import { PeriodoPago } from "@prisma/client";
 import { activarPeriodoPago, loadPeriodoPago, loadPeriodoPagoActivo } from "@/controller/periodo_pago";
 import { CRUD_Type } from "@/controller/tipos";
 import notify from "@/scripts/notify";
+import { getFormateDate } from "@/scripts/tools";
 
 
 //Cargo el tipo de letra del titulo 
@@ -140,8 +141,8 @@ export default function periodo() {
 
                                     </Table.Cell>
                                     <Table.Cell> {value.idperiodopago}</Table.Cell>
-                                    <Table.Cell>{extraerFechaToStr(value.fechainicio!)}</Table.Cell>
-                                    <Table.Cell>{extraerFechaToStr(value.fechafinal!)}</Table.Cell>
+                                    <Table.Cell>{getFormateDate(value.fechainicio!)}</Table.Cell>
+                                    <Table.Cell>{getFormateDate(value.fechafinal!)}</Table.Cell>
                                 </Table.Row>
                             ))}
                         </Table.Body>

@@ -359,19 +359,11 @@ export default function Form_Persona() {
         // calculo las horas ordinarias y extras en dias ordinarios 
         if (registro_pago.idsiglaasistencia == "TRA") {
 
-          const calendario_dia = calendario.find((value) => {
-
-            const fecha_cal: Date = new Date(value.fecha!)
-
-            const fecha_reg: Date = new Date(registro_pago.fecha)
-
-            // Comparar solo año, mes y día
-            return fecha_cal.getUTCDay() == fecha_reg.getUTCDay()
-
-          })
+          const calendario_dia = calendario.find(value => (value.fecha == registro_pago.fecha))
 
 
           if (!calendario_dia) {
+            console.log(registro_pago.fecha)
             notificador.showToastError("Revisar calendario, dia de pago no definido...")
           } else {
 

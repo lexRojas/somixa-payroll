@@ -422,7 +422,7 @@ export default function Form_Persona() {
 
     // Obtener el día, mes y año
     const dd = convertDateFromString(fecha).getUTCDate();
-    const mm = convertDateFromString(fecha).getMonth() - 1; // Los meses comienzan en 0
+    const mm = convertDateFromString(fecha).getMonth(); // Los meses comienzan en 0
     const yy = convertDateFromString(fecha).getFullYear();
 
     const dia1 = new Date(yy, mm, dd)

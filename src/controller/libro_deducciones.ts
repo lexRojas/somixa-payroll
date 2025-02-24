@@ -14,7 +14,6 @@ export const guardarLibroDeducciones = async (
       body: JSON.stringify(data),
     });
 
-    console.log(JSON.stringify(data));
 
     if (response.ok) {
       return CRUD_Type.OK;
