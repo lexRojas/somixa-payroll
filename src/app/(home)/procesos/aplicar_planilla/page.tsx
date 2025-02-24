@@ -20,11 +20,11 @@ import { loadDeduccionesGenerales } from "@/controller/deducciones_generales";
 import { loadEmpleadoActivos } from "@/controller/empleado";
 import { Empleado_interface, LibroSalarios_interface, vista_deducciones_particulares_type } from "@/modelos/modelos";
 import { loadCalendarioXPeriodoPago } from "@/controller/calendario";
-import { extraerFechaFromPrismaDate } from "@/scripts/tools";
 import { ModalYesNo } from "@/components/ModalYesNo";
 import { borrarLibroSalarios_x_PeriodoPlanilla, guardarLibroSalarios, loadLibroSalarios_planilla } from "@/controller/libro_salarios";
 import { borrarLibroDeducciones_x_PeriodoPlanilla, guardarLibroDeducciones } from "@/controller/libro_deducciones";
 import { ModalBoletaPago } from "@/components/ModallBoletaPago";
+import { getFormateDate } from "@/scripts/tools";
 
 
 //Cargo el tipo de letra del titulo 
@@ -113,8 +113,8 @@ export default function Form_Persona() {
   const [loadingInfo, setLoadingInfo] = useState(false)
   const [periodoPagoActivo, setPeriodoPagoActivo] = useState<PeriodoPago | null>(null)
   const [progresoPlanilla, setProgresoPlanilla] = useState(0)
-  const [fechaInicioPeriodo, setFechaInicioPeriodo] = useState<Date>(new Date())
-  const [fechaFinalPeriodo, setFechaFinalPeriodo] = useState<Date>(new Date())
+  const [fechaInicioPeriodo, setFechaInicioPeriodo] = useState<string>('')
+  const [fechaFinalPeriodo, setFechaFinalPeriodo] = useState<string>('')
 
   const [totalEmpleado, setTotalEmpleado] = useState(0)
   const [totalHorasOrd, setTotalHorasOrd] = useState(0)
@@ -223,8 +223,8 @@ export default function Form_Persona() {
       }
 
 
-      const fechaInicio: Date = extraerFechaFromPrismaDate(new Date(periodoPagoActivo!.fechainicio!))
-      const fechaFinal: Date = extraerFechaFromPrismaDate(new Date(periodoPagoActivo!.fechafinal!))
+      const fechaInicio = periodoPagoActivo!.fechainicio!
+      const fechaFinal = periodoPagoActivo!.fechafinal!
 
       setFechaInicioPeriodo(fechaInicio)
       setFechaFinalPeriodo(fechaFinal)
@@ -758,7 +758,7 @@ export default function Form_Persona() {
         </div>
         <div className="flex  basis-48 justify-center bg-yellow-100">
           <div className="my-auto flex ">
-            <Label className="w-full text-lg md:text-3xl text-center  text-red-600 font-semibold"> {fechaInicioPeriodo.toLocaleDateString()}</Label>
+            <Label className="w-full text-lg md:text-3xl text-center  text-red-600 font-semibold"> {getFormateDate(fechaInicioPeriodo)}</Label>
           </div>
         </div>
         <div className="flex justify-center bg-yellow-100">
@@ -769,7 +769,7 @@ export default function Form_Persona() {
 
         <div className="flex  basis-48 justify-center bg-yellow-100">
           <div className="my-auto flex ">
-            <Label className="w-full text-lg md:text-3xl text-center  text-red-600 font-semibold"> {fechaFinalPeriodo.toLocaleDateString()}</Label>
+            <Label className="w-full text-lg md:text-3xl text-center  text-red-600 font-semibold"> {getFormateDate(fechaFinalPeriodo)}</Label>
           </div>
         </div>
 

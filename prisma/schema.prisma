@@ -6,7 +6,7 @@ generator client {
 
 datasource db {
   provider = "mysql"
-  url      = env("DATABASE_URL")
+  url      = env("DATABASE_TEST")
 }
 
 model Asistencia {
@@ -26,7 +26,7 @@ model Banco {
 
 model Calendario {
   idcalendario          Int      @id @default(autoincrement())
-  fecha                 DateTime
+  fecha                 String
   p_ano                 String
   p_mes                 String
   periodo_pago_planilla String
@@ -84,8 +84,8 @@ model Nacionalidad {
 model PeriodoPago {
   idperiodopago String   @id
   abierto       Boolean
-  fechafinal    DateTime
-  fechainicio   DateTime
+  fechafinal    String
+  fechainicio   String
 }
 
 model Poliza {
@@ -127,12 +127,12 @@ model AccionPersonal {
   codigo_empleado       String
   cuenta_bancaria       String
   desempeno             String
-  fechacambio           DateTime
-  fecha_exclusion       DateTime
-  fecha_inclusion       DateTime
-  fecha_ingreso         DateTime
-  fecha_salida          DateTime
-  fecha_salida_esperada DateTime
+  fechacambio           String
+  fecha_exclusion       String
+  fecha_inclusion       String
+  fecha_ingreso         String
+  fecha_salida          String
+  fecha_salida_esperada String
   forma_de_pago         Int
   funcion               String
   idempleado            Int
@@ -193,11 +193,11 @@ model Empleado {
   codigo_empleado           String
   cuenta_bancaria           String
   desempeno                 String
-  fecha_exclusion           DateTime?
-  fecha_inclusion           DateTime?
-  fecha_ingreso             DateTime
-  fecha_salida              DateTime?
-  fecha_salida_esperada     DateTime
+  fecha_exclusion           String?
+  fecha_inclusion           String?
+  fecha_ingreso             String
+  fecha_salida              String?
+  fecha_salida_esperada     String
   forma_de_pago             Int
   funcion                   String?
   numero_transaccion        String?
@@ -290,7 +290,7 @@ model ConsecutivoEmpleado {
 
 model RegistoPagos {
   idregistropagos           Int      @id @default(autoincrement())
-  fecha                     DateTime
+  fecha                     String
   hora_final                String   @db.VarChar(5)
   hora_inicio               String   @db.VarChar(5)
   horas_extras              Float
@@ -309,7 +309,7 @@ model DeduccionesParticulares {
   empleado_idempleado       Int
   periodopago_idperiodopago String
   empleado                  Empleado @relation(fields: [empleado_idempleado], references: [idempleado])
-  fecha                     DateTime? @db.Date 
+  fecha                     String? 
 
   @@index([empleado_idempleado], map: "DeduccionesParticulares_empleado_idempleado_fkey")
 }
@@ -318,7 +318,7 @@ model DeduccionesParticulares {
 model test {
   id Int @id @default(autoincrement())
   valor String
-  fecha DateTime @db.Date
-  fecha2 DateTime  @db.Time()
+  fecha String 
+  fecha2 String  
   fecha_str String
 }

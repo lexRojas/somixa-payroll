@@ -18,6 +18,7 @@ import ModalEmpleados from "@/components/ModalEmpleados";
 import { IconEdit, IconDelete } from "@/components/icons/Icons";
 import { borrarDeduccionesParticulares, guardarDeduccionesParticulares, loadVistaDeduccionesParticulares, modificarDeduccionesParticulares } from "@/controller/deducciones_particulares";
 import { CRUD_Type } from "@/controller/tipos";
+import { convertDateToYYYYMMDD } from "@/scripts/tools";
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
@@ -175,7 +176,7 @@ export default function Form_Persona() {
         descripcion: dataForm.descripcion,
         empleado_idempleado: dataForm.idempleado,
         periodopago_idperiodopago: dataForm.periodopago_idperiodopago,
-        fecha: new Date()
+        fecha: convertDateToYYYYMMDD(new Date())
       }
 
 
@@ -195,7 +196,7 @@ export default function Form_Persona() {
         descripcion: dataForm.descripcion,
         empleado_idempleado: dataForm.idempleado,
         periodopago_idperiodopago: dataForm.periodopago_idperiodopago,
-        fecha: new Date()
+        fecha: convertDateToYYYYMMDD(new Date())
       }
 
 

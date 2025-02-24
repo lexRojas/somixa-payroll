@@ -16,10 +16,10 @@ import { loadPoliza } from "@/controller/poliza";
 import { loadBanco } from "@/controller/banco";
 import { loadPuesto } from "@/controller/puesto";
 import { loadProyecto } from "@/controller/proyecto";
-import { convertDateFrom, convertDateToYYYYMMDD, daysBeetwenDates } from "@/scripts/tools";
 import { getConsecutivo } from "@/controller/consecutivo";
 import { guardarEmpleado } from "@/controller/empleado";
 import ModalPersonasDisponibles from "@/components/ModalPersonasDisponibles";
+import { convertDateToYYYYMMDD } from "@/scripts/tools";
 
 
 //Cargo el tipo de letra del titulo 
@@ -185,8 +185,8 @@ export default function Form_Persona() {
         codigo_empleado: consecutivo.toString(),
         cuenta_bancaria: dataForm.cuenta_bancaria,
         desempeno: "0",
-        fecha_ingreso: convertDateFrom(dataForm.fecha_ingreso),
-        fecha_salida_esperada: convertDateFrom(dataForm.fecha_salida_esperada),
+        fecha_ingreso: dataForm.fecha_ingreso,
+        fecha_salida_esperada: dataForm.fecha_salida_esperada,
         forma_de_pago: dataForm.forma_de_pago,
         salario: Number.parseFloat(dataForm.salario.toString()),
         tipo_contrato: dataForm.tipo_contrato,

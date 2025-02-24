@@ -9,7 +9,6 @@ import {
 } from "@react-email/components";
 
 import prisma from "@/app/lib/prisma";
-import { convertDateToDDMMYYYY, extraerFechaFromPrismaDate } from "@/scripts/tools";
 import { PeriodoPago } from "@prisma/client";
 
 type typePropsBoleta = {
@@ -20,8 +19,8 @@ export default async function BoletaPago_static(props: typePropsBoleta) {
     const { libroSalario } = props
 
 
-    let fechaInicio: Date = new Date()
-    let fechaFinal: Date = new Date()
+    let fechaInicio: string
+    let fechaFinal: string
     let periodo: string = '00000'
 
 
@@ -32,8 +31,8 @@ export default async function BoletaPago_static(props: typePropsBoleta) {
         })
 
         periodo = periodoPagoActivo!.idperiodopago
-        fechaInicio = extraerFechaFromPrismaDate(new Date(periodoPagoActivo!.fechainicio!))
-        fechaFinal = extraerFechaFromPrismaDate(new Date(periodoPagoActivo!.fechafinal!))
+        fechaInicio = getFormateDate(periodoPagoActivo!.fechainicio!)
+        fechaFinal = getFormateDate(periodoPagoActivo!.fechafinal!)
 
     } else { //empleado mensual 
 

@@ -9,7 +9,6 @@ import Image from "next/image";
 import logo from "@/../public/images/logo.webp"
 import { PeriodoPago } from "@prisma/client";
 import { loadPeriodoPagoActivo } from "@/controller/periodo_pago";
-import { extraerFechaFromPrismaDate } from "@/scripts/tools";
 import { loadVistaPeriodosQuincenales } from "@/controller/vista_periodos_quincenales";
 
 //Cargo el tipo de letra del titulo 

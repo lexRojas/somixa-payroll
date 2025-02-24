@@ -14,12 +14,12 @@ import { MdOutlineSearch as Lupa } from "react-icons/md";
 import { CRUD_Type } from "@/controller/tipos";
 import { loadPeriodoPagoActivo } from "@/controller/periodo_pago";
 
-import { calcularDiferenciaEnHoras, formatDateDDMM } from "@/scripts/tools";
 import '@/app/(home)/procesos/planilla/planilla.css'
 import { loadAsistencia } from "@/controller/asistencia";
 import ModalEmpleados from "@/components/ModalEmpleados";
 import { registro_pagos_interfase, Vista_Empleados } from "@/modelos/modelos";
 import { guardarRegistroPagos, loadRegistroPagos } from "@/controller/registro_pagos";
+import { calcularDiferenciaEnHoras, convertDateFromString, convertDateToYYYYMMDD, formatDateDDMM } from "@/scripts/tools";
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
@@ -51,13 +51,13 @@ export default function Form_Persona() {
     asistencia6: "TRA",
     asistencia7: "TRA",
 
-    fecha1: new Date(),
-    fecha2: new Date(),
-    fecha3: new Date(),
-    fecha4: new Date(),
-    fecha5: new Date(),
-    fecha6: new Date(),
-    fecha7: new Date(),
+    fecha1: convertDateToYYYYMMDD(new Date()),
+    fecha2: convertDateToYYYYMMDD(new Date()),
+    fecha3: convertDateToYYYYMMDD(new Date()),
+    fecha4: convertDateToYYYYMMDD(new Date()),
+    fecha5: convertDateToYYYYMMDD(new Date()),
+    fecha6: convertDateToYYYYMMDD(new Date()),
+    fecha7: convertDateToYYYYMMDD(new Date()),
 
 
     horaInicio1: "07:00",
@@ -218,7 +218,7 @@ export default function Form_Persona() {
       const periodoPagoActivo: PeriodoPago = await loadPeriodoPagoActivo()
 
 
-      const fechaEvento = new Date(periodoPagoActivo.fechainicio!);
+      const fechaEvento = periodoPagoActivo.fechainicio!;
 
       fijarJornadaInicial(fechaEvento, 0, periodoPagoActivo.idperiodopago)
 
@@ -386,7 +386,7 @@ export default function Form_Persona() {
     } else {
       notificador.showToastError("No hay datos de este empleado para este periodo")
 
-      const fechaInicio: Date = new Date(periodoPagoActivo!.fechainicio!)
+      const fechaInicio = periodoPagoActivo!.fechainicio!
 
       fijarJornadaInicial(fechaInicio, persona.idempleado, periodoPagoActivo!.idperiodopago)
       setValidacion(true)
@@ -398,17 +398,15 @@ export default function Form_Persona() {
 
 
 
-  const getFechaLabel = (fecha: Date): string => {
+  const getFechaLabel = (fecha: string): string => {
 
     const diaSemana: string[] = [
       'Dom', 'Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab'
     ]
 
-    const newFecha: Date = new Date(fecha)
+    const dia = diaSemana[convertDateFromString(fecha).getDay()]
 
-    const dia = diaSemana[newFecha.getDay()]
-
-    return `${dia}:(${formatDateDDMM(newFecha)})`
+    return `${dia}:(${formatDateDDMM(fecha)})`
   }
 
   const errorHoras = (horaInicio: string, horaFinal: string): boolean => {
@@ -420,12 +418,12 @@ export default function Form_Persona() {
   }
 
 
-  const fijarJornadaInicial = (fecha: Date, idempleado: number, idperiodopago: string) => {
+  const fijarJornadaInicial = (fecha: string, idempleado: number, idperiodopago: string) => {
 
     // Obtener el día, mes y año
-    const dd = fecha.getUTCDate();
-    const mm = fecha.getMonth(); // Los meses comienzan en 0
-    const yy = fecha.getFullYear();
+    const dd = convertDateFromString(fecha).getUTCDate();
+    const mm = convertDateFromString(fecha).getMonth() - 1; // Los meses comienzan en 0
+    const yy = convertDateFromString(fecha).getFullYear();
 
     const dia1 = new Date(yy, mm, dd)
     const dia2 = new Date(yy, mm, dd + 1)
@@ -442,13 +440,13 @@ export default function Form_Persona() {
       idempleado: idempleado,
       idperiodopago: idperiodopago,
 
-      fecha1: dia1,
-      fecha2: dia2,
-      fecha3: dia3,
-      fecha4: dia4,
-      fecha5: dia5,
-      fecha6: dia6,
-      fecha7: dia7,
+      fecha1: convertDateToYYYYMMDD(dia1),
+      fecha2: convertDateToYYYYMMDD(dia2),
+      fecha3: convertDateToYYYYMMDD(dia3),
+      fecha4: convertDateToYYYYMMDD(dia4),
+      fecha5: convertDateToYYYYMMDD(dia5),
+      fecha6: convertDateToYYYYMMDD(dia6),
+      fecha7: convertDateToYYYYMMDD(dia7),
 
       horaInicio1: "07:00",
       horaInicio2: "07:00",

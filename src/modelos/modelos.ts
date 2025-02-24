@@ -14,11 +14,11 @@ export interface Empleado_interface {
   codigo_empleado: string;
   cuenta_bancaria: string;
   desempeno: string;
-  fecha_exclusion: Date;
-  fecha_inclusion: Date;
-  fecha_ingreso: Date;
-  fecha_salida: Date;
-  fecha_salida_esperada: Date;
+  fecha_exclusion: string;
+  fecha_inclusion: string;
+  fecha_ingreso: string;
+  fecha_salida: string;
+  fecha_salida_esperada: string;
   forma_de_pago: number;
   funcion: string;
   numero_transaccion: string;
@@ -59,37 +59,37 @@ export interface registro_pagos_interfase {
   asistencia6: string;
   asistencia7: string;
 
-  fecha1: Date;
+  fecha1: string;
   horaInicio1: string;
   horaFinal1: string;
   almuerzo1: number;
 
-  fecha2: Date;
+  fecha2: string;
   horaInicio2: string;
   horaFinal2: string;
   almuerzo2: number;
 
-  fecha3: Date;
+  fecha3: string;
   horaInicio3: string;
   horaFinal3: string;
   almuerzo3: number;
 
-  fecha4: Date;
+  fecha4: string;
   horaInicio4: string;
   horaFinal4: string;
   almuerzo4: number;
 
-  fecha5: Date;
+  fecha5: string;
   horaInicio5: string;
   horaFinal5: string;
   almuerzo5: number;
 
-  fecha6: Date;
+  fecha6: string;
   horaInicio6: string;
   horaFinal6: string;
   almuerzo6: number;
 
-  fecha7: Date;
+  fecha7: string;
   horaInicio7: string;
   horaFinal7: string;
   almuerzo7: number;
@@ -189,13 +189,13 @@ export type VistaPlanillasType = {
 
 export type PeriodosPlanillasType = {
   periodo: string;
-  fecha_inicio: Date;
-  fecha_final: Date;
+  fecha_inicio: string;
+  fecha_final: string;
 };
 
 export type RegistoPagosGeneralType = {
   idregistropagos: number;
-  fecha: string; // Se recomienda usar string en formato 'YYYY-MM-DD' si no necesitas manejarlo como Date en TS
+  fecha: string; // Se recomienda usar string en formato 'YYYY-MM-DD' si no necesitas manejarlo como string en TS
   horas_ordinarias: number;
   horas_extras: number;
   idsiglaasistencia: string;

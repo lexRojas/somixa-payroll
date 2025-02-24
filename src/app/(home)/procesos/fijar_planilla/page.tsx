@@ -8,7 +8,6 @@ import { Roboto_Condensed } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import { PeriodoPago } from "@prisma/client";
 import { activarPeriodoPago, loadPeriodoPago, loadPeriodoPagoActivo } from "@/controller/periodo_pago";
-import { extraerFechaToStr } from "@/scripts/tools";
 import { CRUD_Type } from "@/controller/tipos";
 import notify from "@/scripts/notify";
 

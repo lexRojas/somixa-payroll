@@ -11,7 +11,6 @@ import { PeriodoPago, } from "@prisma/client";
 import TablasFiltros from "@/components/TablaFiltros";
 import { CRUD_Type } from "@/controller/tipos";
 import { borrarPeriodoPago, guardarPeriodoPago, loadPeriodoPago, modificarPeriodoPago } from "@/controller/periodo_pago";
-import { converDateTo_yyyy_MM_dd, convertDateFrom } from "@/scripts/tools";
 
 
 const roboto = Roboto_Condensed({
@@ -125,8 +124,8 @@ export default function Page() {
 
             const newItem: PeriodoPago = {
                 idperiodopago: dataForm.idperiodopago,
-                fechainicio: convertDateFrom(dataForm.fechainicio),
-                fechafinal: convertDateFrom(dataForm.fechafinal),
+                fechainicio: dataForm.fechainicio,
+                fechafinal: dataForm.fechafinal,
                 abierto: dataForm.abierto
             }
             const result = await modificarPeriodoPago(newItem)
@@ -136,8 +135,8 @@ export default function Page() {
                 const updatedData = data.map(item =>
                     item.idperiodopago === dataForm.idperiodopago ? {
                         ...item,
-                        fechainicio: convertDateFrom(dataForm.fechainicio),
-                        fechafinal: convertDateFrom(dataForm.fechafinal),
+                        fechainicio: dataForm.fechainicio,
+                        fechafinal: dataForm.fechafinal,
                         abierto: dataForm.abierto
                     } : item
                 );
@@ -156,8 +155,8 @@ export default function Page() {
 
             const newItem: PeriodoPago = {
                 idperiodopago: dataForm.idperiodopago,
-                fechainicio: convertDateFrom(dataForm.fechainicio),
-                fechafinal: convertDateFrom(dataForm.fechafinal),
+                fechainicio: dataForm.fechainicio,
+                fechafinal: dataForm.fechafinal,
                 abierto: dataForm.abierto
             }
 

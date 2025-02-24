@@ -3,8 +3,8 @@ import prisma from "../../lib/prisma"; // Ajusta la ruta a tu archivo `prisma.ts
 
 type dataType = {
   periodo: string;
-  fecha_inicio: Date;
-  fecha_final: Date;
+  fecha_inicio: string;
+  fecha_final: string;
 };
 
 // Manejar solicitudes GET

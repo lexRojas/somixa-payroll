@@ -17,7 +17,6 @@ import { loadVistaDeduccionesPeriodo } from "@/controller/deducciones_particular
 import { loadDeduccionesGenerales } from "@/controller/deducciones_generales";
 import { loadEmpleadoActivos } from "@/controller/empleado";
 import { Empleado_interface, LibroSalarios_interface, PeriodosPlanillasType, RegistoPagosGeneralType } from "@/modelos/modelos";
-import { convertDateToDDMMYYYY } from "@/scripts/tools";
 import { ModalYesNo } from "@/components/ModalYesNo";
 import { borrarLibroSalarios_x_PeriodoPlanilla, guardarLibroSalarios, loadLibroSalarios_planilla } from "@/controller/libro_salarios";
 import { borrarLibroDeducciones_x_PeriodoPlanilla, guardarLibroDeducciones } from "@/controller/libro_deducciones";
@@ -26,6 +25,7 @@ import { MdOutlineSearch } from "react-icons/md";
 import ModalBrowser from "@/components/ModalBrowser";
 import { loadVistaPeriodosQuincenales } from "@/controller/vista_periodos_quincenales";
 import { loadRegistroPagosGeneral } from "@/controller/registro_pagos";
+import { getFormateDate } from "@/scripts/tools";
 
 
 //Cargo el tipo de letra del titulo 
@@ -801,8 +801,8 @@ export default function Form_Persona() {
     console.log(item)
 
     setPeriodoPagoQuincenal(item.periodo)
-    setFechaInicioPeriodo(convertDateToDDMMYYYY(item.fecha_inicio))
-    setFechaFinalPeriodo(convertDateToDDMMYYYY(item.fecha_final))
+    setFechaInicioPeriodo(item.fecha_inicio)
+    setFechaFinalPeriodo(item.fecha_final)
     cargarPlanilla(item.periodo)
     setOpenModalBrowser(false)
   }
@@ -858,7 +858,7 @@ export default function Form_Persona() {
         </div>
         <div className="flex  basis-48 justify-center bg-yellow-100">
           <div className="my-auto flex ">
-            <Label className="w-full text-lg md:text-3xl text-center  text-red-600 font-semibold"> {fechaInicioPeriodo}</Label>
+            <Label className="w-full text-lg md:text-3xl text-center  text-red-600 font-semibold"> {getFormateDate(fechaInicioPeriodo)}</Label>
           </div>
         </div>
         <div className="flex justify-center bg-yellow-100">
@@ -869,7 +869,7 @@ export default function Form_Persona() {
 
         <div className="flex  basis-48 justify-center bg-yellow-100">
           <div className="my-auto flex ">
-            <Label className="w-full text-lg md:text-3xl text-center  text-red-600 font-semibold"> {fechaFinalPeriodo ? fechaFinalPeriodo : "De click->"}</Label>
+            <Label className="w-full text-lg md:text-3xl text-center  text-red-600 font-semibold"> {fechaFinalPeriodo ? getFormateDate(fechaFinalPeriodo) : "De click->"}</Label>
           </div>
         </div>
         <div className="p-1" >
