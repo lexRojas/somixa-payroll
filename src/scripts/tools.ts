@@ -8,15 +8,11 @@ export function dateFromISOString(fecha: string): Date {
   // Formatear la fecha en el formato 'dd-mm-YYYY'
   const fechaFormateada = new Date(anio, mes, dia);
 
-
-
   return fechaFormateada;
 }
 
 export function convertDateToDDMMYYYY(fecha: Date): string {
- 
   const newDate = new Date(fecha);
-
 
   // Obtener el día, mes y año
 
@@ -60,6 +56,37 @@ export function daysBeetwenDates(fecha1: string, fecha2: string): number {
 export function convertDateFrom(fecha: string): Date {
   const mi_fecha = new Date(fecha);
   return mi_fecha;
+}
+
+/**
+ *
+ * @param fecha YYYY-MM-DD
+ * @returns DATE
+ */
+export function convertDateFromString(fecha: string): Date {
+  const yy = parseInt(fecha.split("-")[0]);
+  const mm = parseInt(fecha.split("-")[1]) - 1;
+  const dd = parseInt(fecha.split("-")[2]);
+
+  // Formatear la fecha en el formato 'dd-mm-YYYY'
+  const fechaFormateada = new Date(yy, mm, dd);
+
+  return fechaFormateada;
+}
+
+export function getFormateDate(fecha: string): string {
+  if (fecha) {
+    const yy = fecha.split("-")[0];
+    const mm = fecha.split("-")[1].padStart(2, "0");
+    const dd = fecha.split("-")[2].padStart(2, "0");
+
+    // Formatear la fecha en el formato 'dd-mm-YYYY'
+    const fechaFormateada = `${dd}-${mm}-${yy}`;
+
+    return fechaFormateada;
+  } else {
+    return "00-00-0000";
+  }
 }
 
 export function formatDateDDMM(date: Date): string {

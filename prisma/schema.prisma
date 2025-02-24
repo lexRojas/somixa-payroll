@@ -313,3 +313,12 @@ model DeduccionesParticulares {
 
   @@index([empleado_idempleado], map: "DeduccionesParticulares_empleado_idempleado_fkey")
 }
+
+
+model test {
+  id Int @id @default(autoincrement())
+  valor String
+  fecha DateTime @db.Date
+  fecha2 DateTime  @db.Time()
+  fecha_str String
+}
