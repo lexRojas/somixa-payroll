@@ -19,7 +19,7 @@ import { loadProyecto } from "@/controller/proyecto";
 import { getConsecutivo } from "@/controller/consecutivo";
 import { guardarEmpleado } from "@/controller/empleado";
 import ModalPersonasDisponibles from "@/components/ModalPersonasDisponibles";
-import { convertDateToYYYYMMDD } from "@/scripts/tools";
+import { convertDateToYYYYMMDD, daysBeetwenDates } from "@/scripts/tools";
 
 
 //Cargo el tipo de letra del titulo 

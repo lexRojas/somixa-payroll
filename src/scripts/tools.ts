@@ -50,7 +50,6 @@ export function calcularDiferenciaEnHoras(
  * @returns 05-ene  formato dd-MM
  */
 export function formatDateDDMM(date: string): string {
-
   const day = date.split("-")[2].padStart(2, "0");
   const mes = parseInt(date.split("-")[1]);
   const monthNames = [
@@ -108,9 +107,9 @@ export function convertDateToYYYYMMDD(fecha: Date): string {
 }
 
 /**
- * 
+ *
  * @param fecha tipo dd-mm-yyyy
- * @returns 
+ * @returns
  */
 export function dateFromISOString(fecha: string): Date {
   // Obtener el día, mes y año
@@ -123,4 +122,23 @@ export function dateFromISOString(fecha: string): Date {
   const fechaFormateada = new Date(anio, mes, dia);
 
   return fechaFormateada;
+}
+
+/**
+ *
+ * @param fecha1
+ * @param fecha2
+ * @returns numero de dias entre fechas
+ */
+export function daysBeetwenDates(fecha1: string, fecha2: string): number {
+  const date1 = new Date(fecha1);
+  const date2 = new Date(fecha2);
+
+  // Obtener la diferencia en milisegundos
+  const diferencia = date2.getTime() - date1.getTime();
+
+  // Convertir la diferencia a días (1 día = 86400000 ms)
+  const dias = diferencia / (1000 * 3600 * 24);
+
+  return dias; // Resultado: 9
 }
