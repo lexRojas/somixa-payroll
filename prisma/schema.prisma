@@ -25,14 +25,14 @@ model Banco {
 }
 
 model Calendario {
-  idcalendario          Int      @id @default(autoincrement())
+  idcalendario          Int    @id @default(autoincrement())
   fecha                 String
   p_ano                 String
   p_mes                 String
   periodo_pago_planilla String
   semana                String
   tipo_pago             String
-  p_quincena            String   @default("")
+  p_quincena            String @default("")
 }
 
 model DeduccionesGenerales {
@@ -82,7 +82,7 @@ model Nacionalidad {
 }
 
 model PeriodoPago {
-  idperiodopago String   @id
+  idperiodopago String  @id
   abierto       Boolean
   fechafinal    String
   fechainicio   String
@@ -289,17 +289,17 @@ model ConsecutivoEmpleado {
 }
 
 model RegistoPagos {
-  idregistropagos           Int      @id @default(autoincrement())
+  idregistropagos           Int     @id @default(autoincrement())
   fecha                     String
-  hora_final                String   @db.VarChar(5)
-  hora_inicio               String   @db.VarChar(5)
+  hora_final                String  @db.VarChar(5)
+  hora_inicio               String  @db.VarChar(5)
   horas_extras              Float
   horas_ordinarias          Float
-  idsiglaasistencia         String   @db.VarChar(3)
-  tipo_pago                 String?  @db.VarChar(3)
+  idsiglaasistencia         String  @db.VarChar(3)
+  tipo_pago                 String? @db.VarChar(3)
   empleado_idempleado       Int
-  periodopago_idperiodopago String   @db.VarChar(8)
-  horas_almuerzo            Int      @default(1)
+  periodopago_idperiodopago String  @db.VarChar(8)
+  horas_almuerzo            Int     @default(1)
 }
 
 model DeduccionesParticulares {
@@ -308,9 +308,16 @@ model DeduccionesParticulares {
   descripcion               String
   empleado_idempleado       Int
   periodopago_idperiodopago String
+  fecha                     String?
   empleado                  Empleado @relation(fields: [empleado_idempleado], references: [idempleado])
-  fecha                     String? 
 
   @@index([empleado_idempleado], map: "DeduccionesParticulares_empleado_idempleado_fkey")
 }
 
+model test {
+  id        Int    @id @default(autoincrement())
+  valor     String
+  fecha     String
+  fecha2    String
+  fecha_str String
+}
