@@ -1,6 +1,16 @@
 import { Empleado } from "@prisma/client";
 import { CRUD_Type } from "./tipos";
 
+export const loadVistaEmpleados = async () => {
+  const response = await fetch("/api/vista_empleados");
+  if (response.ok) {
+    const data = await response.json();
+    return data;
+  } else {
+    return [];
+  }
+};
+
 export const loadEmpleadoActivos = async () => {
   const response = await fetch(`/api/empleados_activos`);
   if (response.ok) {

@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import notify from "@/scripts/notify";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
-import { DatosEmpresa,  } from "@prisma/client";
+import { DatosEmpresa, } from "@prisma/client";
 import TablasFiltros from "@/components/TablaFiltros";
 import { CRUD_Type } from "@/controller/tipos";
 import { borrarDatosEmpresa, guardarDatosEmpresa, loadDatosEmpresa, modificarDatosEmpresa } from "@/controller/datosempresa";
@@ -33,7 +33,8 @@ export default function Page() {
         id: 0,
         lugar: '',
         personafirmacartas: '',
-        puestopersonafc: ''
+        puestopersonafc: '',
+        calidades: ''
     }
 
     const blankErrorForm = {
@@ -85,6 +86,7 @@ export default function Page() {
             lugar: item.lugar,
             personafirmacartas: item.personafirmacartas,
             puestopersonafc: item.puestopersonafc,
+            calidades: item.calidades
         }))
 
         setErrorForm(blankErrorForm)
@@ -132,6 +134,7 @@ export default function Page() {
                         lugar: dataForm.lugar,
                         personafirmacartas: dataForm.personafirmacartas,
                         puestopersonafc: dataForm.puestopersonafc,
+                        calidades: dataForm.calidades
                     } : item
                 );
                 setData(updatedData)
@@ -220,6 +223,18 @@ export default function Page() {
                     />
 
                 </div>
+
+                <div className="flex flex-1 flex-col flex-grow">
+                    <p>Calidades</p>
+                    <TextInput
+                        type="text"
+                        value={dataForm.calidades}
+                        name="calidades"
+                        onChange={handleChanges}
+                    />
+
+                </div>
+
                 <div className="flex flex-1 flex-col flex-grow">
                     <p>Puesto de persona que Firma</p>
                     <TextInput

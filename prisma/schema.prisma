@@ -162,6 +162,7 @@ model DatosEmpresa {
   lugar              String
   personafirmacartas String
   puestopersonafc    String
+  calidades          String @default("")
 }
 
 model Persona {

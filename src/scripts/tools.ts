@@ -1,5 +1,27 @@
 /**
  *
+ *
+ * @returns  DD-MM-YYYY (string)
+ */
+export function getToday(): string {
+  const fecha = convertDateToYYYYMMDD(new Date());
+
+  if (fecha) {
+    const yy = fecha.split("-")[0];
+    const mm = fecha.split("-")[1].padStart(2, "0");
+    const dd = fecha.split("-")[2].padStart(2, "0");
+
+    // Formatear la fecha en el formato 'dd-mm-YYYY'
+    const fechaFormateada = `${dd}-${mm}-${yy}`;
+
+    return fechaFormateada;
+  } else {
+    return "00-00-0000";
+  }
+}
+
+/**
+ *
  * @param fecha -> YYYY-MM-DD tipo String
  * @returns  DD-MM-YYYY (string)
  */
@@ -108,8 +130,8 @@ export function convertDateToYYYYMMDD(fecha: Date): string {
 
 /**
  *
- * @param fecha tipo dd-mm-yyyy
- * @returns
+ * @param fecha String-> dd-mm-yyyy
+ * @returns Date
  */
 export function dateFromISOString(fecha: string): Date {
   // Obtener el día, mes y año

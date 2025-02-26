@@ -45,6 +45,7 @@ export interface Vista_Empleados {
   proyecto: string;
   idpuesto: number;
   descripcion: string;
+  fecha_ingreso: string;
 }
 
 export interface registro_pagos_interfase {

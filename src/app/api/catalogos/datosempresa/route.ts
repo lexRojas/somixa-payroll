@@ -20,7 +20,7 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const {  lugar, personafirmacartas, puestopersonafc } = body;
+    const {  lugar, personafirmacartas, puestopersonafc, calidades } = body;
 
     // Validación básica
     if (!personafirmacartas) {
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     }
 
     const data = await prisma.datosEmpresa.create({
-      data: {  lugar, personafirmacartas, puestopersonafc },
+      data: {  lugar, personafirmacartas, puestopersonafc,calidades },
     });
 
     return NextResponse.json(data, { status: 201 });

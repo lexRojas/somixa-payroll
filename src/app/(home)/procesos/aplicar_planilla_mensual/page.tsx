@@ -440,7 +440,6 @@ export default function Form_Persona() {
         dias_DES += (registro_pago.idsiglaasistencia == "DES") ? 1 : 0
 
         dias_AUS += (registro_pago.idsiglaasistencia == 'ASP') ? 1 : 0
-        dias_AUS += (registro_pago.idsiglaasistencia == 'ACP') ? 1 : 0
         dias_AUS += (registro_pago.idsiglaasistencia == 'ACC') ? 1 : 0
         dias_AUS += (registro_pago.idsiglaasistencia == 'ENF') ? 1 : 0
 
