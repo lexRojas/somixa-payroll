@@ -462,7 +462,8 @@ export default function Form_Persona() {
               descripcion: deduccion.descripcion,
               montoaplicado: monto_deduccion,
               periodopago_idperiodopago: periodopago_idperiodopago,
-              librosalarios_idlibrosalarios: 0
+              librosalarios_idlibrosalarios: 0,
+              librosalariosCCSS_idlibrosalariosCCSS: 0
             })
 
           } else { // si el tipo = "M" => aplica un monto absoluto 
@@ -475,7 +476,8 @@ export default function Form_Persona() {
               descripcion: deduccion.descripcion,
               montoaplicado: monto_deduccion,
               periodopago_idperiodopago: periodopago_idperiodopago,
-              librosalarios_idlibrosalarios: 0
+              librosalarios_idlibrosalarios: 0,
+              librosalariosCCSS_idlibrosalariosCCSS: 0
             })
           }
         }
@@ -495,7 +497,8 @@ export default function Form_Persona() {
                 descripcion: deduccion.descripcion,
                 montoaplicado: monto_deduccion,
                 periodopago_idperiodopago: periodopago_idperiodopago,
-                librosalarios_idlibrosalarios: 0
+                librosalarios_idlibrosalarios: 0,
+                librosalariosCCSS_idlibrosalariosCCSS: 0
               })
 
             } else { // si el tipo = "M" => aplica un monto absoluto 
@@ -508,7 +511,8 @@ export default function Form_Persona() {
                 descripcion: deduccion.descripcion,
                 montoaplicado: monto_deduccion,
                 periodopago_idperiodopago: periodopago_idperiodopago,
-                librosalarios_idlibrosalarios: 0
+                librosalarios_idlibrosalarios: 0,
+                librosalariosCCSS_idlibrosalariosCCSS: 0
               })
             }
           } else {
@@ -523,7 +527,8 @@ export default function Form_Persona() {
                   descripcion: deduccion.descripcion,
                   montoaplicado: monto_deduccion,
                   periodopago_idperiodopago: periodopago_idperiodopago,
-                  librosalarios_idlibrosalarios: 0
+                  librosalarios_idlibrosalarios: 0,
+                  librosalariosCCSS_idlibrosalariosCCSS: 0
                 })
 
               } else { // si el tipo = "M" => aplica un monto absoluto 
@@ -536,7 +541,8 @@ export default function Form_Persona() {
                   descripcion: deduccion.descripcion,
                   montoaplicado: monto_deduccion,
                   periodopago_idperiodopago: periodopago_idperiodopago,
-                  librosalarios_idlibrosalarios: 0
+                  librosalarios_idlibrosalarios: 0,
+                  librosalariosCCSS_idlibrosalariosCCSS: 0
                 })
               }
             }
@@ -555,7 +561,8 @@ export default function Form_Persona() {
         descripcion: "Deducciones particulares (vales)",
         montoaplicado: monto_deducciones_prestamos,
         periodopago_idperiodopago: periodopago_idperiodopago,
-        librosalarios_idlibrosalarios: 0
+        librosalarios_idlibrosalarios: 0,
+        librosalariosCCSS_idlibrosalariosCCSS: 0
       })
 
       monto_salario_neto = monto_salario_bruto - monto_deducciones_ley - monto_deducciones_prestamos
