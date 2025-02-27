@@ -355,6 +355,8 @@ export default function Form_Persona() {
       //obtengo los registros de pago del empleado 
       const registro_pago_x_empleado = registroPagosPeriodo.filter((value) => (value.empleado_idempleado == empleado_idempleado))
 
+      console.log(nombre_completo)
+
       for (const registro_pago of registro_pago_x_empleado) {
         // calculo las horas ordinarias y extras en dias ordinarios 
         if (registro_pago.idsiglaasistencia == "TRA") {
@@ -394,21 +396,27 @@ export default function Form_Persona() {
             }
           } //IF : Calendario DIA Existe!
         } // IF : Dia =TRA
+
+        if (registro_pago.idsiglaasistencia == "EFP") {  //enfermedad pagada 
+          horas_ordinarias += 8
+          horas_extras += 0
+        }
+
+        console.log(' o->', horas_ordinarias, ' e->', horas_extras)
+
       }// dejo de recorrer registros diarios de pago 
 
 
       // Ajusto Horas segun jornada 1:Ordinaria 2:Acumulativa 3:Parcial-Ord
-
       if (tipo_jornada == 2) {
         if ((horas_ordinarias + horas_extras) > 48) {
           horas_extras = (horas_ordinarias + horas_extras - 48)
           horas_ordinarias = 48
         } else {
-          horas_ordinarias += horas_extras
+          horas_ordinarias = (horas_ordinarias + horas_extras)
           horas_extras = 0
         }
       }
-
 
 
       // Calculo de salario bruto 

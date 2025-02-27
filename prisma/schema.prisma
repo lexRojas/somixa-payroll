@@ -227,6 +227,8 @@ model Empleado {
   @@index([proyecto_presupuesto], map: "Empleado_proyecto_presupuesto_fkey")
   @@index([puesto_idpuesto], map: "Empleado_puesto_idpuesto_fkey")
   @@index([terminacion_idterminacion], map: "Empleado_terminacion_idterminacion_fkey")
+
+  LibroSalariosCCSS LibroSalariosCCSS[]
 }
 
 model LibroSalarios {
@@ -268,11 +270,14 @@ model LibroDeducciones {
   empleado_idempleado           Int
   periodopago_idperiodopago     String        @db.VarChar(8)
   librosalarios_idlibrosalarios Int
+  librosalariosCCSS_idlibrosalariosCCSS Int?
   empleado                      Empleado      @relation(fields: [empleado_idempleado], references: [idempleado])
   libroSalario                  LibroSalarios @relation(fields: [librosalarios_idlibrosalarios], references: [idlibrosalarios])
+  libroSalarioCCSS              LibroSalariosCCSS? @relation(fields: [librosalariosCCSS_idlibrosalariosCCSS], references: [idlibrosalariosCCSS])
 
   @@index([empleado_idempleado], map: "LibroDeducciones_empleado_idempleado_fkey")
   @@index([librosalarios_idlibrosalarios], map: "LibroDeducciones_librosalarios_idlibrosalarios_fkey")
+
 }
 
 model Usuario {
@@ -313,4 +318,37 @@ model DeduccionesParticulares {
   empleado                  Empleado @relation(fields: [empleado_idempleado], references: [idempleado])
 
   @@index([empleado_idempleado], map: "DeduccionesParticulares_empleado_idempleado_fkey")
+}
+
+
+
+model LibroSalariosCCSS {
+  idlibrosalariosCCSS             Int                @id @default(autoincrement())
+  horas_dobles                Float
+  horas_extras                Float
+  horas_feriadosnobl          Float
+  horas_feriadosobl           Float
+  horas_ordinarias            Float
+  horas_triples               Float
+  monto_deducciones_asignadas Float
+  monto_deducciones_ley       Float
+  monto_deducciones_prestamos Float
+  monto_dobles                Float
+  monto_extras                Float
+  monto_feriadonobl           Float
+  monto_feriadosobl           Float
+  monto_ordinario             Float
+  monto_salario_bruto         Float
+  monto_salario_neto          Float
+  monto_triple                Float
+  empleado_idempleado         Int
+  periodopago_idperiodopago   String
+  dias_AUS                    Int                @default(0)
+  dias_DES                    Int                @default(0)
+  dias_FER                    Int                @default(0)
+  dias_TRA                    Int                @default(0)
+  dias_VAC                    Int                @default(0)
+  LibroDeducciones            LibroDeducciones[]
+  empleado                    Empleado           @relation(fields: [empleado_idempleado], references: [idempleado])
+
 }

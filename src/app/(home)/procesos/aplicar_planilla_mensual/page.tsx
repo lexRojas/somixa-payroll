@@ -520,6 +520,10 @@ export default function Form_Persona() {
           }
         } // IF : Dia =TRA
 
+        if (registro_pago.idsiglaasistencia == "EFP") {  //enfermedad pagada 
+          horas_ordinarias = 8
+          horas_extras=0
+        }
 
 
         dias_DES += (registro_pago.idsiglaasistencia == "DES") ? 1 : 0
