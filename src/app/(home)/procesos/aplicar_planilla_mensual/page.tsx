@@ -344,7 +344,7 @@ export default function Form_Persona() {
     let dias_AUS: number = 0;
     let dias_DES: number = 0;
     let dias_FER: number = 0;
-    let dias_TRA: number = 0;
+    //let dias_TRA: number = 0;
     let dias_VAC: number = 0;
 
     //VARIABLES DE ESTADO DE LOS ENCABEZADOS 
@@ -410,7 +410,7 @@ export default function Form_Persona() {
       dias_AUS = 0;
       dias_DES = 0;
       dias_FER = 0;
-      dias_TRA = 0;
+      //dias_TRA = 0;
       dias_VAC = 0;
 
 
