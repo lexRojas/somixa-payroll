@@ -201,7 +201,7 @@ export type RegistoPagosGeneralType = {
   horas_extras: number;
   idsiglaasistencia: string;
   empleado_idempleado: number;
-  periodopago_idperiodopago: number;
+  periodopago_idperiodopago: string;
   tipo_pago: string;
   p_mes: string;
 };

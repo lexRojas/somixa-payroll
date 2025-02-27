@@ -1,17 +1,17 @@
 
 
 import prisma from "@/app/lib/prisma";
-import BoletaPago_static from "@/components/BoletaPago_static"
+import BoletaPago_static_quincenal from "@/components/BoletaPago_static_quincenal";
 
 
 
-export default  async function first() {
+export default async function first() {
 
 
     const data = await prisma.libroSalarios.findFirst({
         where: {
-            periodopago_idperiodopago: "PLA0825",
-            empleado_idempleado: 79,
+            periodopago_idperiodopago: "Q01-0225",
+            empleado_idempleado: 78,
         },
         include: {
             empleado: {
@@ -22,10 +22,7 @@ export default  async function first() {
     });
 
     return (
-        <div>
-            <BoletaPago_static libroSalario={data} />
-
-        </div>
+        <BoletaPago_static_quincenal libroSalario={data} />
     )
 
 }

@@ -10,3 +10,4 @@ select
 from RegistoPagos rp 
 inner join Calendario c on date(rp.fecha ) = date(c.fecha)
 where c.p_quincena = ?
+order by date(rp.fecha)

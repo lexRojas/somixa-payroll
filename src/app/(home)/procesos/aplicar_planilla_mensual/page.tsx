@@ -72,6 +72,16 @@ type vista_deducciones_periodo_type = {
   monto_deduccion: number
 }
 
+
+type regitro_semanal_type = {
+  periodopago_idperiodopago: string,
+  empleado_idempleado: number;
+  horas_ord: number;
+  horas_ext: number;
+  horas_dobles: number;
+  horas_triples: number;
+  horas_feriado: number;
+}
 export default function Form_Persona() {
 
   //Monto el navegador para ir a diferentes rutas
@@ -284,7 +294,6 @@ export default function Form_Persona() {
 
     const empleados: Empleado_interface[] = await loadEmpleadoActivos()
 
-    // const registro_pagos_quincenal: VistaPlanillasType[] = await loadVistaPlanillaQuincenal(periodoPagoQuincenal)
 
     const registroPagosDiarios: RegistoPagosGeneralType[] = await loadRegistroPagosGeneral(periodoPagoQuincenal)
     const deduccionesGenerales: DeduccionesGenerales[] = await loadDeduccionesGenerales()
@@ -307,6 +316,7 @@ export default function Form_Persona() {
     let empleado_idempleado: number = 0;
     let codigo_empleado: string = '';
     let periodopago_idperiodopago: string;
+    let periodo_semanal_flag: string; //bandera que indica cuando cambia la semana de pago
 
     let salario_mensual: number = 0
     let salario_diario: number = 0
@@ -370,6 +380,8 @@ export default function Form_Persona() {
       empleado_idempleado = empleado.idempleado
       periodopago_idperiodopago = periodoPagoQuincenal
       nombre_completo = empleado.persona.nombre_completo!
+      console.log('------------------------------------------------------')
+      console.log(empleado.persona.nombre_completo!)
       codigo_empleado = empleado.codigo_empleado
 
       // tipo_jornada: 1 = Ordinaria 2 = Acumulativa 3 = Parcial Ord.
@@ -401,13 +413,86 @@ export default function Form_Persona() {
       dias_TRA = 0;
       dias_VAC = 0;
 
+
+      //Control de cambio de periodo semana
+
+
       //obtengo los registros de pago del empleado 
       const registro_pago_x_empleado = registroPagosDiarios.filter((value) => (value.empleado_idempleado == empleado_idempleado))
 
+      // defino variables para conteo de horas extras x semana de pago 
+      periodo_semanal_flag = ''
+      let dias_periodo: number = 0
+      let horas_extras_periodo: number = 0
+      let horas_ordinarias_periodo: number = 0
+
+
       for (const registro_pago of registro_pago_x_empleado) {
+
+
+        //guardo el primer periodo 
+        if (!periodo_semanal_flag) { periodo_semanal_flag = registro_pago.periodopago_idperiodopago }
+
+        if (periodo_semanal_flag != registro_pago.periodopago_idperiodopago) {
+
+
+          // Ajusto Horas segun jornada 1:Ordinaria 2:Acumulativa 3:Parcial-Ord
+          if (dias_periodo == 7) {  //trabajo semana completa 
+            if (tipo_jornada == 2) {  //jornada acumulativa
+              if ((horas_ordinarias + horas_extras) > 48) {
+                horas_extras_periodo += (horas_ordinarias + horas_extras - 48)
+                horas_ordinarias_periodo += 48
+              } else {
+                horas_ordinarias_periodo += (horas_ordinarias + horas_extras)
+                horas_extras_periodo = 0
+              }
+            } else { //jornada normal 
+              horas_ordinarias_periodo += horas_ordinarias
+              horas_extras_periodo += horas_extras
+            }
+          } else { //semana parcial 
+
+            const response = await fetch(`/api/registro_pagos_semana/${periodo_semanal_flag}/${empleado_idempleado}`)
+            if (response.ok) {
+
+              const data_horas: regitro_semanal_type[] = await response.json()
+              if (data_horas) {
+
+                if (tipo_jornada == 2) {
+                  if ((data_horas[0].horas_ord + data_horas[0].horas_ext) > 48) {
+                    horas_ordinarias_periodo += (horas_ordinarias)
+                    horas_extras_periodo += (data_horas[0].horas_ord + data_horas[0].horas_ext) - 48
+                  } else {
+                    horas_ordinarias_periodo += (horas_ordinarias + horas_extras)
+                    horas_extras_periodo = 0
+                  }
+
+                } else { //jornada normal 
+                  horas_ordinarias_periodo += horas_ordinarias
+                  horas_extras_periodo += horas_extras
+                }
+
+              }
+            }
+
+          }
+
+          console.log('cambio periodo---->', periodo_semanal_flag)
+          console.log('dt->', dias_periodo, ' ot->', horas_ordinarias_periodo, ' et->', horas_extras_periodo)
+          console.log('----------------------')
+
+
+          horas_ordinarias = 0
+          horas_extras = 0
+          dias_periodo = 0
+
+          periodo_semanal_flag = registro_pago.periodopago_idperiodopago
+
+        }
+
+
         // calculo las horas ordinarias y extras en dias ordinarios 
         if (registro_pago.idsiglaasistencia == "TRA") {
-          dias_TRA += 1
 
           //Dia ordinario 
           if (registro_pago?.tipo_pago == "POD") {
@@ -446,27 +531,37 @@ export default function Form_Persona() {
         dias_VAC += (registro_pago.idsiglaasistencia == "VAC") ? 1 : 0
         dias_FER += (registro_pago.idsiglaasistencia == "FER") ? 1 : 0
 
+        dias_periodo += 1;
+        console.log('d->', dias_periodo, ' o->', horas_ordinarias, ' e->', horas_extras)
+
+
+
 
       }// dejo de recorrer registros diarios de pago 
 
-
       // Ajusto Horas segun jornada 1:Ordinaria 2:Acumulativa 3:Parcial-Ord
-
       if (tipo_jornada == 2) {
         if ((horas_ordinarias + horas_extras) > 48) {
-          horas_extras = (horas_ordinarias + horas_extras - 48)
-          horas_ordinarias = 48
+          horas_extras_periodo = (horas_ordinarias + horas_extras - 48)
+          horas_ordinarias_periodo = 48
         } else {
-          horas_ordinarias += horas_extras
-          horas_extras = 0
+          horas_ordinarias_periodo += (horas_ordinarias + horas_extras)
+          horas_extras_periodo += 0
         }
+      } else { //jornada normal 
+        horas_ordinarias_periodo += horas_ordinarias
+        horas_extras_periodo += horas_extras
       }
+
+      console.log('cambio periodo---->', periodo_semanal_flag)
+      console.log('dt->', dias_periodo, ' ot->', horas_ordinarias_periodo, ' et->', horas_extras_periodo)
+      console.log('----------------------')
 
 
 
       // Calculo de salario bruto 
       monto_ordinario += (salario_diario * 15) - (salario_diario * dias_AUS)
-      monto_extras += (horas_extras * (salario_hora * 1.5))
+      monto_extras += (horas_extras_periodo * (salario_hora * 1.5))
       monto_feriadosobl += (horas_feriadosobl * salario_hora) //debe ser la hora promedio, CORREGIR 
       monto_dobles += (horas_dobles * (salario_hora * 2))
       monto_triple += (horas_triples * (salario_hora * 3))
@@ -593,8 +688,6 @@ export default function Form_Persona() {
       //obtengo el total de monto en vales y otros prestamos 
       const deducciona_particulares_empleado = deduccionesParticulares.find((value) => (value.empleado_idempleado == empleado_idempleado))
 
-      console.log(deducciona_particulares_empleado)
-
       if (!deducciona_particulares_empleado?.monto_deduccion) {
         monto_deducciones_prestamos = 0
       } else {
@@ -621,10 +714,10 @@ export default function Form_Persona() {
         salario_mensual: salario_mensual,
         nombre_completo: nombre_completo,
         horas_dobles: horas_dobles,
-        horas_extras: horas_extras,
+        horas_extras: horas_extras_periodo,
         horas_feriadosnobl: 0,
         horas_feriadosobl: horas_feriadosobl,
-        horas_ordinarias: horas_ordinarias,
+        horas_ordinarias: horas_ordinarias_periodo,
         horas_triples: horas_triples,
         monto_deducciones_ley: monto_deducciones_ley,
         monto_deducciones_prestamos: monto_deducciones_prestamos,
@@ -635,7 +728,7 @@ export default function Form_Persona() {
         monto_salario_bruto: monto_salario_bruto,
         monto_salario_neto: monto_salario_neto,
         monto_triple: monto_triple,
-        dias_TRA: dias_TRA,
+        dias_TRA: (15 - dias_AUS),
         dias_AUS: dias_AUS,
         dias_DES: dias_DES,
         dias_FER: dias_FER,
@@ -645,15 +738,15 @@ export default function Form_Persona() {
 
       setDataTable((prevDataTable) => [...prevDataTable, newDataTable])
 
-      totalHorasOrd += horas_ordinarias
-      totalHorasExt += horas_extras
+      totalHorasOrd += horas_ordinarias_periodo
+      totalHorasExt += horas_extras_periodo
       totalHorasDobles += horas_dobles
       totalHorasTriples += horas_triples
       totalHorasFeriados += horas_feriadosobl
       totalBruto += monto_salario_bruto
       totalDeducciones += (monto_deducciones_ley + monto_deducciones_prestamos)
       totalPlanilla += monto_salario_neto
-      totalDias_TRA += dias_TRA
+      totalDias_TRA += (15 - dias_AUS)
       totalDias_DES += dias_DES
       totalDias_AUS += dias_AUS
       totalDias_VAC += dias_VAC
@@ -680,7 +773,7 @@ export default function Form_Persona() {
         empleado_idempleado: empleado_idempleado,
         periodopago_idperiodopago: periodopago_idperiodopago,
         horas_dobles: horas_dobles,
-        horas_extras: horas_extras,
+        horas_extras: horas_extras_periodo,
         horas_feriadosnobl: 0,
         horas_feriadosobl: horas_feriadosobl,
         horas_ordinarias: horas_ordinarias,
@@ -696,7 +789,7 @@ export default function Form_Persona() {
         monto_salario_neto: monto_salario_neto,
         monto_triple: monto_triple,
         monto_feriadonobl: 0,
-        dias_TRA: dias_TRA,
+        dias_TRA: (15 - dias_AUS),
         dias_AUS: dias_AUS,
         dias_DES: dias_DES,
         dias_FER: dias_FER,
@@ -770,7 +863,7 @@ export default function Form_Persona() {
 
 
     const sender = async (idempleado: number, idperiodopago: string) => {
-      const response = await fetch('/api/correo', {
+      const response = await fetch('/api/correo_quincenal', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
