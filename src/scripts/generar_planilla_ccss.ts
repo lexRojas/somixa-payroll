@@ -3,7 +3,6 @@
 import prisma from "@/app/lib/prisma";
 import { RegistoPagos } from "@prisma/client";
 
-
 type DataTable_type = {
   empleado_idempleado: number;
   codigo_empleado: string;
@@ -434,7 +433,7 @@ export const procesarPlanilla = async (
         dias_AUS: dias_AUS,
         dias_DES: dias_DES,
         dias_FER: dias_FER,
-        dias_TRA: 15 - dias_AUS,
+        dias_TRA: 30 - dias_AUS,
         dias_VAC: dias_VAC,
       },
     });
