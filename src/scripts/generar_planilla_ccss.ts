@@ -216,7 +216,7 @@ export const procesarPlanilla = async (
           FROM planillas.RegistoPagos rp 
           INNER JOIN planillas.Calendario c ON DATE(c.fecha) = DATE(rp.fecha) 
           WHERE 
-              c.periodo_pago_planilla = ${registro_pago.periodopago_idperiodopago} 
+              c.periodo_pago_planilla = ${periodo_semanal_flag} 
               AND rp.idsiglaasistencia = 'TRA' 
               AND rp.empleado_idempleado = ${empleado_idempleado}
           GROUP BY rp.periodopago_idperiodopago, rp.empleado_idempleado`;
@@ -313,6 +313,8 @@ export const procesarPlanilla = async (
 
       dias_periodo += 1;
       console.log(
+        "f->",
+        registro_pago.fecha,
         "d->",
         dias_periodo,
         " o->",
