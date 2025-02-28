@@ -60,6 +60,14 @@ export interface registro_pagos_interfase {
   asistencia6: string;
   asistencia7: string;
 
+  tipoPago1: string;
+  tipoPago2: string;
+  tipoPago3: string;
+  tipoPago4: string;
+  tipoPago5: string;
+  tipoPago6: string;
+  tipoPago7: string;
+
   fecha1: string;
   horaInicio1: string;
   horaFinal1: string;

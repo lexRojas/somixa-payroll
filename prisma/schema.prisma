@@ -273,7 +273,6 @@ model LibroDeducciones {
   librosalariosCCSS_idlibrosalariosCCSS Int?
   empleado                      Empleado      @relation(fields: [empleado_idempleado], references: [idempleado])
   libroSalario                  LibroSalarios @relation(fields: [librosalarios_idlibrosalarios], references: [idlibrosalarios])
-  libroSalarioCCSS              LibroSalariosCCSS? @relation(fields: [librosalariosCCSS_idlibrosalariosCCSS], references: [idlibrosalariosCCSS])
 
   @@index([empleado_idempleado], map: "LibroDeducciones_empleado_idempleado_fkey")
   @@index([librosalarios_idlibrosalarios], map: "LibroDeducciones_librosalarios_idlibrosalarios_fkey")
@@ -348,7 +347,6 @@ model LibroSalariosCCSS {
   dias_FER                    Int                @default(0)
   dias_TRA                    Int                @default(0)
   dias_VAC                    Int                @default(0)
-  LibroDeducciones            LibroDeducciones[]
   empleado                    Empleado           @relation(fields: [empleado_idempleado], references: [idempleado])
 
 }

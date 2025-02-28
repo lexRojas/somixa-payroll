@@ -20,6 +20,7 @@ import ModalEmpleados from "@/components/ModalEmpleados";
 import { registro_pagos_interfase, Vista_Empleados } from "@/modelos/modelos";
 import { guardarRegistroPagos, loadRegistroPagos } from "@/controller/registro_pagos";
 import { calcularDiferenciaEnHoras, convertDateFromString, convertDateToYYYYMMDD, formatDateDDMM } from "@/scripts/tools";
+import { serverAction_getTipoPagoFromCalendar } from "@/controller/serverAction";
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
@@ -59,6 +60,14 @@ export default function Form_Persona() {
     fecha6: convertDateToYYYYMMDD(new Date()),
     fecha7: convertDateToYYYYMMDD(new Date()),
 
+
+    tipoPago1: '',
+    tipoPago2: '',
+    tipoPago3: '',
+    tipoPago4: '',
+    tipoPago5: '',
+    tipoPago6: '',
+    tipoPago7: '',
 
     horaInicio1: "07:00",
     horaInicio2: "07:00",
@@ -239,11 +248,11 @@ export default function Form_Persona() {
 
 
   // Guardar los datos 
-  const validarDatos = () => {
+  const validarDatos = async () => {
 
 
 
-    if (dataForm.idempleado == 0) {
+    if (dataForm.idempleado == 0 || dataForm.idempleado!) {
       setValidacion(false)
       notificador.showToastError("No se puede generar planilla sin un empleado definido")
     }
@@ -260,12 +269,27 @@ export default function Form_Persona() {
       const hh_7 = calcularDiferenciaEnHoras(dataForm.horaInicio7, dataForm.horaFinal7) - dataForm.almuerzo7
 
 
+      const tipopago1 = await serverAction_getTipoPagoFromCalendar(dataForm.fecha1)
+      const tipopago2 = await serverAction_getTipoPagoFromCalendar(dataForm.fecha2)
+      const tipopago3 = await serverAction_getTipoPagoFromCalendar(dataForm.fecha3)
+      const tipopago4 = await serverAction_getTipoPagoFromCalendar(dataForm.fecha4)
+      const tipopago5 = await serverAction_getTipoPagoFromCalendar(dataForm.fecha5)
+      const tipopago6 = await serverAction_getTipoPagoFromCalendar(dataForm.fecha6)
+      const tipopago7 = await serverAction_getTipoPagoFromCalendar(dataForm.fecha7)
+
       const newDataForm: registro_pagos_interfase = {
         ...dataForm,
 
         idempleado: datosPersonales.idempleado,
         idperiodopago: periodoPagoActivo!.idperiodopago,
 
+        tipoPago1: tipopago1,
+        tipoPago2: tipopago2,
+        tipoPago3: tipopago3,
+        tipoPago4: tipopago4,
+        tipoPago5: tipopago5,
+        tipoPago6: tipopago6,
+        tipoPago7: tipopago7,
 
         horas_ordinarias1: hh_1 > 8 ? 8 : hh_1,
         horas_ordinarias2: hh_2 > 8 ? 8 : hh_2,
@@ -291,8 +315,6 @@ export default function Form_Persona() {
   }
 
   const guardarDatos = async (registro: registro_pagos_interfase) => {
-
-    console.log(JSON.stringify(registro))
 
     const response = await guardarRegistroPagos(registro)
 
@@ -330,6 +352,14 @@ export default function Form_Persona() {
         asistencia5: datosRegistroPago[4].idsiglaasistencia,
         asistencia6: datosRegistroPago[5].idsiglaasistencia,
         asistencia7: datosRegistroPago[6].idsiglaasistencia,
+
+        tipoPago1: datosRegistroPago[0].tipo_pago!,
+        tipoPago2: datosRegistroPago[1].tipo_pago!,
+        tipoPago3: datosRegistroPago[2].tipo_pago!,
+        tipoPago4: datosRegistroPago[3].tipo_pago!,
+        tipoPago5: datosRegistroPago[4].tipo_pago!,
+        tipoPago6: datosRegistroPago[5].tipo_pago!,
+        tipoPago7: datosRegistroPago[6].tipo_pago!,
 
         fecha1: datosRegistroPago[0].fecha,
         fecha2: datosRegistroPago[1].fecha,

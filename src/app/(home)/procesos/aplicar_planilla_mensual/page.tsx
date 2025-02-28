@@ -464,7 +464,7 @@ export default function Form_Persona() {
                     horas_extras_periodo += (data_horas[0].horas_ord + data_horas[0].horas_ext) - 48
                   } else {
                     horas_ordinarias_periodo += (horas_ordinarias + horas_extras)
-                    horas_extras_periodo = 0
+                    horas_extras_periodo = +0
                   }
 
                 } else { //jornada normal 
@@ -521,8 +521,8 @@ export default function Form_Persona() {
         } // IF : Dia =TRA
 
         if (registro_pago.idsiglaasistencia == "EFP") {  //enfermedad pagada 
-          horas_ordinarias = 8
-          horas_extras = 0
+          horas_ordinarias += 8
+          horas_extras += 0
         }
 
 

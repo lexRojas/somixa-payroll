@@ -33,6 +33,14 @@ export async function POST(req: Request) {
       asistencia6,
       asistencia7,
 
+      tipoPago1,
+      tipoPago2,
+      tipoPago3,
+      tipoPago4,
+      tipoPago5,
+      tipoPago6,
+      tipoPago7,
+
       almuerzo1,
       almuerzo2,
       almuerzo3,
@@ -101,7 +109,7 @@ export async function POST(req: Request) {
       horas_ordinarias: horas_ordinarias1,
       idsiglaasistencia: asistencia1,
       horas_almuerzo: almuerzo1,
-      tipo_pago: "",
+      tipo_pago: tipoPago1,
       empleado_idempleado: idempleado,
       periodopago_idperiodopago: idperiodopago,
     };
@@ -114,7 +122,7 @@ export async function POST(req: Request) {
       horas_ordinarias: horas_ordinarias2,
       idsiglaasistencia: asistencia2,
       horas_almuerzo: almuerzo2,
-      tipo_pago: "",
+      tipo_pago: tipoPago2,
       empleado_idempleado: idempleado,
       periodopago_idperiodopago: idperiodopago,
     };
@@ -127,7 +135,7 @@ export async function POST(req: Request) {
       horas_ordinarias: horas_ordinarias3,
       idsiglaasistencia: asistencia3,
       horas_almuerzo: almuerzo3,
-      tipo_pago: "",
+      tipo_pago: tipoPago3,
       empleado_idempleado: idempleado,
       periodopago_idperiodopago: idperiodopago,
     };
@@ -140,7 +148,7 @@ export async function POST(req: Request) {
       horas_ordinarias: horas_ordinarias4,
       idsiglaasistencia: asistencia4,
       horas_almuerzo: almuerzo4,
-      tipo_pago: "",
+      tipo_pago: tipoPago4,
       empleado_idempleado: idempleado,
       periodopago_idperiodopago: idperiodopago,
     };
@@ -153,7 +161,7 @@ export async function POST(req: Request) {
       horas_ordinarias: horas_ordinarias5,
       idsiglaasistencia: asistencia5,
       horas_almuerzo: almuerzo5,
-      tipo_pago: "",
+      tipo_pago: tipoPago5,
       empleado_idempleado: idempleado,
       periodopago_idperiodopago: idperiodopago,
     };
@@ -166,7 +174,7 @@ export async function POST(req: Request) {
       horas_ordinarias: horas_ordinarias6,
       idsiglaasistencia: asistencia6,
       horas_almuerzo: almuerzo6,
-      tipo_pago: "",
+      tipo_pago: tipoPago6,
       empleado_idempleado: idempleado,
       periodopago_idperiodopago: idperiodopago,
     };
@@ -179,7 +187,7 @@ export async function POST(req: Request) {
       horas_ordinarias: horas_ordinarias7,
       idsiglaasistencia: asistencia7,
       horas_almuerzo: almuerzo7,
-      tipo_pago: "",
+      tipo_pago: tipoPago7,
       empleado_idempleado: idempleado,
       periodopago_idperiodopago: idperiodopago,
     };

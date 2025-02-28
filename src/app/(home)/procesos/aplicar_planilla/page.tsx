@@ -358,17 +358,15 @@ export default function Form_Persona() {
       console.log(nombre_completo)
 
       for (const registro_pago of registro_pago_x_empleado) {
-        // calculo las horas ordinarias y extras en dias ordinarios 
-        if (registro_pago.idsiglaasistencia == "TRA") {
 
-          const calendario_dia = calendario.find(value => (value.fecha == registro_pago.fecha))
+        const calendario_dia = calendario.find(value => (value.fecha == registro_pago.fecha))
+        if (!calendario_dia) {
+          console.log(registro_pago.fecha)
+          notificador.showToastError("Revisar calendario, dia de pago no definido...")
+        } else {
 
-
-          if (!calendario_dia) {
-            console.log(registro_pago.fecha)
-            notificador.showToastError("Revisar calendario, dia de pago no definido...")
-          } else {
-
+          // calculo las horas ordinarias y extras en dias ordinarios 
+          if (registro_pago.idsiglaasistencia == "TRA") {
 
             //Dia ordinario 
             if (calendario_dia?.tipo_pago == "POD") {
@@ -394,13 +392,26 @@ export default function Form_Persona() {
               horas_feriadosobl = horas_feriadosobl + 8
 
             }
-          } //IF : Calendario DIA Existe!
-        } // IF : Dia =TRA
+          } // IF : Dia =TRA
 
-        if (registro_pago.idsiglaasistencia == "EFP") {  //enfermedad pagada 
-          horas_ordinarias += 8
-          horas_extras += 0
-        }
+          if (registro_pago.idsiglaasistencia == "EFP") {  //enfermedad pagada 
+            horas_ordinarias += 8
+            horas_extras += 0
+          }
+
+
+          if (registro_pago.idsiglaasistencia == "FER") {  //dia feriado 
+
+            if (calendario_dia?.tipo_pago == "FPO") { //dia feriado de pago obligatorio 
+
+              //Suma las horas del feriado para pago a promedio 
+              horas_feriadosobl = horas_feriadosobl + 8
+
+            }
+          }
+
+        } //IF : Calendario DIA Existe!
+
 
         console.log(' o->', horas_ordinarias, ' e->', horas_extras)
 

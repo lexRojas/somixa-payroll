@@ -46,3 +46,13 @@ export const customThemePagination: CustomFlowbiteTheme = {
     },
   },
 };
+
+export const customThemeTextInput: CustomFlowbiteTheme["textInput"] = {
+  field: {
+    input: {
+      sizes: {
+        cus: "p-1  sm:text-xl font-semibold  text-center",
+      },
+    },
+  },
+};
