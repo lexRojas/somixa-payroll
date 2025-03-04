@@ -48,21 +48,33 @@ export const procesarPlanilla = async (
 ) => {
   // Cargar informacion necesaria
 
+  const { primerDia, ultimoDia } = obtenerPrimerYUltimoDia(
+    periodoCCSS_month,
+    periodoCCSS_year,
+  );
+
   const dataTable: DataTable_type[] = [];
 
   const periodoCCSS = `P${periodoCCSS_year}-${periodoCCSS_month.toString().padStart(2, "0")}`;
 
   const empleados = await prisma.empleado.findMany({
-    where: { activo: true },
+    where: {
+      OR: [
+        {
+          fecha_salida: {
+            gte: primerDia.toISOString().split("T")[0],
+            lte: ultimoDia.toISOString().split("T")[0],
+          },
+        },
+        {
+          fecha_salida: null, // Incluir registros donde la fecha sea NULL
+        },
+      ],
+    },
     include: {
       persona: true,
     },
   });
-
-  const { primerDia, ultimoDia } = obtenerPrimerYUltimoDia(
-    periodoCCSS_month,
-    periodoCCSS_year,
-  );
 
   const registroPagosDiarios: RegistoPagos[] =
     await prisma.registoPagos.findMany({
@@ -114,10 +126,17 @@ export const procesarPlanilla = async (
   let dias_FER: number = 0;
   //let dias_TRA: number = 0;
   let dias_VAC: number = 0;
+  let dias_reales_trabajados = 0;
 
   //Recorro los empleados semanales
   for (const empleado of empleados) {
     //registro de avance
+
+    if (empleado.fecha_salida) {
+      dias_reales_trabajados = parseInt(empleado.fecha_salida.split("-")[2]);
+    } else {
+      dias_reales_trabajados = 30;
+    }
 
     //procesar pago cada empleado
     empleado_idempleado = empleado.idempleado;
@@ -354,7 +373,8 @@ export const procesarPlanilla = async (
 
     if (empleado.forma_de_pago == 2) {
       // empleado mensual
-      monto_ordinario += salario_diario * 30 - salario_diario * dias_AUS;
+      monto_ordinario +=
+        salario_diario * dias_reales_trabajados - salario_diario * dias_AUS;
     } else {
       monto_ordinario += salario_hora * horas_ordinarias_periodo;
     }
@@ -401,7 +421,7 @@ export const procesarPlanilla = async (
       monto_salario_bruto: monto_salario_bruto,
       monto_salario_neto: monto_salario_neto,
       monto_triple: monto_triple,
-      dias_TRA: 30 - dias_AUS,
+      dias_TRA: dias_reales_trabajados - dias_AUS,
       dias_AUS: dias_AUS,
       dias_DES: dias_DES,
       dias_FER: dias_FER,

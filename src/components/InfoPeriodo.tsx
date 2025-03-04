@@ -1,3 +1,6 @@
+'use server'
+
+
 import { PeriodoPago } from "@prisma/client"
 import prisma from "@/app/lib/prisma";
 import { getFormateDate } from "@/scripts/tools";
