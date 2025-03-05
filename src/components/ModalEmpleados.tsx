@@ -109,7 +109,7 @@ function ModalEmpleados(props: ModalPersonasProps) {
 
                         {filter.map((value) => (
                             <Table.Row
-                                key={value.idpersona}
+                                key={value.codigo_empleado}
                                 className="bg-white dark:border-gray-700 dark:bg-gray-800"
 
                             >

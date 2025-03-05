@@ -11,4 +11,4 @@ from planillas.Empleado emp
 inner join planillas.Persona per on emp.persona_idpersona = per.idpersona 
 inner join planillas.Puesto p on emp.puesto_idpuesto = p.idpuesto  
 inner join planillas.Proyecto p2 on emp.proyecto_presupuesto = p2.presupuesto 
-where per.condicion ="Contratado"
+where emp.activo = 1

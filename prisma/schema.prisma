@@ -180,7 +180,7 @@ model Persona {
   estado_civil_idestado_civil1 Int
   nacionalidad_id_nacionalidad Int
   correo_electronico           String?
-  Empleado                     Empleado?
+  Empleado                     Empleado[]
   estado_civil                 EstadoCivil  @relation(fields: [estado_civil_idestado_civil1], references: [idestado_civil])
   nacionalidad                 Nacionalidad @relation(fields: [nacionalidad_id_nacionalidad], references: [id_nacionalidad])
 
@@ -205,7 +205,7 @@ model Empleado {
   salario                   Float
   tipo_contrato             String
   banco_idbanco             Int
-  persona_idpersona         Int                       @unique
+  persona_idpersona         Int
   poliza_numero_poliza      String
   proyecto_presupuesto      Int
   puesto_idpuesto           Int
@@ -221,14 +221,14 @@ model Empleado {
   terminacion               Terminacion?              @relation(fields: [terminacion_idterminacion], references: [idterminacion])
   LibroDeducciones          LibroDeducciones[]
   LibroSalarios             LibroSalarios[]
+  LibroSalariosCCSS         LibroSalariosCCSS[]
 
   @@index([banco_idbanco], map: "Empleado_banco_idbanco_fkey")
+  @@index([persona_idpersona], map: "Empleado_persona_idpersona_fkey")
   @@index([poliza_numero_poliza], map: "Empleado_poliza_numero_poliza_fkey")
   @@index([proyecto_presupuesto], map: "Empleado_proyecto_presupuesto_fkey")
   @@index([puesto_idpuesto], map: "Empleado_puesto_idpuesto_fkey")
   @@index([terminacion_idterminacion], map: "Empleado_terminacion_idterminacion_fkey")
-
-  LibroSalariosCCSS LibroSalariosCCSS[]
 }
 
 model LibroSalarios {
@@ -264,19 +264,18 @@ model LibroSalarios {
 }
 
 model LibroDeducciones {
-  idlibrodeducciones            Int           @id @default(autoincrement())
-  descripcion                   String        @db.VarChar(200)
-  montoaplicado                 Float
-  empleado_idempleado           Int
-  periodopago_idperiodopago     String        @db.VarChar(8)
-  librosalarios_idlibrosalarios Int
+  idlibrodeducciones                    Int           @id @default(autoincrement())
+  descripcion                           String        @db.VarChar(200)
+  montoaplicado                         Float
+  empleado_idempleado                   Int
+  periodopago_idperiodopago             String        @db.VarChar(8)
+  librosalarios_idlibrosalarios         Int
   librosalariosCCSS_idlibrosalariosCCSS Int?
-  empleado                      Empleado      @relation(fields: [empleado_idempleado], references: [idempleado])
-  libroSalario                  LibroSalarios @relation(fields: [librosalarios_idlibrosalarios], references: [idlibrosalarios])
+  empleado                              Empleado      @relation(fields: [empleado_idempleado], references: [idempleado])
+  libroSalario                          LibroSalarios @relation(fields: [librosalarios_idlibrosalarios], references: [idlibrosalarios])
 
   @@index([empleado_idempleado], map: "LibroDeducciones_empleado_idempleado_fkey")
   @@index([librosalarios_idlibrosalarios], map: "LibroDeducciones_librosalarios_idlibrosalarios_fkey")
-
 }
 
 model Usuario {
@@ -319,10 +318,7 @@ model DeduccionesParticulares {
   @@index([empleado_idempleado], map: "DeduccionesParticulares_empleado_idempleado_fkey")
 }
 
-
-
 model LibroSalariosCCSS {
-  idlibrosalariosCCSS             Int                @id @default(autoincrement())
   horas_dobles                Float
   horas_extras                Float
   horas_feriadosnobl          Float
@@ -342,11 +338,13 @@ model LibroSalariosCCSS {
   monto_triple                Float
   empleado_idempleado         Int
   periodopago_idperiodopago   String
-  dias_AUS                    Int                @default(0)
-  dias_DES                    Int                @default(0)
-  dias_FER                    Int                @default(0)
-  dias_TRA                    Int                @default(0)
-  dias_VAC                    Int                @default(0)
-  empleado                    Empleado           @relation(fields: [empleado_idempleado], references: [idempleado])
+  dias_AUS                    Int      @default(0)
+  dias_DES                    Int      @default(0)
+  dias_FER                    Int      @default(0)
+  dias_TRA                    Int      @default(0)
+  dias_VAC                    Int      @default(0)
+  idlibrosalariosCCSS         Int      @id @default(autoincrement())
+  empleado                    Empleado @relation(fields: [empleado_idempleado], references: [idempleado])
 
+  @@index([empleado_idempleado], map: "LibroSalariosCCSS_empleado_idempleado_fkey")
 }
