@@ -1,43 +1,22 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from "next/server";
 
 const CARBONE_API_KEY = process.env.CARBONE_API_KEY_TEST;
 
 export async function POST(req: Request) {
   try {
+    if (!CARBONE_API_KEY) {
+      throw new Error("Falta la variable de entorno CARBONE_API_KEY");
+    }
+
     const body = await req.json();
     console.log(body);
-    const {
-      REPORT_ID,
-      lugar,
-      personafirmacartas,
-      calidades,
-      puestopersonafc,
-      nombre_empleado,
-      cedula,
-      fecha_entrada,
-      fecha_salida,
-      puesto,
-      motivo,
-      fecha_emision,
-    } = body;
 
-    const newData = {
-      lugar: lugar,
-      personafirmacartas: personafirmacartas,
-      calidades: calidades,
-      puestopersonafc: puestopersonafc,
-      nombre_empleado: nombre_empleado,
-      cedula: cedula,
-      fecha_entrada: fecha_entrada,
-      fecha_salida: fecha_salida,
-      puesto: puesto,
-      motivo: motivo,
-      fecha_emision: fecha_emision,
-    };
+    const { REPORT_ID, data } = body;
 
     const RPTID = REPORT_ID;
 
-    // 1️⃣ Solicitar a Carbone la generación del reporte
+    // 1️⃣ Generar el reporte con Carbone
     const renderResponse = await fetch(
       `https://api.carbone.io/render/${RPTID}`,
       {
@@ -46,22 +25,22 @@ export async function POST(req: Request) {
           "Content-Type": "application/json",
           Authorization: `Bearer ${CARBONE_API_KEY}`,
         },
-        body: JSON.stringify({ data: newData, convertTo: "pdf" }),
+        body: JSON.stringify({ data: data, convertTo: "pdf" }),
       },
     );
 
-    const renderResult = await renderResponse.json();
     if (!renderResponse.ok) {
+      const errorText = await renderResponse.text();
       throw new Error(
-        `Carbone Error (${renderResponse.status}): ${renderResult.error}`,
+        `Carbone API Error (${renderResponse.status}): ${errorText}`,
       );
     }
 
+    const renderResult = await renderResponse.json();
     const renderId = renderResult.data.renderId;
-    // 2️⃣ Construir la URL de descarga del PDF
     const downloadUrl = `https://api.carbone.io/render/${renderId}`;
 
-    // 3️⃣ Solicitar el PDF generado
+    // 2️⃣ Descargar el PDF generado
     const pdfResponse = await fetch(downloadUrl, {
       headers: {
         Authorization: `Bearer ${CARBONE_API_KEY}`,
@@ -75,23 +54,22 @@ export async function POST(req: Request) {
       );
     }
 
-    // Obtenemos el PDF como buffer
     const pdfBuffer = await pdfResponse.arrayBuffer();
 
-    // Configuramos las cabeceras para el archivo PDF
-    const headers = new Headers();
-    headers.set("Content-Type", "application/pdf");
-    headers.set("Content-Disposition", 'attachment; filename="reporte.pdf"');
+    // 3️⃣ Devolver el PDF como respuesta en Vercel
 
-    // Retornamos la respuesta con el PDF
-    return new NextResponse(Buffer.from(pdfBuffer), {
+    // hay un cambio y no lo quiere detectar git
+    return new Response(new Uint8Array(pdfBuffer), {
       status: 200,
-      headers,
+      headers: {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": 'attachment; filename="somixa_reporte.pdf"',
+      },
     });
-  } catch (error) {
-    console.log(error);
+  } catch (error: any) {
+    console.error("Error en la API:", error.message);
     return NextResponse.json(
-      { error: error || "Internal Server Error" },
+      { error: error.message || "Internal Server Error" },
       { status: 500 },
     );
   }
