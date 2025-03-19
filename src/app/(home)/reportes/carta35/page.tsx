@@ -2,11 +2,12 @@
 
 import ModalBrowser from "@/components/ModalBrowser";
 import { loadDatosEmpresa } from "@/controller/datosempresa";
-import { loadVistaEmpleados } from "@/controller/empleado";
+import { getEmpleadosArt35_interfase, serverAction_getEmpleadosArt35 } from "@/controller/serverAction";
 import { convertDateToYYYYMMDD, getFormateDate, getToday } from "@/scripts/tools";
 import { DatosEmpresa } from "@prisma/client";
 import { Button, HR, Label, Spinner, TextInput } from "flowbite-react";
 import { Roboto_Condensed } from "next/font/google";
+import { useRouter } from "next/navigation";
 import { ChangeEvent, useEffect, useState } from "react";
 import { MdOutlineSearch } from "react-icons/md";
 
@@ -18,16 +19,6 @@ const roboto = Roboto_Condensed({
     weight: '500'
 })
 
-type Vista_Empleados_type = {
-    idpersona: number;
-    idempleado: number;
-    codigo_empleado: string;
-    nombre_completo: string;
-    proyecto: string;
-    idpuesto: number;
-    descripcion: string;
-    fecha_ingreso: string;
-}
 
 
 type datosReporteType =
@@ -50,6 +41,7 @@ type datosReporteType =
 export default function art35() {
 
 
+    const navegate = useRouter()
 
 
 
@@ -70,7 +62,7 @@ export default function art35() {
     const [loadingInfo, setLoadingInfo] = useState(false)
     const [dataForm, setDataForm] = useState(blankForm)
     const [openModal, setOpenModal] = useState(false)
-    const [data, setData] = useState<Vista_Empleados_type[]>([])
+    const [data, setData] = useState<getEmpleadosArt35_interfase[]>([])
     const [datosEmpresa, setDatosEmpresa] = useState<DatosEmpresa[]>()
 
 
@@ -93,7 +85,7 @@ export default function art35() {
         const loadData = async () => {
 
             setLoadingInfo(true)
-            const newData = await loadVistaEmpleados()
+            const newData: getEmpleadosArt35_interfase[] = await serverAction_getEmpleadosArt35()
 
             if (newData) {
                 setData(newData)
@@ -117,7 +109,7 @@ export default function art35() {
     const handleClose = () => setOpenModal(false);
 
 
-    const handleResolve = (item: Vista_Empleados_type): void => {
+    const handleResolve = (item: getEmpleadosArt35_interfase): void => {
 
         const newDataForm = {
             ...dataForm,
@@ -268,7 +260,7 @@ export default function art35() {
             <HR className="bg-black my-0" />
             <div className="flex flex-row justify-around p-4 ">
                 <Button onClick={generarRPT}> Generar Carta </Button>
-                <Button> Cancelar</Button>
+                <Button onClick={() => navegate.push("/")}> Cancelar  </Button>
             </div>
 
             {openModal && <ModalBrowser
@@ -278,7 +270,7 @@ export default function art35() {
                 data={data}
                 fields={[{ field: "codigo_empleado", label: "Codigo Empleado", defaultfilter: false },
                 { field: "nombre_completo", label: "Nombre Completo", defaultfilter: true },
-                { field: "proyecto", label: "Proyecto", defaultfilter: false },
+                { field: "descripcion", label: "Puesto", defaultfilter: false },
                 ]}
                 itemsPerPage={5}
 

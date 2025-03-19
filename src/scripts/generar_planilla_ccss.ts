@@ -69,6 +69,9 @@ export const procesarPlanilla = async (
         {
           fecha_salida: null, // Incluir registros donde la fecha sea NULL
         },
+        {
+          fecha_salida: "", // Incluir registros donde la fecha sea NULL
+        },
       ],
     },
     include: {
