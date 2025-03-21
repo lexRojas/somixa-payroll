@@ -69,7 +69,8 @@ CREATE TABLE `ExtremosLaborales` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,
     `diascesantia` DOUBLE NOT NULL,
     `diaspreaviso` DOUBLE NOT NULL,
-    `rangotiempo` VARCHAR(191) NOT NULL,
+    `year_max` DOUBLE NOT NULL,
+    `year_min` DOUBLE NOT NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -181,6 +182,7 @@ CREATE TABLE `DatosEmpresa` (
     `lugar` VARCHAR(191) NOT NULL,
     `personafirmacartas` VARCHAR(191) NOT NULL,
     `puestopersonafc` VARCHAR(191) NOT NULL,
+    `calidades` VARCHAR(191) NOT NULL DEFAULT '',
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -233,8 +235,8 @@ CREATE TABLE `Empleado` (
     `unidad_pago` INTEGER NOT NULL,
     `tipo_jornada` INTEGER NOT NULL,
 
-    UNIQUE INDEX `Empleado_persona_idpersona_key`(`persona_idpersona`),
     INDEX `Empleado_banco_idbanco_fkey`(`banco_idbanco`),
+    INDEX `Empleado_persona_idpersona_fkey`(`persona_idpersona`),
     INDEX `Empleado_poliza_numero_poliza_fkey`(`poliza_numero_poliza`),
     INDEX `Empleado_proyecto_presupuesto_fkey`(`proyecto_presupuesto`),
     INDEX `Empleado_puesto_idpuesto_fkey`(`puesto_idpuesto`),
@@ -282,6 +284,7 @@ CREATE TABLE `LibroDeducciones` (
     `empleado_idempleado` INTEGER NOT NULL,
     `periodopago_idperiodopago` VARCHAR(8) NOT NULL,
     `librosalarios_idlibrosalarios` INTEGER NOT NULL,
+    `librosalariosCCSS_idlibrosalariosCCSS` INTEGER NULL,
 
     INDEX `LibroDeducciones_empleado_idempleado_fkey`(`empleado_idempleado`),
     INDEX `LibroDeducciones_librosalarios_idlibrosalarios_fkey`(`librosalarios_idlibrosalarios`),
@@ -340,12 +343,41 @@ CREATE TABLE `DeduccionesParticulares` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `test` (
+CREATE TABLE `LibroSalariosCCSS` (
+    `horas_dobles` DOUBLE NOT NULL,
+    `horas_extras` DOUBLE NOT NULL,
+    `horas_feriadosnobl` DOUBLE NOT NULL,
+    `horas_feriadosobl` DOUBLE NOT NULL,
+    `horas_ordinarias` DOUBLE NOT NULL,
+    `horas_triples` DOUBLE NOT NULL,
+    `monto_deducciones_asignadas` DOUBLE NOT NULL,
+    `monto_deducciones_ley` DOUBLE NOT NULL,
+    `monto_deducciones_prestamos` DOUBLE NOT NULL,
+    `monto_dobles` DOUBLE NOT NULL,
+    `monto_extras` DOUBLE NOT NULL,
+    `monto_feriadonobl` DOUBLE NOT NULL,
+    `monto_feriadosobl` DOUBLE NOT NULL,
+    `monto_ordinario` DOUBLE NOT NULL,
+    `monto_salario_bruto` DOUBLE NOT NULL,
+    `monto_salario_neto` DOUBLE NOT NULL,
+    `monto_triple` DOUBLE NOT NULL,
+    `empleado_idempleado` INTEGER NOT NULL,
+    `periodopago_idperiodopago` VARCHAR(191) NOT NULL,
+    `dias_AUS` INTEGER NOT NULL DEFAULT 0,
+    `dias_DES` INTEGER NOT NULL DEFAULT 0,
+    `dias_FER` INTEGER NOT NULL DEFAULT 0,
+    `dias_TRA` INTEGER NOT NULL DEFAULT 0,
+    `dias_VAC` INTEGER NOT NULL DEFAULT 0,
+    `idlibrosalariosCCSS` INTEGER NOT NULL AUTO_INCREMENT,
+
+    INDEX `LibroSalariosCCSS_empleado_idempleado_fkey`(`empleado_idempleado`),
+    PRIMARY KEY (`idlibrosalariosCCSS`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `TablaNueva` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,
-    `valor` VARCHAR(191) NOT NULL,
-    `fecha` VARCHAR(191) NOT NULL,
-    `fecha2` VARCHAR(191) NOT NULL,
-    `fecha_str` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(191) NOT NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -397,3 +429,6 @@ ALTER TABLE `LibroDeducciones` ADD CONSTRAINT `LibroDeducciones_librosalarios_id
 
 -- AddForeignKey
 ALTER TABLE `DeduccionesParticulares` ADD CONSTRAINT `DeduccionesParticulares_empleado_idempleado_fkey` FOREIGN KEY (`empleado_idempleado`) REFERENCES `Empleado`(`idempleado`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `LibroSalariosCCSS` ADD CONSTRAINT `LibroSalariosCCSS_empleado_idempleado_fkey` FOREIGN KEY (`empleado_idempleado`) REFERENCES `Empleado`(`idempleado`) ON DELETE RESTRICT ON UPDATE CASCADE;

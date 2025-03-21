@@ -61,10 +61,11 @@ model EstadoCivil {
 }
 
 model ExtremosLaborales {
-  id           Int    @id @default(autoincrement())
+  id           Int   @id @default(autoincrement())
   diascesantia Float
   diaspreaviso Float
-  rangotiempo  String
+  year_max     Float
+  year_min     Float
 }
 
 model Identificacion {

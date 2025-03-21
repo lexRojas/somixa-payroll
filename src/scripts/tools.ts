@@ -164,3 +164,40 @@ export function daysBeetwenDates(fecha1: string, fecha2: string): number {
 
   return dias; // Resultado: 9
 }
+
+export function calcularDiferenciaFechas(
+  fecha_inicio: string,
+  fecha_final: string,
+): { years: number; months: number; days: number } {
+  let years =
+    parseInt(fecha_final.split("-")[0]) - parseInt(fecha_inicio.split("-")[0]);
+  let months =
+    parseInt(fecha_final.split("-")[1]) - parseInt(fecha_inicio.split("-")[1]);
+  let days =
+    parseInt(fecha_final.split("-")[2]) - parseInt(fecha_inicio.split("-")[2]);
+
+  // Ajustar los años y meses si es necesario
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  // Ajustar los días si es necesario
+  if (days < 0) {
+    months--;
+    const lastMonth = new Date(
+      parseInt(fecha_final.split("-")[0]),
+      parseInt(fecha_final.split("-")[1]),
+      0,
+    );
+    days += lastMonth.getDate(); // Obtiene el número de días del mes anterior
+  }
+
+  return { years, months, days };
+}
+
+export function getLastMonthDay(mes: number, year: number): number {
+  const lastMonth = new Date(year, mes, 0);
+
+  return lastMonth.getDate();
+}
