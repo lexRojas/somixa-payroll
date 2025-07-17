@@ -1,7 +1,6 @@
 "use server";
 
 import prisma from "@/app/lib/prisma";
-import { Vista_Empleados } from "@/modelos/modelos";
 import { calcularDiferenciaFechas, getLastMonthDay } from "@/scripts/tools";
 import { RegistoPagos } from "@prisma/client";
 import {
