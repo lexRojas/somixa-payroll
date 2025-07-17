@@ -1,9 +1,14 @@
 "use server";
 
 import prisma from "@/app/lib/prisma";
+import { Vista_Empleados } from "@/modelos/modelos";
 import { calcularDiferenciaFechas, getLastMonthDay } from "@/scripts/tools";
 import { RegistoPagos } from "@prisma/client";
-import { vista_planila_ccss } from "@prisma/client/sql";
+import {
+  maestro_empleados,
+  vista_empleado,
+  vista_planila_ccss,
+} from "@prisma/client/sql";
 
 export async function serverAction_getTipoPagoFromCalendar(
   fecha: string,
@@ -28,6 +33,35 @@ export async function serverAction_getReporteCCSS(periodo: string) {
     }
   } catch (error) {
     console.error("Error al obtener usuarios:", error);
+  }
+  return [];
+}
+
+export async function serverAction_getMaestroEmpleados(
+  codigo_empleado: string,
+) {
+  try {
+    const response = await prisma.$queryRawTyped(
+      maestro_empleados(codigo_empleado),
+    );
+
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    console.error("Error al obtener datos:", error);
+  }
+  return [];
+}
+
+export async function serverAction_getVistaEmpleados() {
+  try {
+    const response = await prisma.$queryRawTyped(vista_empleado());
+    if (response) {
+      return response;
+    }
+  } catch (error) {
+    console.error("Error al obtener datos:", error);
   }
   return [];
 }
@@ -336,8 +370,6 @@ type dato_reporte_type = {
   horas_feriadosobl_totales: number;
   registro_pago_periodo: registro_pago_periodo[];
 };
-
-
 
 export const serverAction_getDetallePagosDiarios = async (
   periodoCCSS_year: number,

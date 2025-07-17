@@ -71,6 +71,7 @@ export function MenuBar() {
                     <MegaMenu.Dropdown toggle={<>Reportes</>}>
                         <div className="w-40 p-3">
                             <ul className="">
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300   "><a href="/reportes/contrato">Contrato Trabajo</a></li>
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300   "><a href="/reportes/carta35">Articulo 35</a></li>
                             </ul>
                         </div>

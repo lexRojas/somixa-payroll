@@ -128,6 +128,9 @@ export function convertDateToYYYYMMDD(fecha: Date): string {
   return fechaFormateada;
 }
 
+
+
+
 /**
  *
  * @param fecha String-> dd-mm-yyyy
