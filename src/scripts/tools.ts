@@ -197,7 +197,9 @@ export function calcularDiferenciaFechas(
 }
 
 export function getLastMonthDay(mes: number, year: number): number {
-  const lastMonth = new Date(year, mes, 0);
+  console.log(year, mes);
+  const dia = 0;
+  const lastMonth: Date = new Date(year, mes, dia);
 
   return lastMonth.getDate();
 }

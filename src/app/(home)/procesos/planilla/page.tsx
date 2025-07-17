@@ -30,6 +30,18 @@ const roboto = Roboto_Condensed({
   weight: '500'
 })
 
+
+const _diasHabiles = {
+  dia1: true,
+  dia2: true,
+  dia3: true,
+  dia4: true,
+  dia5: true,
+  dia6: true,
+  dia7: true
+
+}
+
 export default function Form_Persona() {
 
   //Monto el navegador para ir a diferentes rutas
@@ -132,7 +144,7 @@ export default function Form_Persona() {
   const [errorStr, setError] = useState('')
   const [validacion_OK, setValidacion] = useState(false)
 
-
+  const [diasHabiles, setDiasHabiles] = useState(_diasHabiles)
 
 
   const [openModal, setOpenModal] = useState(false);
@@ -411,6 +423,9 @@ export default function Form_Persona() {
 
       }
 
+
+
+
       setDataForm(newDataForm)
       setValidacion(true)
     } else {
@@ -422,9 +437,66 @@ export default function Form_Persona() {
       setValidacion(true)
 
     }
+
+    const myDiasHabiles = {
+
+      dia1: validarFechas(convertDateFromString(dataForm.fecha1), convertDateFromString(persona.fecha_ingreso)),
+      dia2: validarFechas(convertDateFromString(dataForm.fecha2), convertDateFromString(persona.fecha_ingreso)),
+      dia3: validarFechas(convertDateFromString(dataForm.fecha3), convertDateFromString(persona.fecha_ingreso)),
+      dia4: validarFechas(convertDateFromString(dataForm.fecha4), convertDateFromString(persona.fecha_ingreso)),
+      dia5: validarFechas(convertDateFromString(dataForm.fecha5), convertDateFromString(persona.fecha_ingreso)),
+      dia6: validarFechas(convertDateFromString(dataForm.fecha6), convertDateFromString(persona.fecha_ingreso)),
+      dia7: validarFechas(convertDateFromString(dataForm.fecha7), convertDateFromString(persona.fecha_ingreso)),
+
+    };
+
+
+    setDiasHabiles(myDiasHabiles)
+
+
+    setDataForm({
+      ...dataForm,
+
+      horaInicio1: myDiasHabiles.dia1 ? "07:00" : "00:00",
+      horaInicio2: myDiasHabiles.dia2 ? "07:00" : "00:00",
+      horaInicio3: myDiasHabiles.dia3 ? "07:00" : "00:00",
+      horaInicio4: myDiasHabiles.dia4 ? "07:00" : "00:00",
+      horaInicio5: myDiasHabiles.dia5 ? "07:00" : "00:00",
+      horaInicio6: myDiasHabiles.dia6 ? "07:00" : "00:00",
+      horaInicio7: myDiasHabiles.dia7 ? "07:00" : "00:00",
+
+      horaFinal1: myDiasHabiles.dia1 ? "17:00" : "00:00",
+      horaFinal2: myDiasHabiles.dia2 ? "17:00" : "00:00",
+      horaFinal3: myDiasHabiles.dia3 ? "17:00" : "00:00",
+      horaFinal4: myDiasHabiles.dia4 ? "17:00" : "00:00",
+      horaFinal5: myDiasHabiles.dia5 ? "17:00" : "00:00",
+      horaFinal6: myDiasHabiles.dia6 ? "17:00" : "00:00",
+      horaFinal7: myDiasHabiles.dia7 ? "14:00" : "00:00",
+
+      almuerzo1: myDiasHabiles.dia1 ? 1 : 0,
+      almuerzo2: myDiasHabiles.dia2 ? 1 : 0,
+      almuerzo3: myDiasHabiles.dia3 ? 1 : 0,
+      almuerzo4: myDiasHabiles.dia4 ? 1 : 0,
+      almuerzo5: myDiasHabiles.dia5 ? 1 : 0,
+      almuerzo6: myDiasHabiles.dia6 ? 1 : 0,
+      almuerzo7: myDiasHabiles.dia7 ? 1 : 0,
+    })
+
+
+
+
+
+
     setOpenModal(false)
 
   }
+
+  const validarFechas = (fecha1: Date, fecha2: Date): boolean => {
+
+    return (fecha1.getTime() >= fecha2.getTime()) ? true : false
+
+  }
+
 
 
 
@@ -464,7 +536,7 @@ export default function Form_Persona() {
     const dia7 = new Date(yy, mm, dd + 6)
 
 
-    const newJornadaInicial: registro_pagos_interfase = {
+    setDataForm({
       ...dataForm,
 
       idempleado: idempleado,
@@ -501,9 +573,9 @@ export default function Form_Persona() {
       almuerzo5: 1,
       almuerzo6: 1,
       almuerzo7: 1,
-    }
+    })
 
-    setDataForm(newJornadaInicial)
+    //setDataForm(newJornadaInicial)
 
   }
 
@@ -595,6 +667,7 @@ export default function Form_Persona() {
                   name="asistencia1"
                   onChange={handleChanges}
                   value={dataForm.asistencia1}
+                  disabled={diasHabiles.dia1 ? false : true}
                 >
                   {asistencia && asistencia.map((value) => (
                     <option key={value.id} value={value.sigla?.toUpperCase()}> {value.sigla?.toUpperCase()} </option>
@@ -611,6 +684,7 @@ export default function Form_Persona() {
                 name="horaInicio1"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia1 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   border-t  p-1">
@@ -622,6 +696,7 @@ export default function Form_Persona() {
                 name="horaFinal1"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia1 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-t  border-r p-1   rounded-se-xl">
@@ -633,6 +708,7 @@ export default function Form_Persona() {
                 name="almuerzo1"
                 type="number"
                 placeholder="1"
+                disabled={diasHabiles.dia1 ? false : true}
 
               />
             </div>
@@ -650,6 +726,7 @@ export default function Form_Persona() {
                   name="asistencia2"
                   onChange={handleChanges}
                   value={dataForm.asistencia2}
+                  disabled={diasHabiles.dia2 ? false : true}
                 >
                   {asistencia && asistencia.map((value) => (
                     <option key={value.id} value={value.sigla?.toUpperCase()}> {value.sigla?.toUpperCase()} </option>
@@ -666,6 +743,7 @@ export default function Form_Persona() {
                 name="horaInicio2"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia2 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
@@ -677,6 +755,7 @@ export default function Form_Persona() {
                 name="horaFinal2"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia2 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-r p-1   ">
@@ -688,6 +767,7 @@ export default function Form_Persona() {
                 name="almuerzo2"
                 type="number"
                 placeholder="1"
+                disabled={diasHabiles.dia2 ? false : true}
               />
             </div>
 
@@ -704,6 +784,7 @@ export default function Form_Persona() {
                   name="asistencia3"
                   onChange={handleChanges}
                   value={dataForm.asistencia3}
+                  disabled={diasHabiles.dia3 ? false : true}
                 >
                   {asistencia && asistencia.map((value) => (
                     <option key={value.id} value={value.sigla?.toUpperCase()}> {value.sigla?.toUpperCase()} </option>
@@ -720,6 +801,7 @@ export default function Form_Persona() {
                 name="horaInicio3"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia3 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-500 border-black   p-1">
@@ -731,6 +813,7 @@ export default function Form_Persona() {
                 name="horaFinal3"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia3 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-500 border-black   border-r p-1   ">
@@ -742,6 +825,7 @@ export default function Form_Persona() {
                 name="almuerzo3"
                 type="number"
                 placeholder="1"
+                disabled={diasHabiles.dia3 ? false : true}
               />
             </div>
 
@@ -758,6 +842,7 @@ export default function Form_Persona() {
                   name="asistencia4"
                   onChange={handleChanges}
                   value={dataForm.asistencia4}
+                  disabled={diasHabiles.dia4 ? false : true}
                 >
                   {asistencia && asistencia.map((value) => (
                     <option key={value.id} value={value.sigla?.toUpperCase()}> {value.sigla?.toUpperCase()} </option>
@@ -774,6 +859,7 @@ export default function Form_Persona() {
                 name="horaInicio4"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia4 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
@@ -785,6 +871,7 @@ export default function Form_Persona() {
                 name="horaFinal4"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia4 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-r p-1   ">
@@ -796,6 +883,7 @@ export default function Form_Persona() {
                 name="almuerzo4"
                 type="number"
                 placeholder="1"
+                disabled={diasHabiles.dia4 ? false : true}
 
               />
             </div>
@@ -813,6 +901,7 @@ export default function Form_Persona() {
                   name="asistencia5"
                   onChange={handleChanges}
                   value={dataForm.asistencia5}
+                  disabled={diasHabiles.dia5 ? false : true}
                 >
                   {asistencia && asistencia.map((value) => (
                     <option key={value.id} value={value.sigla?.toUpperCase()}> {value.sigla?.toUpperCase()} </option>
@@ -829,6 +918,7 @@ export default function Form_Persona() {
                 name="horaInicio5"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia5 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
@@ -840,6 +930,7 @@ export default function Form_Persona() {
                 name="horaFinal5"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia5 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-r p-1   ">
@@ -851,6 +942,7 @@ export default function Form_Persona() {
                 name="almuerzo5"
                 type="number"
                 placeholder="1"
+                disabled={diasHabiles.dia5 ? false : true}
 
               />
             </div>
@@ -868,6 +960,7 @@ export default function Form_Persona() {
                   name="asistencia6"
                   onChange={handleChanges}
                   value={dataForm.asistencia6}
+                  disabled={diasHabiles.dia6 ? false : true}
                 >
                   {asistencia && asistencia.map((value) => (
                     <option key={value.id} value={value.sigla?.toUpperCase()}> {value.sigla?.toUpperCase()} </option>
@@ -884,6 +977,7 @@ export default function Form_Persona() {
                 name="horaInicio6"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia6 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black   p-1">
@@ -895,6 +989,7 @@ export default function Form_Persona() {
                 name="horaFinal6"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia6 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black   border-r p-1   ">
@@ -906,6 +1001,7 @@ export default function Form_Persona() {
                 name="almuerzo6"
                 type="number"
                 placeholder="1"
+                disabled={diasHabiles.dia6 ? false : true}
 
               />
             </div>
@@ -921,6 +1017,7 @@ export default function Form_Persona() {
                   name="asistencia7"
                   onChange={handleChanges}
                   value={dataForm.asistencia7}
+                  disabled={diasHabiles.dia7 ? false : true}
                 >
                   {asistencia && asistencia.map((value) => (
                     <option key={value.id} value={value.sigla?.toUpperCase()}> {value.sigla?.toUpperCase()} </option>
@@ -936,6 +1033,7 @@ export default function Form_Persona() {
                 name="horaInicio7"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia7 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-green-300 border-black    border-b p-1">
@@ -946,6 +1044,7 @@ export default function Form_Persona() {
                 name="horaFinal7"
                 type="time"
                 placeholder="HH:MM"
+                disabled={diasHabiles.dia7 ? false : true}
               />
             </div>
             <div className="flex flex-col align-middle justify-center bg-yellow-400 border-black    border-b border-r p-1   rounded-ee-xl">
@@ -956,6 +1055,7 @@ export default function Form_Persona() {
                 name="almuerzo7"
                 type="number"
                 placeholder="1"
+                disabled={diasHabiles.dia7 ? false : true}
 
               />
             </div>

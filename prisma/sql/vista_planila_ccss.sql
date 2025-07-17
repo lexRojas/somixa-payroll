@@ -4,6 +4,7 @@ select
 	p.idpersona as cedula,	
 	p.nombre_completo,
 	e.fecha_ingreso,
+	e.fecha_salida,
 	e.salario, 
 	case when e.forma_de_pago=1 then 'Semanal' else 'Mensual' end forma_pago,
 	case when e.unidad_pago = 1 then 'Hora' else 'Mensual' end unidad_pago,

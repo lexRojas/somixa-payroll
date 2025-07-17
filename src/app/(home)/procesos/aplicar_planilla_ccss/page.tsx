@@ -252,12 +252,13 @@ export default function Form_Persona() {
 
     if (datos) {
 
-      const response = await fetch(`/api/reportes_test`, {
+      const response = await fetch(`/api/reportes2`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ REPORT_ID: '57798d99f83e9dd682cd7d9595428a053da0c1cc7a9ca2a3d8dad93b1ee5e502', data: datos }),
+        body: JSON.stringify({ REPORT_ID: 'fcbd8f11dd28375160741b0d454b654416b3638b761abb9c5090c383c01d3bef', data: datos }),
+
       });
 
 
