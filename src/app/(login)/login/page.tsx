@@ -4,9 +4,10 @@ import { ChangeEvent, useState } from "react";
 import { Label, HR, TextInput, Button, Spinner } from "flowbite-react"
 import { Roboto_Condensed } from "next/font/google";
 import { useRouter } from "next/navigation";
-import { verificarAcceso } from "../../lib/data";
+
 
 import { MdOutlineNoEncryptionGmailerrorred as Denegado } from "react-icons/md";
+import { verificarAcceso } from "@/app/lib/data";
 
 const roboto = Roboto_Condensed({
   style: 'normal',

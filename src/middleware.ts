@@ -17,7 +17,7 @@ export async function middleware(req: NextRequest) {
   const cookieStore = await cookies();
   const hasCookie = cookieStore.has("access_token");
 
-  if (pathname === "/login") {
+  if (pathname === "/login" || pathname === "/enroll") {
     return NextResponse.next();
   } else {
     if (hasCookie) {

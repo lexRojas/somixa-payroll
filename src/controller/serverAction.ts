@@ -1,4 +1,98 @@
 "use server";
+// Crear o actualizar una persona según idpersona
+export async function upsertPersona(data: {
+  idpersona: number;
+  apellido1: string;
+  apellido2: string;
+  condicion: string;
+  direccion?: string;
+  genero: string;
+  nombre1: string;
+  nombre2?: string;
+  nombre_completo: string;
+  telefono?: string;
+  tipoasegurado?: number;
+  estado_civil_idestado_civil1: number;
+  nacionalidad_id_nacionalidad: number;
+  correo_electronico?: string;
+}) {
+  try {
+    // Verificar si ya existe la persona
+    const existe = await prisma.persona.findUnique({
+      where: { idpersona: data.idpersona },
+    });
+    if (existe) {
+      // Si existe, NO actualiza y devuelve error de duplicado
+      return {
+        success: false,
+        error:
+          "Registro duplicado: ya existe una persona con esta identificación.",
+      };
+    } else {
+      // Si no existe, crear
+      const persona = await prisma.persona.create({
+        data: {
+          idpersona: data.idpersona,
+          apellido1: data.apellido1,
+          apellido2: data.apellido2,
+          condicion: data.condicion,
+          direccion: data.direccion,
+          genero: data.genero,
+          nombre1: data.nombre1,
+          nombre2: data.nombre2,
+          nombre_completo: data.nombre_completo,
+          telefono: data.telefono,
+          tipoasegurado: data.tipoasegurado,
+          estado_civil_idestado_civil1: data.estado_civil_idestado_civil1,
+          nacionalidad_id_nacionalidad: data.nacionalidad_id_nacionalidad,
+          correo_electronico: data.correo_electronico,
+        },
+      });
+      return { created: true, persona };
+    }
+  } catch (error) {
+    console.error("Error al guardar persona:", error);
+    return { error: true, message: error };
+  }
+}
+
+// Obtener todos los estados civiles activos para alimentar un select
+export async function getEstadosCiviles() {
+  try {
+    const estados = await prisma.estadoCivil.findMany({
+      where: { estado: true },
+      select: {
+        idestado_civil: true,
+        descripcion_corta: true,
+      },
+      orderBy: { descripcion_corta: "asc" },
+    });
+    return estados;
+  } catch (error) {
+    console.error("Error al obtener estados civiles:", error);
+    return [];
+  }
+}
+
+// Obtener todas las nacionalidades activas para alimentar un select
+// import { prisma } from "@/lib/prisma";
+
+export async function getNacionalidades() {
+  try {
+    const nacionalidades = await prisma.nacionalidad.findMany({
+      where: { estado: true },
+      select: {
+        id_nacionalidad: true,
+        nacionalidad: true,
+      },
+      orderBy: { nacionalidad: "asc" },
+    });
+    return nacionalidades;
+  } catch (error) {
+    console.error("Error al obtener nacionalidades:", error);
+    return [];
+  }
+}
 
 import prisma from "@/app/lib/prisma";
 import { calcularDiferenciaFechas, getLastMonthDay } from "@/scripts/tools";
