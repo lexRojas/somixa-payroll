@@ -39,7 +39,7 @@ export default function Home() {
     telefono: '',
     correo_electronico: '',
     genero: '',
-    condicion: '',
+    condicion: 'Disponible',
     tipoasegurado: 0,
     estado_civil_idestado_civil1: '',
     nacionalidad_id_nacionalidad: '',
