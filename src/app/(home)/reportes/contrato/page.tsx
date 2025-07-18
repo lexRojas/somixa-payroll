@@ -37,6 +37,9 @@ type datosReporteType =
         nombre_completo: string
         puesto: string
         salario: number
+        fecha_firma: string
+        unidad_pago: string
+        tipo_jornada: string
     }
 
 export type Vista_Empleados = {
@@ -192,7 +195,9 @@ export default function home() {
                 nombre_completo: datos[0].nombre_completo,
                 puesto: datos[0].puesto,
                 salario: datos[0].salario,
-                fecha_firma: DateToYYYYMMDD(new Date)
+                fecha_firma: DateToYYYYMMDD(new Date),
+                unidad_pago: datos[0].unidad_pago,
+                tipo_jornada: datos[0].tipo_jornada,
             } as datosReporteType
 
 
@@ -203,7 +208,7 @@ export default function home() {
                     headers: {
                         "Content-Type": "application/json",
                     },
-                    body: JSON.stringify({ REPORT_ID: '5f8092cab467e062d5f31a6dc0b3f60d13ab8427fe86ffbfdc16a05a0dacf886', data: datosReporte }),
+                    body: JSON.stringify({ REPORT_ID: 'd16b26e0bfbf9a603bb353074b5b85bf4e096dd4eef518c95a0d73c0c6a61538', data: datosReporte }),
 
                 });
 

@@ -8,6 +8,8 @@ select
     e.salario AS salario,
     e.forma_de_pago AS forma_de_pago,
     (case e.forma_de_pago when 1 then 'Semanal'else 'Mensual' end) AS forma_pago,
+    (case e.unidad_pago when 1 then 'Hora'else 'Monto Mensual' end) AS unidad_pago,
+    (case e.tipo_jornada when 1 then 'Ordinaria'  when 2 then 'Acumulativa'  else 'Parcial-Ord' end) AS tipo_jornada,
     p2.descripcion as puesto
 from
     planillas.Persona p
