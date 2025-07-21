@@ -43,8 +43,9 @@ export async function POST(req: NextRequest) {
     });
 
     const correo = data!.empleado.persona?.correo_electronico;
+    const salario = data!.monto_salario_bruto;
 
-    if (correo) {
+    if (correo && salario > 0) {
       const mailOptions = {
         from: `"Sistema Planillas SOMIXA" <${process.env.EMAIL_USER}>`,
         to: [correo], // Convertimos la lista de emails en string
