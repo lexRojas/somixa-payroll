@@ -350,10 +350,26 @@ export default function Form_Persona() {
 
     const datosRegistroPago: RegistoPagos[] = await loadRegistroPagos(persona.idempleado, periodoPagoActivo!.idperiodopago)
 
+    const myDiasHabiles = {
+
+      dia1: validarFechas(convertDateFromString(dataForm.fecha1), convertDateFromString(persona.fecha_ingreso)),
+      dia2: validarFechas(convertDateFromString(dataForm.fecha2), convertDateFromString(persona.fecha_ingreso)),
+      dia3: validarFechas(convertDateFromString(dataForm.fecha3), convertDateFromString(persona.fecha_ingreso)),
+      dia4: validarFechas(convertDateFromString(dataForm.fecha4), convertDateFromString(persona.fecha_ingreso)),
+      dia5: validarFechas(convertDateFromString(dataForm.fecha5), convertDateFromString(persona.fecha_ingreso)),
+      dia6: validarFechas(convertDateFromString(dataForm.fecha6), convertDateFromString(persona.fecha_ingreso)),
+      dia7: validarFechas(convertDateFromString(dataForm.fecha7), convertDateFromString(persona.fecha_ingreso)),
+
+    };
+
+
+    setDiasHabiles(myDiasHabiles)
+
     if (datosRegistroPago.length > 0) {
 
 
-      const newDataForm: registro_pagos_interfase = {
+      setDataForm((prev) => ({
+        ...prev,
         idempleado: datosRegistroPago[0].empleado_idempleado,
         idperiodopago: datosRegistroPago[0].periodopago_idperiodopago,
 
@@ -421,12 +437,12 @@ export default function Form_Persona() {
         horas_extras6: datosRegistroPago[5].horas_extras,
         horas_extras7: datosRegistroPago[6].horas_extras,
 
-      }
+      }))
 
 
 
 
-      setDataForm(newDataForm)
+
       setValidacion(true)
     } else {
       notificador.showToastError("No hay datos de este empleado para este periodo")
@@ -434,56 +450,44 @@ export default function Form_Persona() {
       const fechaInicio = periodoPagoActivo!.fechainicio!
 
       fijarJornadaInicial(fechaInicio, persona.idempleado, periodoPagoActivo!.idperiodopago)
+
+
+
+      setDataForm((prev) => ({
+        ...prev,
+
+        horaInicio1: myDiasHabiles.dia1 ? "07:00" : "00:00",
+        horaInicio2: myDiasHabiles.dia2 ? "07:00" : "00:00",
+        horaInicio3: myDiasHabiles.dia3 ? "07:00" : "00:00",
+        horaInicio4: myDiasHabiles.dia4 ? "07:00" : "00:00",
+        horaInicio5: myDiasHabiles.dia5 ? "07:00" : "00:00",
+        horaInicio6: myDiasHabiles.dia6 ? "07:00" : "00:00",
+        horaInicio7: myDiasHabiles.dia7 ? "07:00" : "00:00",
+
+        horaFinal1: myDiasHabiles.dia1 ? "17:00" : "00:00",
+        horaFinal2: myDiasHabiles.dia2 ? "17:00" : "00:00",
+        horaFinal3: myDiasHabiles.dia3 ? "17:00" : "00:00",
+        horaFinal4: myDiasHabiles.dia4 ? "17:00" : "00:00",
+        horaFinal5: myDiasHabiles.dia5 ? "17:00" : "00:00",
+        horaFinal6: myDiasHabiles.dia6 ? "17:00" : "00:00",
+        horaFinal7: myDiasHabiles.dia7 ? "14:00" : "00:00",
+
+        almuerzo1: myDiasHabiles.dia1 ? 1 : 0,
+        almuerzo2: myDiasHabiles.dia2 ? 1 : 0,
+        almuerzo3: myDiasHabiles.dia3 ? 1 : 0,
+        almuerzo4: myDiasHabiles.dia4 ? 1 : 0,
+        almuerzo5: myDiasHabiles.dia5 ? 1 : 0,
+        almuerzo6: myDiasHabiles.dia6 ? 1 : 0,
+        almuerzo7: myDiasHabiles.dia7 ? 1 : 0,
+      }))
+
+
+
+
+
       setValidacion(true)
 
     }
-
-    const myDiasHabiles = {
-
-      dia1: validarFechas(convertDateFromString(dataForm.fecha1), convertDateFromString(persona.fecha_ingreso)),
-      dia2: validarFechas(convertDateFromString(dataForm.fecha2), convertDateFromString(persona.fecha_ingreso)),
-      dia3: validarFechas(convertDateFromString(dataForm.fecha3), convertDateFromString(persona.fecha_ingreso)),
-      dia4: validarFechas(convertDateFromString(dataForm.fecha4), convertDateFromString(persona.fecha_ingreso)),
-      dia5: validarFechas(convertDateFromString(dataForm.fecha5), convertDateFromString(persona.fecha_ingreso)),
-      dia6: validarFechas(convertDateFromString(dataForm.fecha6), convertDateFromString(persona.fecha_ingreso)),
-      dia7: validarFechas(convertDateFromString(dataForm.fecha7), convertDateFromString(persona.fecha_ingreso)),
-
-    };
-
-
-    setDiasHabiles(myDiasHabiles)
-
-
-    setDataForm({
-      ...dataForm,
-
-      horaInicio1: myDiasHabiles.dia1 ? "07:00" : "00:00",
-      horaInicio2: myDiasHabiles.dia2 ? "07:00" : "00:00",
-      horaInicio3: myDiasHabiles.dia3 ? "07:00" : "00:00",
-      horaInicio4: myDiasHabiles.dia4 ? "07:00" : "00:00",
-      horaInicio5: myDiasHabiles.dia5 ? "07:00" : "00:00",
-      horaInicio6: myDiasHabiles.dia6 ? "07:00" : "00:00",
-      horaInicio7: myDiasHabiles.dia7 ? "07:00" : "00:00",
-
-      horaFinal1: myDiasHabiles.dia1 ? "17:00" : "00:00",
-      horaFinal2: myDiasHabiles.dia2 ? "17:00" : "00:00",
-      horaFinal3: myDiasHabiles.dia3 ? "17:00" : "00:00",
-      horaFinal4: myDiasHabiles.dia4 ? "17:00" : "00:00",
-      horaFinal5: myDiasHabiles.dia5 ? "17:00" : "00:00",
-      horaFinal6: myDiasHabiles.dia6 ? "17:00" : "00:00",
-      horaFinal7: myDiasHabiles.dia7 ? "14:00" : "00:00",
-
-      almuerzo1: myDiasHabiles.dia1 ? 1 : 0,
-      almuerzo2: myDiasHabiles.dia2 ? 1 : 0,
-      almuerzo3: myDiasHabiles.dia3 ? 1 : 0,
-      almuerzo4: myDiasHabiles.dia4 ? 1 : 0,
-      almuerzo5: myDiasHabiles.dia5 ? 1 : 0,
-      almuerzo6: myDiasHabiles.dia6 ? 1 : 0,
-      almuerzo7: myDiasHabiles.dia7 ? 1 : 0,
-    })
-
-
-
 
 
 
