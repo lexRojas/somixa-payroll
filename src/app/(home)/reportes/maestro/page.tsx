@@ -57,6 +57,36 @@ function MaestroEmpleadosTable() {
         });
     }, [showActivos]);
 
+
+
+    function calcularAntiguedad(fechaIngreso: string): string {
+        // Convertimos la fecha de ingreso a un objeto Date
+        const fechaIngresoDate = new Date(fechaIngreso);
+        const fechaActual = new Date();
+
+        // Calculamos la diferencia en años, meses y días
+        let edadAnios = fechaActual.getFullYear() - fechaIngresoDate.getFullYear();
+        let edadMeses = fechaActual.getMonth() - fechaIngresoDate.getMonth();
+        let edadDias = fechaActual.getDate() - fechaIngresoDate.getDate();
+
+        // Si el mes de la fecha actual es anterior al mes de ingreso, restamos 1 año
+        if (edadMeses < 0) {
+            edadAnios--;
+            edadMeses += 12; // Para corregir el número de meses
+        }
+
+        // Si el día de la fecha actual es anterior al día de ingreso, restamos 1 mes
+        if (edadDias < 0) {
+            edadMeses--;
+            const ultimoDiaDelMes = new Date(fechaActual.getFullYear(), fechaActual.getMonth(), 0).getDate();
+            edadDias += ultimoDiaDelMes; // Para sumar los días faltantes del mes anterior
+        }
+
+        // Devolvemos la antigüedad en formato 'XX años, XX meses, XX días'
+        return `${edadAnios} años, ${edadMeses} meses, ${edadDias} días`;
+    }
+
+
     if (loading) return <div>Cargando...</div>;
 
     // Filtrar empleados activos si el check está marcado
@@ -92,7 +122,7 @@ function MaestroEmpleadosTable() {
                         <Table.HeadCell>Nombre</Table.HeadCell>
                         <Table.HeadCell>Puesto</Table.HeadCell>
                         <Table.HeadCell>Fecha Ingreso</Table.HeadCell>
-                        <Table.HeadCell>Salida</Table.HeadCell>
+                        <Table.HeadCell>Antigüedad</Table.HeadCell>
                         <Table.HeadCell>Salario</Table.HeadCell>
                         <Table.HeadCell>Forma Pago</Table.HeadCell>
                         <Table.HeadCell>Unidad Pago</Table.HeadCell>
@@ -105,7 +135,7 @@ function MaestroEmpleadosTable() {
                                 <Table.Cell>{emp.nombre_completo}</Table.Cell>
                                 <Table.Cell>{emp.puesto}</Table.Cell>
                                 <Table.Cell>{emp.fecha_ingreso}</Table.Cell>
-                                <Table.Cell>{emp.fecha_salida || "-"}</Table.Cell>
+                                <Table.Cell>{calcularAntiguedad(emp.fecha_ingreso)}</Table.Cell>
                                 <Table.Cell>{emp.salario.toLocaleString("es-CR", { style: "currency", currency: "CRC" })}</Table.Cell>
                                 <Table.Cell>{emp.forma_pago}</Table.Cell>
                                 <Table.Cell>{emp.unidad_pago}</Table.Cell>
