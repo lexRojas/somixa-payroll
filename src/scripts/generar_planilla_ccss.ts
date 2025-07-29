@@ -276,11 +276,11 @@ export const procesarPlanilla = async (
 
         console.log("cambio periodo---->", periodo_semanal_flag);
         console.log(
-          "dt->",
+          "dt-cambio-p->",
           dias_periodo,
-          " ot->",
+          " ot-cambio-p->",
           horas_ordinarias_periodo,
-          " et->",
+          " et-cambio-p->",
           horas_extras_periodo,
         );
         console.log("----------------------");
@@ -348,11 +348,11 @@ export const procesarPlanilla = async (
       console.log(
         "f->",
         registro_pago.fecha,
-        "d->",
+        "d-int semana->",
         dias_periodo,
-        " o->",
+        " o-int semana->",
         horas_ordinarias,
-        " e->",
+        " e-int semana->",
         horas_extras,
       );
     } // dejo de recorrer registros diarios de pago
@@ -360,8 +360,8 @@ export const procesarPlanilla = async (
     // Ajusto Horas segun jornada 1:Ordinaria 2:Acumulativa 3:Parcial-Ord
     if (tipo_jornada == 2) {
       if (horas_ordinarias + horas_extras > 48) {
-        horas_extras_periodo = horas_ordinarias + horas_extras - 48;
-        horas_ordinarias_periodo = 48;
+        horas_extras_periodo += horas_ordinarias + horas_extras - 48;
+        horas_ordinarias_periodo += 48;
       } else {
         horas_ordinarias_periodo += horas_ordinarias + horas_extras;
         horas_extras_periodo += 0;
