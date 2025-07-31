@@ -1,6 +1,5 @@
 import { Button, Modal, Table, TextInput } from "flowbite-react"
 import { ChangeEvent, useEffect, useState } from "react"
-import { MdAdsClick } from "react-icons/md";
 import { Persona } from "@prisma/client";
 
 
@@ -105,7 +104,6 @@ function ModalPersonas(props: ModalPersonasProps) {
                     <Table.Head>
                         <Table.HeadCell>Cedula</Table.HeadCell>
                         <Table.HeadCell>Nombre</Table.HeadCell>
-                        <Table.HeadCell>Seleccionar</Table.HeadCell>
                     </Table.Head>
 
                     <Table.Body className="divide-y">
@@ -113,14 +111,11 @@ function ModalPersonas(props: ModalPersonasProps) {
                         {filter.map((value) => (
                             <Table.Row
                                 key={value.idpersona}
-                                className="bg-white dark:border-gray-700 dark:bg-gray-800"
-
+                                className="bg-white dark:border-gray-700 dark:bg-gray-800  cursor-pointer"
+                                onClick={() => resolveSelection(value)}
                             >
                                 <Table.Cell>{value.idpersona}</Table.Cell>
                                 <Table.Cell>{value.nombre_completo}</Table.Cell>
-                                <Table.Cell onClick={() => resolveSelection(value)} className="flex justify-center cursor-pointer">
-                                     <MdAdsClick /> 
-                                </Table.Cell>
                             </Table.Row>
                         ))}
 

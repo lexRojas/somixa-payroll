@@ -1,6 +1,5 @@
 import { Button, Modal, Table, TextInput } from "flowbite-react"
 import { ChangeEvent, useEffect, useState } from "react"
-import { MdAdsClick } from "react-icons/md";
 import { Vista_Empleados } from "@/modelos/modelos";
 
 type ModalPersonasProps = {
@@ -102,7 +101,6 @@ function ModalEmpleados(props: ModalPersonasProps) {
                     <Table.Head>
                         <Table.HeadCell>Código</Table.HeadCell>
                         <Table.HeadCell>Nombre</Table.HeadCell>
-                        <Table.HeadCell>Seleccionar</Table.HeadCell>
                     </Table.Head>
 
                     <Table.Body className="divide-y">
@@ -110,12 +108,11 @@ function ModalEmpleados(props: ModalPersonasProps) {
                         {filter.map((value) => (
                             <Table.Row
                                 key={value.codigo_empleado}
-                                className="bg-white dark:border-gray-700 dark:bg-gray-800"
-
+                                className="bg-white dark:border-gray-700 dark:bg-gray-800 cursor-pointer"
+                                onClick={() => resolveSelection(value)}
                             >
                                 <Table.Cell>{value.codigo_empleado}</Table.Cell>
                                 <Table.Cell>{value.nombre_completo}</Table.Cell>
-                                <Table.Cell onClick={() => resolveSelection(value)} className="flex justify-center cursor-pointer"> <MdAdsClick />  </Table.Cell>
                             </Table.Row>
                         ))}
 

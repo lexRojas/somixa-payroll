@@ -4,7 +4,6 @@ import { customThemeTableHead, customThemePagination } from "@/scripts/themes"
 import { getFormateDate } from "@/scripts/tools"
 import { TextInput, Select, Flowbite, Table, Pagination, Checkbox, Modal, Button } from "flowbite-react"
 import { ChangeEvent, useState, useEffect } from "react"
-import { MdAdsClick } from "react-icons/md"
 
 
 
@@ -137,11 +136,11 @@ export default function ModalBrowser<T extends Record<string, unknown>>(props: M
                                     {fields.map((field, idx) => (
                                         <Table.HeadCell className="text-center" key={idx}>{field.label}</Table.HeadCell>
                                     ))}
-                                    <Table.HeadCell>Acciones</Table.HeadCell>
                                 </Table.Head>
                                 <Table.Body className="divide-y">
                                     {currentData.map((value, index) => (
-                                        <Table.Row key={index} className="bg-white dark:border-gray-700 dark:bg-gray-800">
+                                        <Table.Row key={index} className="bg-white dark:border-gray-700 dark:bg-gray-800 cursor-pointer"
+                                            onClick={() => handleSelection(value)} >
                                             {fields.map((field, idx) => {
                                                 const cellValue = value[field.field] as Date | string | boolean | number;
                                                 const esFecha = isValidDate(cellValue)
@@ -174,9 +173,6 @@ export default function ModalBrowser<T extends Record<string, unknown>>(props: M
 
 
                                             )}
-                                            <Table.Cell className="flex justify-center">
-                                                <div onClick={() => handleSelection(value)} className="flex justify-center cursor-pointer"> <MdAdsClick />  </div>
-                                            </Table.Cell>
                                         </Table.Row>
                                     ))}
                                 </Table.Body>
