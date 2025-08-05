@@ -81,6 +81,8 @@ function AsistenciaEmpleadosTable(props: AsistenciaEmpleadosTableProps) {
 
     const { mes, año } = props
 
+    type DiaKey = `d${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31}`;
+
     const diasDelMes = Array.from({ length: 31 }, (_, i) => i + 1);
 
     const [data, setData] = useState<RegistroPago[]>([]);
@@ -147,7 +149,10 @@ function AsistenciaEmpleadosTable(props: AsistenciaEmpleadosTableProps) {
                                 const dw = obtenerDiaSemana(d, mes, año)
 
 
-                                return (<Table.HeadCell key={d} className={`p-1  ${dw == 0 ? 'text-red-800' : ''}`} >{d}</Table.HeadCell>)
+                                return (<Table.HeadCell key={d} className={`p-0 text-center ${dw == 0 ? ' bg-red-500 text-white' : ''}`} >
+                                    {d}
+
+                                </Table.HeadCell>)
                             })
                         }
                     </Table.Head>
@@ -159,40 +164,22 @@ function AsistenciaEmpleadosTable(props: AsistenciaEmpleadosTableProps) {
                                 <Table.Cell className="p-1">{emp.fecha_ingreso}</Table.Cell>
                                 <Table.Cell className="p-1">{emp.fecha_salida}</Table.Cell>
                                 <Table.Cell className="p-1">{emp.count_TRA}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d1}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d2}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d3}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d4}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d5}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d6}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d7}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d8}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d9}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d10}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d11}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d12}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d13}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d14}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d15}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d16}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d17}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d18}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d19}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d20}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d21}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d22}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d23}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d24}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d25}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d26}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d27}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d28}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d29}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d30}</Table.Cell>
-                                <Table.Cell className="p-1">{emp.d31}</Table.Cell>
+                                {/* Enumero los dias del mes del 1 ... 31  */}
+                                {diasDelMes.map((d) => {
+                                    const key = `d${d}` as DiaKey;     // <- nombre de propiedad dinámico
+                                    const value = emp[key];            // <- acceso dinámico
 
+                                    const bg =
+                                        value === 'TRA' ? 'bg-green-300' :
+                                            value === 'DES' ? 'bg-red-400' :
+                                                value == null ? '' : 'bg-yellow-200';
 
-
+                                    return (
+                                        <Table.Cell key={d} className={`p-1 ${bg}`}>
+                                            {value ?? ''}
+                                        </Table.Cell>
+                                    );
+                                })}
                             </Table.Row>
                         ))}
                     </Table.Body>
