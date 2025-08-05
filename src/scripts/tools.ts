@@ -128,9 +128,6 @@ export function convertDateToYYYYMMDD(fecha: Date): string {
   return fechaFormateada;
 }
 
-
-
-
 /**
  *
  * @param fecha String-> dd-mm-yyyy
@@ -197,6 +194,23 @@ export function calcularDiferenciaFechas(
   }
 
   return { years, months, days };
+}
+
+/**
+ * Retorna el dia de la semana
+ * @param dia
+ * @param mes
+ * @param año
+ * @returns
+ */
+export function obtenerDiaSemana(
+  dia: number,
+  mes: number,
+  año: number,
+): number {
+  // En JavaScript/TypeScript los meses van de 0 (enero) a 11 (diciembre)
+  const fecha = new Date(año, mes - 1, dia);
+  return fecha.getDay();
 }
 
 export function getLastMonthDay(mes: number, year: number): number {

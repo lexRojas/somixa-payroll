@@ -74,7 +74,10 @@ export function MenuBar() {
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/reportes/maestro">Maestro</a></li>
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/reportes/contrato">Contrato Trabajo</a></li>
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/reportes/carta35">Articulo 35</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/reportes/asistencias">Asistencia x mes</a></li>
+
                             </ul>
+
                         </div>
                     </MegaMenu.Dropdown>
 
