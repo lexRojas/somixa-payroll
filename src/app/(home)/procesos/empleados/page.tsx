@@ -49,7 +49,7 @@ export default function Form_Persona() {
     fecha_salida_esperada: convertDateToYYYYMMDD(new Date()),
     forma_de_pago: 1,
     salario: 0.0,
-    tipo_contrato: "O",
+    tipo_contrato: "I",
     banco_idbanco: 1,
     persona_idpersona: 0,
     poliza_numero_poliza: "",
@@ -57,7 +57,7 @@ export default function Form_Persona() {
     puesto_idpuesto: 1,
     terminacion_idterminacion: 0,
     unidad_pago: 1,
-    tipo_jornada: 1
+    tipo_jornada: 2
 
   }
 
