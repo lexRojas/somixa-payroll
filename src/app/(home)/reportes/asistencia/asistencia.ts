@@ -104,9 +104,8 @@ group by     rp.empleado_idempleado,
     e.fecha_ingreso,
     e.fecha_salida,
     tra.count_TRA
-   order by p.nombre_completo
-    
-`;
+   order by e.codigo_empleado
+    `;
 
     return { succesfull: true, data: query };
   } catch (error) {
