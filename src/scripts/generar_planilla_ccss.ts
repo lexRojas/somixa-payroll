@@ -205,7 +205,7 @@ export const procesarPlanilla = async (
         periodo_semanal_flag = registro_pago.periodopago_idperiodopago;
       }
 
-      // esta linea no se corre la primera vez porque no ha cambiado el periodo semanal 
+      // esta linea no se corre la primera vez porque no ha cambiado el periodo semanal
       if (periodo_semanal_flag != registro_pago.periodopago_idperiodopago) {
         // Ajusto Horas segun jornada 1:Ordinaria 2:Acumulativa 3:Parcial-Ord
         if (dias_periodo == 7) {
@@ -227,8 +227,7 @@ export const procesarPlanilla = async (
         } else {
           //semana parcial
 
-          
-          //obtengo el total de horas laboradas de esa semana parcial , para ver si hay que reconocerle horas extras. 
+          //obtengo el total de horas laboradas de esa semana parcial , para ver si hay que reconocerle horas extras.
           const data_horas: regitro_semanal_type[] = await prisma.$queryRaw`
           SELECT 
               rp.periodopago_idperiodopago, 
@@ -246,16 +245,16 @@ export const procesarPlanilla = async (
               AND rp.empleado_idempleado = ${empleado_idempleado}
           GROUP BY rp.periodopago_idperiodopago, rp.empleado_idempleado`;
 
-          if (data_horas) {
+          if (data_horas && data_horas.length > 0) {
             if (data_horas) {
-              if (tipo_jornada == 2) { //jornada acumulativa
-                
-                /**
-                 * En este proceso se calcula si hr ord + hr ext > 48, en ese caso 
-                 * como es jornada acumulativa, deben de reconocerse las 48horas y el resto
-                 * se suman como extras 
-                 */
+              if (tipo_jornada == 2) {
+                //jornada acumulativa
 
+                /**
+                 * En este proceso se calcula si hr ord + hr ext > 48, en ese caso
+                 * como es jornada acumulativa, deben de reconocerse las 48horas y el resto
+                 * se suman como extras
+                 */
 
                 if (data_horas[0].horas_ord + data_horas[0].horas_ext > 48) {
                   horas_ordinarias_periodo += horas_ordinarias;
