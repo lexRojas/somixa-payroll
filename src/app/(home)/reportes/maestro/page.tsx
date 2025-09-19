@@ -120,6 +120,7 @@ function MaestroEmpleadosTable() {
                     <Table.Head>
                         <Table.HeadCell>Código</Table.HeadCell>
                         <Table.HeadCell>Nombre</Table.HeadCell>
+                        <Table.HeadCell>Cedula</Table.HeadCell>
                         <Table.HeadCell>Puesto</Table.HeadCell>
                         <Table.HeadCell>Fecha Ingreso</Table.HeadCell>
                         <Table.HeadCell>Antigüedad</Table.HeadCell>
@@ -133,6 +134,7 @@ function MaestroEmpleadosTable() {
                             <Table.Row key={emp.idempleado}>
                                 <Table.Cell>{emp.codigo_empleado}</Table.Cell>
                                 <Table.Cell>{emp.nombre_completo}</Table.Cell>
+                                <Table.Cell>{emp.idpersona}</Table.Cell>
                                 <Table.Cell>{emp.puesto}</Table.Cell>
                                 <Table.Cell>{emp.fecha_ingreso}</Table.Cell>
                                 <Table.Cell>{calcularAntiguedad(emp.fecha_ingreso)}</Table.Cell>
