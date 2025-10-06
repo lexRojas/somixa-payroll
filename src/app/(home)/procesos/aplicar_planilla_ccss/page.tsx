@@ -13,6 +13,7 @@ import '@/app/(home)/procesos/planilla/planilla.css'
 import { customThemeTextInput } from "@/scripts/themes";
 import { procesarPlanilla } from "@/scripts/generar_planilla_ccss";
 import { serverAction_getReporteCCSS } from "@/controller/serverAction";
+import jsonToExcel from "@/app/lib/excel";
 
 
 //Cargo el tipo de letra del titulo 
@@ -281,6 +282,47 @@ export default function Form_Persona() {
     }
   }
 
+  const generarReporteXLS = async () => {
+
+
+    const periodoCCSS_year = yearPlanilla_ref.current!.value
+    const periodoCCSS_month = mesPlanilla_ref.current!.value
+
+
+    const periodo = `P${periodoCCSS_year}-${periodoCCSS_month.padStart(2, "0")}`
+
+
+    const datos = await serverAction_getReporteCCSS(periodo)
+
+    if (datos) {
+
+      jsonToExcel(datos, 'reporte.xlsx')
+
+
+    };
+
+
+
+    // const mblob = await response.blob()
+
+
+    // // Crear una URL temporal para el blob recibido
+    // const url = window.URL.createObjectURL(mblob);
+    // // Crear un elemento <a> para iniciar la descarga
+    // const a = document.createElement("a");
+    // a.href = url;
+    // a.download = "reporte.pdf"; // Nombre del archivo a descargar
+    // document.body.appendChild(a);
+    // a.click();
+    // // Limpiar: remover el elemento y liberar la URL creada
+    // a.remove();
+    // window.URL.revokeObjectURL(url);
+
+    // }
+  }
+
+
+
   //Diseño de pagina 
   return (
     <div className="flex flex-col  sm:m-auto bg-white bg-opacity-60 sm:w-full mx-2 rounded-md border-solid border-2 border-green-700 ">
@@ -472,6 +514,7 @@ export default function Form_Persona() {
       <div className="flex flex-row p-4 gap-3 justify-center">
         <Button onClick={() => navegate.push("/")}> Salir </Button>
         <Button onClick={generarReporte}> Generar Reporte </Button>
+        <Button onClick={generarReporteXLS}> Generar XLS </Button>
       </div>
     </div>
   );
