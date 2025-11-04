@@ -493,3 +493,59 @@ function obtenerPrimerYUltimoDia(
 
   return { primerDia, ultimoDia };
 }
+
+export const verPlanilla = async (
+  periodoCCSS_year: number,
+  periodoCCSS_month: number,
+): Promise<DataTable_type[]> => {
+  // Cargar informacion necesaria
+
+  const periodoCCSS = `P${periodoCCSS_year}-${periodoCCSS_month.toString().padStart(2, "0")}`;
+
+  const datos = await prisma.libroSalariosCCSS.findMany({
+    where: { periodopago_idperiodopago: periodoCCSS },
+    orderBy: { empleado_idempleado: "asc" },
+    include: {
+      empleado: {
+        include: {
+          persona: true,
+        },
+      },
+    },
+  });
+
+  if (!datos) return [];
+
+  const dataTable: DataTable_type[] = datos.map((value) => {
+    return {
+      empleado_idempleado: value.empleado_idempleado,
+      codigo_empleado: value.empleado.codigo_empleado,
+      periodopago_idperiodopago: value.periodopago_idperiodopago,
+      salario_hora: value.empleado.salario,
+      salario_mensual: value.empleado.salario,
+      nombre_completo: value.empleado.persona.nombre_completo,
+      horas_dobles: value.horas_dobles,
+      horas_extras: value.horas_extras,
+      horas_feriadosnobl: 0,
+      horas_feriadosobl: value.horas_feriadosobl,
+      horas_ordinarias: value.horas_ordinarias,
+      horas_triples: value.horas_triples,
+      monto_deducciones_ley: 0,
+      monto_deducciones_prestamos: 0,
+      monto_dobles: value.monto_dobles,
+      monto_extras: value.monto_extras,
+      monto_feriadosobl: value.monto_feriadosobl,
+      monto_ordinario: value.monto_ordinario,
+      monto_salario_bruto: value.monto_salario_bruto,
+      monto_salario_neto: value.monto_salario_neto,
+      monto_triple: value.monto_triple,
+      dias_TRA: value.dias_TRA,
+      dias_AUS: value.dias_AUS,
+      dias_DES: value.dias_DES,
+      dias_FER: value.dias_FER,
+      dias_VAC: value.dias_VAC,
+    };
+  });
+
+  return dataTable;
+};

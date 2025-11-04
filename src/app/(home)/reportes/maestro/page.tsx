@@ -34,6 +34,7 @@ type MaestroEmpleado = {
     unidad_pago: string;
     tipo_jornada: string;
     puesto: string;
+    correo_electronico: string;
 };
 
 function MaestroEmpleadosTable() {
@@ -122,6 +123,7 @@ function MaestroEmpleadosTable() {
                         <Table.HeadCell>Nombre</Table.HeadCell>
                         <Table.HeadCell>Cedula</Table.HeadCell>
                         <Table.HeadCell>Puesto</Table.HeadCell>
+                        <Table.HeadCell>Correo</Table.HeadCell>
                         <Table.HeadCell>Fecha Ingreso</Table.HeadCell>
                         <Table.HeadCell>Antigüedad</Table.HeadCell>
                         <Table.HeadCell>Salario</Table.HeadCell>
@@ -136,6 +138,7 @@ function MaestroEmpleadosTable() {
                                 <Table.Cell>{emp.nombre_completo}</Table.Cell>
                                 <Table.Cell>{emp.idpersona}</Table.Cell>
                                 <Table.Cell>{emp.puesto}</Table.Cell>
+                                <Table.Cell>{emp.correo_electronico}</Table.Cell>
                                 <Table.Cell>{emp.fecha_ingreso}</Table.Cell>
                                 <Table.Cell>{calcularAntiguedad(emp.fecha_ingreso)}</Table.Cell>
                                 <Table.Cell>{emp.salario.toLocaleString("es-CR", { style: "currency", currency: "CRC" })}</Table.Cell>

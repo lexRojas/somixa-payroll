@@ -5,13 +5,13 @@ import { Button, HR, Label, Spinner, Table, TextInput } from "flowbite-react";
 import { Roboto_Condensed } from "next/font/google";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 
 import '@/app/(home)/procesos/planilla/planilla.css'
 import { customThemeTextInput } from "@/scripts/themes";
-import { procesarPlanilla } from "@/scripts/generar_planilla_ccss";
+import { procesarPlanilla, verPlanilla } from "@/scripts/generar_planilla_ccss";
 import { serverAction_getReporteCCSS } from "@/controller/serverAction";
 import jsonToExcel from "@/app/lib/excel";
 
@@ -117,8 +117,13 @@ export default function Form_Persona() {
   const [totalDias_VAC, setTotalDias_VAC] = useState(0)
 
 
-  const yearPlanilla_ref = useRef<HTMLInputElement>(null)
-  const mesPlanilla_ref = useRef<HTMLInputElement>(null)
+
+  const [dataForm, setDataForm] = useState({
+    yearPlanilla: new Date().getFullYear(),
+    mesPlanilla: new Date().getMonth() + 1,
+  })
+
+
 
 
   //Defino mi manejador de cambios 
@@ -133,10 +138,45 @@ export default function Form_Persona() {
   // }
 
 
+  useEffect(() => {
+
+    setLoadingInfo(true)
+
+    const loadInfo = async () => {
+      const periodoCCSS_year = dataForm.yearPlanilla
+      const periodoCCSS_month = dataForm.mesPlanilla
+
+      const data = await verPlanilla(periodoCCSS_year, periodoCCSS_month)
+
+      console.log(data)
+
+      if (data.length > 0) {
+        cargarPlanilla(data)
+      } else {
+        cargarPlanilla(blankDataTable)
+      }
+      setLoadingInfo(false)
+    }
+
+    if (dataForm.yearPlanilla && dataForm.mesPlanilla) {
+      loadInfo()
+    } else {
+      setLoadingInfo(false)
+
+
+
+    }
+
+
+  }, [dataForm.yearPlanilla, dataForm.mesPlanilla])
+
+
+
   const inicioProcesoPlanilla = async () => {
 
-    const periodoCCSS_year = parseInt(yearPlanilla_ref.current!.value)
-    const periodoCCSS_month = parseInt(mesPlanilla_ref.current!.value)
+    const periodoCCSS_year = dataForm.yearPlanilla
+    const periodoCCSS_month = dataForm.mesPlanilla
+
 
     setLoadingInfo(true)
 
@@ -242,11 +282,13 @@ export default function Form_Persona() {
   const generarReporte = async () => {
 
 
-    const periodoCCSS_year = yearPlanilla_ref.current!.value
-    const periodoCCSS_month = mesPlanilla_ref.current!.value
+    const periodoCCSS_year = dataForm.yearPlanilla
+    const periodoCCSS_month = dataForm.mesPlanilla
 
 
-    const periodo = `P${periodoCCSS_year}-${periodoCCSS_month.padStart(2, "0")}`
+
+
+    const periodo = `P${periodoCCSS_year}-${periodoCCSS_month.toString().padStart(2, "0")}`
 
 
     const datos = await serverAction_getReporteCCSS(periodo)
@@ -285,11 +327,13 @@ export default function Form_Persona() {
   const generarReporteXLS = async () => {
 
 
-    const periodoCCSS_year = yearPlanilla_ref.current!.value
-    const periodoCCSS_month = mesPlanilla_ref.current!.value
+    const periodoCCSS_year = dataForm.yearPlanilla
+    const periodoCCSS_month = dataForm.mesPlanilla
 
 
-    const periodo = `P${periodoCCSS_year}-${periodoCCSS_month.padStart(2, "0")}`
+
+
+    const periodo = `P${periodoCCSS_year}-${periodoCCSS_month.toString().padStart(2, "0")}`
 
 
     const datos = await serverAction_getReporteCCSS(periodo)
@@ -336,20 +380,23 @@ export default function Form_Persona() {
           <Label className={`${roboto.className} p-2 text-lg md:text-xl text-center  text-blue-700 `}
             value="Año Planilla" />
           <TextInput theme={customThemeTextInput} className="w-1/5"
-            ref={yearPlanilla_ref}
             type="number"
             sizing="cus"
-            defaultValue={(new Date()).getFullYear()}
+            name="year_planilla"
+            value={dataForm.yearPlanilla}
+            onChange={(e) => setDataForm((prev) => ({ ...prev, yearPlanilla: Number(e.target.value) }))}
           />
 
           <Label className={`${roboto.className} p-2 text-lg md:text-xl text-center  text-blue-700 `}
             value="Mes Planilla" />
           <TextInput theme={customThemeTextInput} className="w-1/5"
-            ref={mesPlanilla_ref}
             name="mes_planilla"
             type="number"
             sizing="cus"
-            defaultValue={(new Date()).getMonth() + 1}
+            value={dataForm.mesPlanilla}
+            onChange={(e) => setDataForm((prev) => ({ ...prev, mesPlanilla: Number(e.target.value) }))}
+            min={1}
+            max={12}
           />
 
           <Button onClick={inicioProcesoPlanilla}> Generar Planilla </Button>
