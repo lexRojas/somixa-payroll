@@ -36,7 +36,7 @@ export default function Form_Persona() {
 
   //Defino como se ve mi formulario en blanco 
   const blankForm = {
-    idpersona: 0,
+    idpersona: '',
     apellido1: '',
     apellido2: '',
     condicion: '',
@@ -125,7 +125,7 @@ export default function Form_Persona() {
   const validarDatos = () => {
 
     const errors: ValidationErrors = {
-      idpersona: dataForm.idpersona == 0 ? 'El id no puede estar vacio' : undefined,
+      idpersona: dataForm.idpersona == '' ? 'El id no puede estar vacio' : undefined,
       nombre1: dataForm.nombre1 == "" ? 'El nombre no puede estar vacio' : undefined
     }
 
@@ -246,7 +246,7 @@ export default function Form_Persona() {
             </div>
             <TextInput
               onChange={handleChanges}
-              value={dataForm.idpersona === 0 ? "" : dataForm.idpersona}
+              value={dataForm.idpersona === '' ? "" : dataForm.idpersona}
               name="idpersona"
               type="number"
               placeholder="123456789"
@@ -261,7 +261,7 @@ export default function Form_Persona() {
           </div>
 
           <div className="flex self-end h-10">
-            <Button onClick={() => setOpenModal(true)}><Lupa size={20}/>  </Button>
+            <Button onClick={() => setOpenModal(true)}><Lupa size={20} />  </Button>
           </div>
         </div>
 

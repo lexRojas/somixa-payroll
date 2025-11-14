@@ -55,7 +55,7 @@ export const modificarPersona = async (
 };
 
 // Borrar datos
-export const borrarPersona = async (id: number): Promise<CRUD_Type> => {
+export const borrarPersona = async (id: string): Promise<CRUD_Type> => {
   try {
     const response = await fetch(`/api/persona/${id}`, {
       method: "DELETE",
