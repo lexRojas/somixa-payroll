@@ -4,7 +4,7 @@ import { Prisma } from "@prisma/client";
 
 export async function DELETE(
   request: Request,
-  { params }: { params: Promise<{ idpersona: number }> },
+  { params }: { params: Promise<{ idpersona: string }> },
 ): Promise<NextResponse> {
   try {
     const { idpersona } = await params;
@@ -14,7 +14,7 @@ export async function DELETE(
     }
     console.log(idpersona);
     const compras = await prisma.persona.delete({
-      where: { idpersona: Number(idpersona.toString()) },
+      where: { idpersona: idpersona },
     });
 
     return NextResponse.json(compras, { status: 200 });
@@ -27,7 +27,7 @@ export async function DELETE(
 // Manejar solicitudes PUT
 export async function PUT(
   request: Request,
-  { params }: { params: Promise<{ idpersona: number }> },
+  { params }: { params: Promise<{ idpersona: string }> },
 ): Promise<NextResponse> {
   try {
     const { idpersona } = await params;
@@ -41,7 +41,7 @@ export async function PUT(
 
     const body = await request.json();
 
-    if (isNaN(idpersona)) {
+    if (!idpersona) {
       return NextResponse.json(
         { error: "El parámetro 'idpersona' no es un número válido" },
         { status: 400 }, // Bad Request
@@ -50,7 +50,7 @@ export async function PUT(
 
     // Actualizar la persona
     const persona = await prisma.persona.update({
-      where: { idpersona: Number.parseInt(idpersona.toString()) },
+      where: { idpersona: idpersona },
       data: body, // Actualiza con los datos proporcionados en el cuerpo
     });
 
