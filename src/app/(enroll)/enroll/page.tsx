@@ -97,7 +97,7 @@ export default function Home() {
       // Construir el objeto para el backend (ajustar tipos si es necesario)
       const payload = {
         ...dataForm,
-        idpersona: Number(dataForm.idpersona),
+        idpersona: dataForm.idpersona,
         estado_civil_idestado_civil1: Number(dataForm.estado_civil_idestado_civil1),
         nacionalidad_id_nacionalidad: Number(dataForm.nacionalidad_id_nacionalidad),
         nombre_completo: `${dataForm.nombre1} ${dataForm.nombre2} ${dataForm.apellido1} ${dataForm.apellido2}`.trim(),
