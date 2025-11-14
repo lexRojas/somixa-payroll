@@ -45,7 +45,7 @@ export default function Form_Persona() {
     monto: 0,
     descripcion: '',
     idempleado: 0,
-    idpersona: 0,
+    idpersona: '',
     codigo_empleado: '',
     periodopago_idperiodopago: '',
     nombre_completo: ''

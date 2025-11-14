@@ -36,7 +36,7 @@ export async function serverAction_getMaestroEmpleadosAll(activo = 1) {
 
 // Crear o actualizar una persona según idpersona
 export async function upsertPersona(data: {
-  idpersona: number;
+  idpersona: string;
   apellido1: string;
   apellido2: string;
   condicion: string;
@@ -246,7 +246,7 @@ export type salarios_type = {
 
 export type tablaExtremos = {
   idempleado: number;
-  idpersona: number;
+  idpersona: string;
   nombre_completo: string;
   puesto: string;
   forma_de_pago: string;
@@ -279,7 +279,7 @@ export async function getLiquidacion(
 ): Promise<tablaExtremos> {
   const tablaExtremos: tablaExtremos = {
     idempleado: 0,
-    idpersona: 0,
+    idpersona: '',
     nombre_completo: "",
     puesto: "",
     forma_de_pago: "",

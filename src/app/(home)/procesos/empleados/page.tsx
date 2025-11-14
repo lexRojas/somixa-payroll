@@ -51,7 +51,7 @@ export default function Form_Persona() {
     salario: 0.0,
     tipo_contrato: "I",
     banco_idbanco: 1,
-    persona_idpersona: 0,
+    persona_idpersona: '',
     poliza_numero_poliza: "",
     proyecto_presupuesto: 0,
     puesto_idpuesto: 1,
@@ -76,7 +76,7 @@ export default function Form_Persona() {
   const [loadingInfo, setLoadingInfo] = useState(false)
 
   const [persona, setPersona] = useState({
-    idpersona: 0,
+    idpersona: '',
     nombre_completo: "",
   })
   const [proyecto, setProyecto] = useState<Proyecto[]>([])
@@ -156,7 +156,7 @@ export default function Form_Persona() {
 
     let hayErrores = false
     const errors: ValidationErrors = {
-      persona: persona.idpersona == 0 ? 'Id persona sin datos' : undefined,
+      persona: persona.idpersona == '' ? 'Id persona sin datos' : undefined,
       salario: dataForm.salario <= 0 ? 'Salario no puede ser cero' : undefined,
       cuenta_bancaria: dataForm.cuenta_bancaria.length == 0 ? 'La cuenta no puede quedar vacia' : undefined,
       fecha_ingreso: undefined,
@@ -172,7 +172,7 @@ export default function Form_Persona() {
       hayErrores = true
     }
 
-    if (persona.idpersona == 0) {
+    if (persona.idpersona == '') {
       notificador.showToastError('No se puede contratar, sin definir quien es la persona')
       hayErrores = true
     }
@@ -219,7 +219,7 @@ export default function Form_Persona() {
       notificador.showToastSucces('Empleado creado con exito! ')
 
       setPersona({
-        idpersona: 0,
+        idpersona: '',
         nombre_completo: "",
       })
 
@@ -284,7 +284,7 @@ export default function Form_Persona() {
                 </div>
                 <TextInput
 
-                  value={persona!.idpersona === 0 ? "" : persona!.idpersona}
+                  value={persona!.idpersona === '' ? "" : persona!.idpersona}
                   name="idpersona"
                   type="text"
                   disabled
