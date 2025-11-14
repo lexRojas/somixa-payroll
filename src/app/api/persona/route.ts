@@ -40,11 +40,9 @@ export async function POST(req: Request) {
       nacionalidad_id_nacionalidad,
     } = body;
 
-    const id = Number.parseInt(idpersona);
-
     const persona = await prisma.persona.create({
       data: {
-        idpersona: id,
+        idpersona,
         apellido1,
         apellido2,
         condicion,
