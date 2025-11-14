@@ -30,7 +30,6 @@ export default function Liquidacion() {
 
         const salarios: salarios_type[] = dataForm.salarios
 
-console.log(salarios)
 
 
         const datos = await getLiquidacion(
@@ -69,6 +68,7 @@ console.log(salarios)
         tipo_preaviso: 'Preaviso a pagar total',
         saldo_vacaciones: 0,
         salarios: [{
+            aplica: true,
             mes: 0,
             year: 0,
             last_day_work: 0,
@@ -76,6 +76,7 @@ console.log(salarios)
             aplica_aguinaldo: false
         },
         {
+            aplica: true,
             mes: 0,
             year: 0,
             last_day_work: 0,
@@ -83,6 +84,7 @@ console.log(salarios)
             aplica_aguinaldo: false
         },
         {
+            aplica: true,
             mes: 0,
             year: 0,
             last_day_work: 0,
@@ -90,6 +92,7 @@ console.log(salarios)
             aplica_aguinaldo: false
         },
         {
+            aplica: true,
             mes: 0,
             year: 0,
             last_day_work: 0,
@@ -97,6 +100,7 @@ console.log(salarios)
             aplica_aguinaldo: false
         },
         {
+            aplica: true,
             mes: 0,
             year: 0,
             last_day_work: 0,
@@ -104,6 +108,7 @@ console.log(salarios)
             aplica_aguinaldo: false
         },
         {
+            aplica: true,
             mes: 0,
             year: 0,
             last_day_work: 0,
@@ -118,11 +123,17 @@ console.log(salarios)
     const [dataForm, setDataForm] = useState(blankForm)
 
 
-    const handleToggleChanges = (index: number, value: boolean) => {
+    const handleToggleChanges = (index: number, value: boolean, name: string) => {
 
         const newSalarios = [...dataForm.salarios]
 
-        newSalarios[index].aplica_aguinaldo = value
+        console.log(name, value)
+
+        if (name == "aguinaldo") {
+            newSalarios[index].aplica_aguinaldo = value
+        } else {
+            newSalarios[index].aplica = value
+        }
 
         setDataForm(prevState => ({
             ...prevState,
@@ -131,6 +142,8 @@ console.log(salarios)
 
 
     }
+
+
 
 
     const handleChanges = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>, index: number) => {
@@ -179,7 +192,6 @@ console.log(salarios)
         newDataForm.nombre_completo = persona.nombre_completo
         newDataForm.fecha_ingreso = persona.fecha_ingreso
 
-
         getLastSalarios(persona.idempleado)
 
         setDataForm(newDataForm)
@@ -206,6 +218,7 @@ console.log(salarios)
                 if (data[index]!) {
 
                     newSalario = {
+                        aplica: true,
                         year: Number(data[index].año),
                         mes: Number(data[index].mes),
                         salario: Number(data[index].monto_salario_bruto),
@@ -214,6 +227,7 @@ console.log(salarios)
                     }
                 } else {
                     newSalario = {
+                        aplica: true,
                         year: 0,
                         mes: 0,
                         salario: 0,
@@ -340,6 +354,15 @@ console.log(salarios)
                 <div className="flex flex-col gap-2">
 
                     <div className=" flex flex-col gap-2 border-b pb-2 md:flex-row md:border-b-0  md:pb-0" >
+                        <div>
+                            <input
+                                type="checkbox"
+                                name="aplica"
+                                id=""
+                                onChange={(e) => handleToggleChanges(0, e.target.value === "true", "aplica")}
+                                checked={dataForm.salarios[0].aplica}
+                            />
+                        </div>
                         <div className="flex flex-1 flex-row gap-2 items-center">
                             <TextInput
                                 placeholder="Salario 1"
@@ -351,7 +374,7 @@ console.log(salarios)
                             <ToggleSwitch
                                 label="Aplica Aguinaldo"
                                 checked={dataForm.salarios[0].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(0, value)}
+                                onChange={(value) => handleToggleChanges(0, value, "aguinaldo")}
                             />
                         </div>
 
@@ -395,7 +418,7 @@ console.log(salarios)
 
                             <ToggleSwitch label="Aplica Aguinaldo"
                                 checked={dataForm.salarios[1].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(1, value)}
+                                onChange={(value) => handleToggleChanges(1, value, "aguinaldo")}
                             />
                         </div>
 
@@ -439,7 +462,7 @@ console.log(salarios)
 
                             <ToggleSwitch label="Aplica Aguinaldo"
                                 checked={dataForm.salarios[2].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(2, value)}
+                                onChange={(value) => handleToggleChanges(2, value, "aguinaldo")}
                             />
                         </div>
 
@@ -485,7 +508,7 @@ console.log(salarios)
 
                             <ToggleSwitch label="Aplica Aguinaldo"
                                 checked={dataForm.salarios[3].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(3, value)}
+                                onChange={(value) => handleToggleChanges(3, value, "aguinaldo")}
                             />
                         </div>
 
@@ -529,7 +552,7 @@ console.log(salarios)
 
                             <ToggleSwitch label="Aplica Aguinaldo"
                                 checked={dataForm.salarios[4].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(4, value)}
+                                onChange={(value) => handleToggleChanges(4, value, "aguinaldo")}
                             />
                         </div>
 
@@ -575,7 +598,7 @@ console.log(salarios)
 
                             <ToggleSwitch label="Aplica Aguinaldo"
                                 checked={dataForm.salarios[5].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(5, value)}
+                                onChange={(value) => handleToggleChanges(5, value, "aguinaldo")}
                             />
                         </div>
 

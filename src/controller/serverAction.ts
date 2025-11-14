@@ -237,6 +237,7 @@ export async function serverAction_getEmpleadosArt35() {
 }
 
 export type salarios_type = {
+  aplica: boolean;
   mes: number;
   year: number;
   last_day_work: number; //es el ultimo dia laborado de cada mes, en meses completos corresponde al ultimo dia del mes.
@@ -279,7 +280,7 @@ export async function getLiquidacion(
 ): Promise<tablaExtremos> {
   const tablaExtremos: tablaExtremos = {
     idempleado: 0,
-    idpersona: '',
+    idpersona: "",
     nombre_completo: "",
     puesto: "",
     forma_de_pago: "",
@@ -442,15 +443,20 @@ export async function serverAction_getLastSalaries(employee_id: number) {
         },
       });
 
-      // const forma_de_pago = await prisma.empleado.findUnique({
-      //   where: { idempleado: employee_id },
-      //   select: { forma_de_pago: true },
-      // });
+      const empleado = await prisma.empleado.findUnique({
+        where: { idempleado: employee_id },
+        select: {
+          fecha_ingreso: true,
+          forma_de_pago: true,
+        },
+      });
 
       const dias_trabajados = await prisma.registoPagos.findMany({
         where: {
           empleado_idempleado: employee_id,
-          idsiglaasistencia: "TRA", // ya filtramos solo TRA desde la BD
+          fecha: {
+            gte: empleado?.fecha_ingreso,
+          },
         },
         orderBy: { fecha: "asc" },
       });
@@ -472,7 +478,13 @@ export async function serverAction_getLastSalaries(employee_id: number) {
             dias_laborados: 0,
           };
         }
-        resumenPorMes[key].dias_laborados += 1;
+        if (empleado?.forma_de_pago == 1) {
+          if (item.idsiglaasistencia == "TRA") {
+            resumenPorMes[key].dias_laborados += 1;
+          }
+        } else {
+          resumenPorMes[key].dias_laborados += 1;
+        }
       });
 
       console.log(resumenPorMes);
