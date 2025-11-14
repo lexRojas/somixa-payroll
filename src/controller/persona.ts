@@ -17,10 +17,13 @@ export const guardarPersona = async (persona: Persona): Promise<CRUD_Type> => {
       if (response.status == 409) {
         return CRUD_Type.DUPLICATE;
       } else {
+        console.log(response.status);
         return CRUD_Type.ERROR;
       }
     }
-  } catch {
+  } catch (error) {
+    console.log(error);
+
     return CRUD_Type.ERROR;
   }
 };

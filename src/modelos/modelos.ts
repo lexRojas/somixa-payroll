@@ -38,7 +38,7 @@ export interface Empleado_interface {
 }
 
 export interface Vista_Empleados {
-  idpersona: number;
+  idpersona: string;
   idempleado: number;
   codigo_empleado: string;
   nombre_completo: string;
@@ -121,7 +121,7 @@ export interface registro_pagos_interfase {
 }
 
 export type vista_deducciones_particulares_type = {
-  idpersona: number;
+  idpersona: string;
   idempleado: number;
   codigo_empleado: string;
   nombre_completo: string;
@@ -132,7 +132,7 @@ export type vista_deducciones_particulares_type = {
 };
 
 export interface Persona_interface {
-  idpersona: number;
+  idpersona: string;
   apellido1: string;
   apellido2: string;
   condicion: string;

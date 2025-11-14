@@ -167,7 +167,7 @@ model DatosEmpresa {
 }
 
 model Persona {
-  idpersona                    Int          @id
+  idpersona                    String          @id
   apellido1                    String
   apellido2                    String
   condicion                    String
@@ -206,7 +206,7 @@ model Empleado {
   salario                   Float
   tipo_contrato             String
   banco_idbanco             Int
-  persona_idpersona         Int
+  persona_idpersona         String
   poliza_numero_poliza      String
   proyecto_presupuesto      Int
   puesto_idpuesto           Int

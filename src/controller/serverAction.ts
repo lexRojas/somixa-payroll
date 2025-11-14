@@ -414,25 +414,90 @@ export async function getLiquidacion(
 export type getLastSalaries_type = {
   año: number;
   mes: number;
-  periodopago_idperiodopago: number;
+  dias_laborados: number;
+  periodopago_idperiodopago: string;
   monto_salario_bruto: number;
+};
+
+export type diasLaborados_type = {
+  año: number;
+  mes: number;
+  dias_laborados: number;
 };
 
 export async function serverAction_getLastSalaries(employee_id: number) {
   try {
     try {
-      const data: getLastSalaries_type[] = await prisma.$queryRaw`select 
-              cast(MID(lsc.periodopago_idperiodopago,2,4) as signed) as año,
-              cast(MID(lsc.periodopago_idperiodopago,7,2) as signed) as mes,
-              lsc.periodopago_idperiodopago,
-              lsc.monto_salario_bruto
-            from LibroSalariosCCSS lsc  
-            inner join Empleado e on lsc.empleado_idempleado = e.idempleado
-            inner join Persona p on e.persona_idpersona = p.idpersona
-            where e.idempleado = ${employee_id}
-            order by lsc.periodopago_idperiodopago desc;`;
+      const newData = await prisma.libroSalariosCCSS.findMany({
+        include: {
+          empleado: {
+            include: {
+              persona: true,
+            },
+          },
+        },
+        orderBy: { periodopago_idperiodopago: "desc" },
+        where: {
+          empleado_idempleado: employee_id,
+        },
+      });
 
-      return data;
+      const forma_de_pago = await prisma.empleado.findUnique({
+        where: { idempleado: employee_id },
+        select: { forma_de_pago: true },
+      });
+
+      const dias_trabajados = await prisma.registoPagos.findMany({
+        where: {
+          empleado_idempleado: employee_id,
+          idsiglaasistencia: "TRA", // ya filtramos solo TRA desde la BD
+        },
+        orderBy: { fecha: "asc" },
+      });
+
+      const resumenPorMes: Record<string, diasLaborados_type> = {};
+
+      dias_trabajados.forEach((item) => {
+        // Si fecha es tipo "2024-11-13", esta opción evita problemas de zona horaria:
+        const [yearStr, monthStr] = item.fecha.split("-"); // "YYYY-MM-DD"
+        const year = Number(yearStr);
+        const month = Number(monthStr);
+
+        const key = `${year}-${month.toString().padStart(2, "0")}`;
+
+        if (!resumenPorMes[key]) {
+          resumenPorMes[key] = {
+            año: year,
+            mes: month,
+            dias_laborados: 0,
+          };
+        }
+        resumenPorMes[key].dias_laborados += 1;
+      });
+
+      console.log(resumenPorMes);
+
+      if (newData) {
+        const result: getLastSalaries_type[] = newData.map((item) => {
+          return {
+            año: parseInt(item.periodopago_idperiodopago.slice(1, 5)),
+            mes: parseInt(item.periodopago_idperiodopago.slice(6, 8)),
+            dias_laborados:
+              resumenPorMes[
+                `${item.periodopago_idperiodopago.slice(1, 5)}-${item.periodopago_idperiodopago.slice(
+                  6,
+                  8,
+                )}`
+              ]?.dias_laborados || 0,
+            periodopago_idperiodopago: item.periodopago_idperiodopago,
+            monto_salario_bruto: item.monto_salario_bruto,
+          };
+        });
+
+        return result;
+      } else {
+        return [];
+      }
     } catch {
       return [];
     }

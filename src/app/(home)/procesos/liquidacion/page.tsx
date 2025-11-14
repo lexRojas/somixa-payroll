@@ -209,7 +209,7 @@ console.log(salarios)
                         year: Number(data[index].año),
                         mes: Number(data[index].mes),
                         salario: Number(data[index].monto_salario_bruto),
-                        last_day_work: 30,
+                        last_day_work: data[index].dias_laborados,
                         aplica_aguinaldo: false
                     }
                 } else {
