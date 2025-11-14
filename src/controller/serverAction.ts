@@ -442,10 +442,10 @@ export async function serverAction_getLastSalaries(employee_id: number) {
         },
       });
 
-      const forma_de_pago = await prisma.empleado.findUnique({
-        where: { idempleado: employee_id },
-        select: { forma_de_pago: true },
-      });
+      // const forma_de_pago = await prisma.empleado.findUnique({
+      //   where: { idempleado: employee_id },
+      //   select: { forma_de_pago: true },
+      // });
 
       const dias_trabajados = await prisma.registoPagos.findMany({
         where: {
