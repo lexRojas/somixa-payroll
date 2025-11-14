@@ -195,7 +195,7 @@ export async function serverAction_getVistaEmpleados() {
 }
 
 export type getEmpleadosArt35_interfase = {
-  idpersona: number;
+  idpersona: string;
   idempleado: number;
   codigo_empleado: string;
   nombre_completo: string;

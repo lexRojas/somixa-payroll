@@ -43,7 +43,7 @@ type datosReporteType =
     }
 
 export type Vista_Empleados = {
-    idpersona: number;
+    idpersona: string;
     idempleado: number;
     codigo_empleado: string;
     nombre_completo: string;
