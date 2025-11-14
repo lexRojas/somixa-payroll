@@ -125,7 +125,7 @@ export default function Form_Persona() {
 
 
   const datosPersonalesBlank = {
-    idpersona: 0,
+    idpersona: '',
     idempleado: 0,
     codigo_empleado: "",
     nombre_completo: "",

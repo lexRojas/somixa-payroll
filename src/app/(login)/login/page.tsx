@@ -9,13 +9,13 @@ import { useRouter } from "next/navigation";
 import { MdOutlineNoEncryptionGmailerrorred as Denegado } from "react-icons/md";
 import { verificarAcceso } from "@/app/lib/data";
 
+
+// 1. Loader de fuente: llamado una vez, al nivel del módulo
 const roboto = Roboto_Condensed({
-  style: 'normal',
-  subsets: ['latin'],
-  weight: '500'
-
-})
-
+  weight: "500",
+  style: "normal",
+  subsets: ["latin"],
+});
 
 
 export default function Home() {
