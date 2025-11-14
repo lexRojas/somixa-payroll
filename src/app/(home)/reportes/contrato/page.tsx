@@ -33,7 +33,7 @@ type datosReporteType =
         forma_de_pago: number
         forma_pago: string
         idempleado: number
-        idpersona: number
+        idpersona: string
         nombre_completo: string
         puesto: string
         salario: number
