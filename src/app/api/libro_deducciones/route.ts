@@ -1,3 +1,5 @@
+"use server";
+
 import { NextResponse } from "next/server";
 import prisma from "../../lib/prisma"; // Ajusta la ruta a tu archivo `prisma.ts`
 import { LibroDeducciones, Prisma } from "@prisma/client";

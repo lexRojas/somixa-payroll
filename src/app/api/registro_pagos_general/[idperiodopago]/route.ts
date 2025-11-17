@@ -1,3 +1,5 @@
+"use server";
+
 import prisma from "@/app/lib/prisma";
 import { registro_pagos_general } from "@prisma/client/sql";
 import { NextRequest, NextResponse } from "next/server";

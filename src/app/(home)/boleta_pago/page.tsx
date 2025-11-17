@@ -1,4 +1,4 @@
-
+'use server'
 
 import prisma from "@/app/lib/prisma";
 import BoletaPago_static_quincenal from "@/components/BoletaPago_static_quincenal";

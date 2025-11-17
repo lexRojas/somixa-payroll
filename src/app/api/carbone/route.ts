@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+"use server";
+
 import { NextResponse } from "next/server";
 
 const CARBONE_API_KEY = process.env.CARBONE_API_KEY;
@@ -12,10 +14,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     console.log(body);
 
-    const {
-      REPORT_ID,
-      data
-    } = body;
+    const { REPORT_ID, data } = body;
 
     const RPTID = REPORT_ID;
 
@@ -28,7 +27,7 @@ export async function POST(req: Request) {
           "Content-Type": "application/json",
           Authorization: `Bearer ${CARBONE_API_KEY}`,
         },
-        body: JSON.stringify({ data: data, convertTo: "pdf" }),
+        body: JSON.stringify({ data, convertTo: "pdf" }),
       },
     );
 

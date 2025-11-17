@@ -1,3 +1,5 @@
+"use server";
+
 import { NextResponse } from "next/server";
 import prisma from "@/app/lib/prisma";
 import { vista_deducciones } from "@prisma/client/sql";

@@ -1,3 +1,5 @@
+"use server";
+
 import { NextResponse } from "next/server";
 import prisma from "@/app/lib/prisma";
 import { Prisma } from "@prisma/client";
@@ -20,18 +22,15 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const {  lugar, personafirmacartas, puestopersonafc, calidades } = body;
+    const { lugar, personafirmacartas, puestopersonafc, calidades } = body;
 
     // Validación básica
     if (!personafirmacartas) {
-      return NextResponse.json(
-        { error: "campo obligatorio" },
-        { status: 400 },
-      );
+      return NextResponse.json({ error: "campo obligatorio" }, { status: 400 });
     }
 
     const data = await prisma.datosEmpresa.create({
-      data: {  lugar, personafirmacartas, puestopersonafc,calidades },
+      data: { lugar, personafirmacartas, puestopersonafc, calidades },
     });
 
     return NextResponse.json(data, { status: 201 });

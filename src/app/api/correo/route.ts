@@ -1,3 +1,4 @@
+"use server";
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import "dotenv/config";

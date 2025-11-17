@@ -1,4 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+
+"use server";
+
 import { NextResponse } from "next/server";
 
 const CARBONE_API_KEY = process.env.CARBONE_API_KEY_TEST;

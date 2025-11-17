@@ -1,3 +1,5 @@
+"use server";
+
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "../../lib/prisma"; // Ajusta la ruta a tu archivo `prisma.ts`
 import { PeriodoPago, Prisma } from "@prisma/client";

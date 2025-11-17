@@ -16,10 +16,12 @@ const roboto = Roboto_Condensed({
     weight: '500'
 })
 
-import { getLastSalaries_type, getLiquidacion, salarios_type, serverAction_getLastSalaries } from "@/controller/serverAction"
+import { getEmpleado, getLastSalaries_type, salarios_type, serverAction_getLastSalaries, serverAction_getLiquidacion } from "@/controller/serverAction"
 import FieldSearch from "@/components/FieldSearch";
 import ModalEmpleados from "@/components/ModalEmpleados";
 import { Vista_Empleados } from "@/modelos/modelos";
+
+
 
 
 export default function Liquidacion() {
@@ -28,22 +30,56 @@ export default function Liquidacion() {
 
         setLoadingInfo(true)
 
-        const salarios: salarios_type[] = dataForm.salarios
+        const extremosLaborales = await serverAction_getLiquidacion(dataForm)
+        const empleado = await getEmpleado(dataForm.idempleado)
 
 
 
-        const datos = await getLiquidacion(
-            dataForm.idempleado,
-            dataForm.fecha_salida,
-            dataForm.saldo_vacaciones,
-            salarios,
-            dataForm.motivo_salida
-        )
 
-        console.log(datos)
+        const datosSalida = {
+            REPORT_ID: "55ad277a9ab2eede43617bcfb038391045afc1ba01e0b37a4bdf06b90d33f3db",
+            data: {
+                cedula: dataForm.cedula,
+                nombre: dataForm.nombre_completo,
+                puesto: dataForm.puesto,
+                salario: empleado?.salario,
+                forma_de_pago: empleado?.forma_de_pago == 1 ? ' x Hora' : ' x Mes',
+                idempleado: dataForm.idempleado,
+                fecha_ingreso: dataForm.fecha_ingreso,
+                fecha_salida: dataForm.fecha_salida,
+                motivo_salida: dataForm.motivo_salida,
+                tipo_preaviso: dataForm.tipo_preaviso,
+                saldo_vacaciones: dataForm.saldo_vacaciones,
+                salarios: dataForm.salarios.filter(salario => salario.aplica),
+                ...extremosLaborales
+            }
+        }
+
+
+        const response = await fetch(`/api/carbone`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(datosSalida),
+        });
 
 
 
+        const mblob = await response.blob()
+
+
+        // Crear una URL temporal para el blob recibido
+        const url = window.URL.createObjectURL(mblob);
+        // Crear un elemento <a> para iniciar la descarga
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "reporte.pdf"; // Nombre del archivo a descargar
+        document.body.appendChild(a);
+        a.click();
+        // Limpiar: remover el elemento y liberar la URL creada
+        a.remove();
+        window.URL.revokeObjectURL(url);
 
         setLoadingInfo(false)
         notificador.showToastSucces("Proceso finalizado con exito!!")
@@ -61,11 +97,13 @@ export default function Liquidacion() {
     //Defino campos para validacion y mensajes de error
     const blankForm = {
         idempleado: 0, //ID
+        cedula: '',
         nombre_completo: '',
+        puesto: '',
         fecha_ingreso: '',
         fecha_salida: '',
-        motivo_salida: 'Con Responsabilidad Patronal',
-        tipo_preaviso: 'Preaviso a pagar total',
+        motivo_salida: '1',
+        tipo_preaviso: '1',
         saldo_vacaciones: 0,
         salarios: [{
             aplica: true,
@@ -123,17 +161,13 @@ export default function Liquidacion() {
     const [dataForm, setDataForm] = useState(blankForm)
 
 
-    const handleToggleChanges = (index: number, value: boolean, name: string) => {
+    const handleToggleChanges = (index: number, value: boolean) => {
 
         const newSalarios = [...dataForm.salarios]
 
-        console.log(name, value)
 
-        if (name == "aguinaldo") {
-            newSalarios[index].aplica_aguinaldo = value
-        } else {
-            newSalarios[index].aplica = value
-        }
+
+        newSalarios[index].aplica_aguinaldo = value
 
         setDataForm(prevState => ({
             ...prevState,
@@ -143,6 +177,19 @@ export default function Liquidacion() {
 
     }
 
+
+    const handleAplicaChanges = (e: ChangeEvent<HTMLInputElement>, index: number) => {
+        const newSalarios = [...dataForm.salarios]
+        newSalarios[index].aplica = e.target.checked
+
+        setDataForm(prevState => ({
+            ...prevState,
+            salarios: newSalarios
+        }))
+
+
+
+    }
 
 
 
@@ -191,6 +238,9 @@ export default function Liquidacion() {
         newDataForm.idempleado = persona.idempleado
         newDataForm.nombre_completo = persona.nombre_completo
         newDataForm.fecha_ingreso = persona.fecha_ingreso
+        newDataForm.cedula = persona.idpersona
+        newDataForm.puesto = persona.descripcion
+
 
         getLastSalarios(persona.idempleado)
 
@@ -314,11 +364,11 @@ export default function Liquidacion() {
                         value={dataForm.motivo_salida}
                         name="motivo_salida"
                     >
-                        <option> Con Responsabilidad Patronal </option>
-                        <option> SIN Responsabilidad Patronal </option>
-                        <option> Mutuo Acuerdo </option>
-                        <option> Renuncia Voluntaria</option>
-                        <option> Jubilación</option>
+                        <option value="1"> Con Responsabilidad Patronal </option>
+                        <option value="2"> SIN Responsabilidad Patronal </option>
+                        <option value="3"> Mutuo Acuerdo </option>
+                        <option value="4"> Renuncia Voluntaria</option>
+                        <option value="5"> Jubilación</option>
                     </Select>
                 </div>
                 <div className="flex flex-row flex-wrap gap-2">
@@ -329,8 +379,8 @@ export default function Liquidacion() {
                             value={dataForm.tipo_preaviso}
                             name="tipo_preaviso"
                         >
-                            <option> Preaviso a pagar total </option>
-                            <option> Preaviso trabajado </option>
+                            <option value="1"> Preaviso a pagar total </option>
+                            <option value="2"> Preaviso trabajado </option>
                         </Select>
                     </div>
 
@@ -338,7 +388,7 @@ export default function Liquidacion() {
                         <p>Saldo Vacaciones</p>
                         <TextInput
                             onChange={(e) => handleChanges(e, -1)}
-                            value={dataForm.saldo_vacaciones}
+                            value={dataForm.saldo_vacaciones == 0 ? '' : dataForm.saldo_vacaciones.toString()}
                             name="saldo_vacaciones"
                             type="number"
                         />
@@ -359,7 +409,7 @@ export default function Liquidacion() {
                                 type="checkbox"
                                 name="aplica"
                                 id=""
-                                onChange={(e) => handleToggleChanges(0, e.target.value === "true", "aplica")}
+                                onChange={(e) => handleAplicaChanges(e, 0)}
                                 checked={dataForm.salarios[0].aplica}
                             />
                         </div>
@@ -374,7 +424,7 @@ export default function Liquidacion() {
                             <ToggleSwitch
                                 label="Aplica Aguinaldo"
                                 checked={dataForm.salarios[0].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(0, value, "aguinaldo")}
+                                onChange={(value) => handleToggleChanges(0, value)}
                             />
                         </div>
 
@@ -407,6 +457,15 @@ export default function Liquidacion() {
                     </div>
 
                     <div className=" flex flex-col gap-2 border-b pb-2 md:flex-row md:border-b-0  md:pb-0" >
+                        <div>
+                            <input
+                                type="checkbox"
+                                name="aplica"
+                                id=""
+                                onChange={(e) => handleAplicaChanges(e, 1)}
+                                checked={dataForm.salarios[1].aplica}
+                            />
+                        </div>
                         <div className="flex flex-1 flex-row gap-2 items-center">
                             <TextInput
                                 placeholder="Salario 2"
@@ -418,7 +477,7 @@ export default function Liquidacion() {
 
                             <ToggleSwitch label="Aplica Aguinaldo"
                                 checked={dataForm.salarios[1].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(1, value, "aguinaldo")}
+                                onChange={(value) => handleToggleChanges(1, value)}
                             />
                         </div>
 
@@ -451,6 +510,15 @@ export default function Liquidacion() {
                     </div>
 
                     <div className=" flex flex-col gap-2 border-b pb-2 md:flex-row md:border-b-0  md:pb-0" >
+                        <div>
+                            <input
+                                type="checkbox"
+                                name="aplica"
+                                id=""
+                                onChange={(e) => handleAplicaChanges(e, 2)}
+                                checked={dataForm.salarios[2].aplica}
+                            />
+                        </div>
                         <div className="flex flex-1 flex-row gap-2 items-center">
                             <TextInput
                                 placeholder="Salario 3"
@@ -462,7 +530,7 @@ export default function Liquidacion() {
 
                             <ToggleSwitch label="Aplica Aguinaldo"
                                 checked={dataForm.salarios[2].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(2, value, "aguinaldo")}
+                                onChange={(value) => handleToggleChanges(2, value)}
                             />
                         </div>
 
@@ -496,6 +564,15 @@ export default function Liquidacion() {
                     </div>
 
                     <div className=" flex flex-col gap-2 border-b pb-2 md:flex-row md:border-b-0  md:pb-0" >
+                        <div>
+                            <input
+                                type="checkbox"
+                                name="aplica"
+                                id=""
+                                onChange={(e) => handleAplicaChanges(e, 3)}
+                                checked={dataForm.salarios[3].aplica}
+                            />
+                        </div>
 
                         <div className="flex flex-1 flex-row gap-2 items-center">
                             <TextInput
@@ -508,7 +585,7 @@ export default function Liquidacion() {
 
                             <ToggleSwitch label="Aplica Aguinaldo"
                                 checked={dataForm.salarios[3].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(3, value, "aguinaldo")}
+                                onChange={(value) => handleToggleChanges(3, value)}
                             />
                         </div>
 
@@ -541,6 +618,15 @@ export default function Liquidacion() {
                     </div>
 
                     <div className=" flex flex-col gap-2 border-b pb-2 md:flex-row md:border-b-0  md:pb-0" >
+                        <div>
+                            <input
+                                type="checkbox"
+                                name="aplica"
+                                id=""
+                                onChange={(e) => handleAplicaChanges(e, 4)}
+                                checked={dataForm.salarios[4].aplica}
+                            />
+                        </div>
                         <div className="flex flex-1 flex-row gap-2 items-center">
                             <TextInput
                                 placeholder="Salario 5"
@@ -552,7 +638,7 @@ export default function Liquidacion() {
 
                             <ToggleSwitch label="Aplica Aguinaldo"
                                 checked={dataForm.salarios[4].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(4, value, "aguinaldo")}
+                                onChange={(value) => handleToggleChanges(4, value)}
                             />
                         </div>
 
@@ -586,6 +672,15 @@ export default function Liquidacion() {
                     </div>
 
                     <div className=" flex flex-col gap-2 border-b pb-2 md:flex-row md:border-b-0  md:pb-0" >
+                        <div>
+                            <input
+                                type="checkbox"
+                                name="aplica"
+                                id=""
+                                onChange={(e) => handleAplicaChanges(e, 5)}
+                                checked={dataForm.salarios[5].aplica}
+                            />
+                        </div>
 
                         <div className="flex flex-1 flex-row gap-2 items-center">
                             <TextInput
@@ -598,7 +693,7 @@ export default function Liquidacion() {
 
                             <ToggleSwitch label="Aplica Aguinaldo"
                                 checked={dataForm.salarios[5].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(5, value, "aguinaldo")}
+                                onChange={(value) => handleToggleChanges(5, value)}
                             />
                         </div>
 

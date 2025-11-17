@@ -349,3 +349,4 @@ model LibroSalariosCCSS {
 
   @@index([empleado_idempleado], map: "LibroSalariosCCSS_empleado_idempleado_fkey")
 }
+
