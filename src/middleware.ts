@@ -19,7 +19,11 @@ export async function middleware(req: NextRequest) {
   }
 
   // Rutas públicas
-  if (pathname === "/login" || pathname === "/enroll") {
+  if (
+    pathname === "/close" ||
+    pathname === "/login" ||
+    pathname === "/enroll"
+  ) {
     return NextResponse.next();
   }
 
@@ -38,11 +42,23 @@ export async function middleware(req: NextRequest) {
     return NextResponse.next();
   } catch (err) {
     console.error("JWT expiró", err);
-    return NextResponse.redirect(new URL("/login", req.url));
+
+    // Borrar el cookie "access_token"
+    const response = NextResponse.redirect(new URL("/close", req.url));
+    response.cookies.set("access_token", "", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      path: '/',
+      expires: new Date(0), // Establecer la expiración en el pasado
+    });
+
+    return response;
   }
 }
 
 export const config = {
   runtime: "nodejs",
-  matcher: ["/((?!api|_next|__nextjs|static|favicon.ico|login$|enroll$).*)"],
+  matcher: [
+    "/((?!api|_next|__nextjs|static|favicon.ico|login$|enroll$|close$).*)",
+  ],
 };

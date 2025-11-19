@@ -51,7 +51,9 @@ export default function Home() {
       setLoading(true)
 
       const response = await fetch(`/api/login/${dataForm.login}/${dataForm.password}`);
+
       const user = await response.json();
+      console.log(user)
       if (user) {
 
         console.log('user')
