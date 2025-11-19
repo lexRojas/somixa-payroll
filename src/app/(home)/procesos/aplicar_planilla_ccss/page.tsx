@@ -14,6 +14,7 @@ import { customThemeTextInput } from "@/scripts/themes";
 import { procesarPlanilla, verPlanilla } from "@/scripts/generar_planilla_ccss";
 import { serverAction_getReporteCCSS } from "@/controller/serverAction";
 import jsonToExcel from "@/app/lib/excel";
+import useInactivityLogout from "@/app/lib/hooks";
 
 
 //Cargo el tipo de letra del titulo 
@@ -60,6 +61,8 @@ type DataTable_type = {
 
 
 export default function Form_Persona() {
+
+  useInactivityLogout()
 
   //Monto el navegador para ir a diferentes rutas
   const navegate = useRouter()

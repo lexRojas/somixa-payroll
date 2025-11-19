@@ -20,6 +20,7 @@ import { getConsecutivo } from "@/controller/consecutivo";
 import { guardarEmpleado } from "@/controller/empleado";
 import ModalPersonasDisponibles from "@/components/ModalPersonasDisponibles";
 import { convertDateToYYYYMMDD, daysBeetwenDates } from "@/scripts/tools";
+import useInactivityLogout from "@/app/lib/hooks";
 
 
 //Cargo el tipo de letra del titulo 
@@ -31,6 +32,8 @@ const roboto = Roboto_Condensed({
 })
 
 export default function Form_Persona() {
+
+  useInactivityLogout()
 
   //Monto el navegador para ir a diferentes rutas
   const navegate = useRouter()

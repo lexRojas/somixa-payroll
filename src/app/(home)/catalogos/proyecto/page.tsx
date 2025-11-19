@@ -11,6 +11,7 @@ import { Proyecto } from "@prisma/client";
 import { borrarProyecto, guardarProyecto, loadProyecto, modificarProyecto } from "@/controller/proyecto";
 import TablasFiltros from "@/components/TablaFiltros";
 import { CRUD_Type } from "@/controller/tipos";
+import useInactivityLogout from "@/app/lib/hooks";
 
 
 const roboto = Roboto_Condensed({
@@ -21,6 +22,7 @@ const roboto = Roboto_Condensed({
 
 export default function Page() {
 
+    useInactivityLogout()
 
     //Monto el navegador para ir a diferentes rutas
     const navegate = useRouter()
@@ -69,7 +71,7 @@ export default function Page() {
                 ? e.target.checked
                 : value
         }))
-        
+
         if (value.length == 0) {
             setErrorForm(prevState => ({
                 ...prevState,

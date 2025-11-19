@@ -5,6 +5,7 @@ import { Table, Checkbox } from "flowbite-react";
 
 
 import { serverAction_getMaestroEmpleadosAll } from "@/controller/serverAction";
+import useInactivityLogout from "@/app/lib/hooks";
 
 export default function MaestroPage() {
     return (
@@ -38,6 +39,8 @@ type MaestroEmpleado = {
 };
 
 function MaestroEmpleadosTable() {
+
+    useInactivityLogout()
 
     const [data, setData] = useState<MaestroEmpleado[]>([]);
     const [loading, setLoading] = useState(true);

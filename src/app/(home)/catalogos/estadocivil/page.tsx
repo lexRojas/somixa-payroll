@@ -1,7 +1,7 @@
 'use client'
 
 import { ChangeEvent, useEffect, useState } from "react";
-import { TextInput, Spinner, HR, Button, Checkbox,  } from "flowbite-react";
+import { TextInput, Spinner, HR, Button, Checkbox, } from "flowbite-react";
 import { Roboto_Condensed } from "next/font/google";
 import { useRouter } from "next/navigation";
 import notify from "@/scripts/notify";
@@ -11,6 +11,7 @@ import { EstadoCivil, } from "@prisma/client";
 import TablasFiltros from "@/components/TablaFiltros";
 import { CRUD_Type } from "@/controller/tipos";
 import { borrarEstadoCivil, guardarEstadoCivil, loadEstadoCivil, modificarEstadoCivil } from "@/controller/estado_civil";
+import useInactivityLogout from "@/app/lib/hooks";
 
 
 const roboto = Roboto_Condensed({
@@ -21,7 +22,8 @@ const roboto = Roboto_Condensed({
 
 export default function Page() {
 
-
+    useInactivityLogout()
+    
     //Monto el navegador para ir a diferentes rutas
     const navegate = useRouter()
 

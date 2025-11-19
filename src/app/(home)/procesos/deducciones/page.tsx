@@ -19,6 +19,7 @@ import { IconEdit, IconDelete } from "@/components/icons/Icons";
 import { borrarDeduccionesParticulares, guardarDeduccionesParticulares, loadVistaDeduccionesParticulares, modificarDeduccionesParticulares } from "@/controller/deducciones_particulares";
 import { CRUD_Type } from "@/controller/tipos";
 import { convertDateToYYYYMMDD } from "@/scripts/tools";
+import useInactivityLogout from "@/app/lib/hooks";
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
@@ -31,6 +32,8 @@ const roboto = Roboto_Condensed({
 
 
 export default function Form_Persona() {
+
+  useInactivityLogout()
 
   //Monto el navegador para ir a diferentes rutas
   const navegate = useRouter()

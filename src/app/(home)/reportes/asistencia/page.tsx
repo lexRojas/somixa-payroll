@@ -6,8 +6,11 @@ import { Table, Checkbox, TextInput, HR } from "flowbite-react";
 
 import { getAsistencia, RegistroPago } from "./asistencia";
 import { obtenerDiaSemana } from "@/scripts/tools";
+import useInactivityLogout from "@/app/lib/hooks";
 
 export default function MaestroPage() {
+
+    useInactivityLogout()
 
     const [formData, setFormData] = useState({
         mes: new Date().getMonth(),

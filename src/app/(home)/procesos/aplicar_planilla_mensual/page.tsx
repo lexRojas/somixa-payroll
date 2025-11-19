@@ -26,6 +26,7 @@ import ModalBrowser from "@/components/ModalBrowser";
 import { loadVistaPeriodosQuincenales } from "@/controller/vista_periodos_quincenales";
 import { loadRegistroPagosGeneral } from "@/controller/registro_pagos";
 import { getFormateDate } from "@/scripts/tools";
+import useInactivityLogout from "@/app/lib/hooks";
 
 
 //Cargo el tipo de letra del titulo 
@@ -83,6 +84,8 @@ type regitro_semanal_type = {
   horas_feriado: number;
 }
 export default function Form_Persona() {
+  useInactivityLogout()
+
 
   //Monto el navegador para ir a diferentes rutas
   const navegate = useRouter()

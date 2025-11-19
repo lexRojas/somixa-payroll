@@ -21,6 +21,7 @@ import { registro_pagos_interfase, Vista_Empleados } from "@/modelos/modelos";
 import { guardarRegistroPagos, loadRegistroPagos } from "@/controller/registro_pagos";
 import { calcularDiferenciaEnHoras, convertDateFromString, convertDateToYYYYMMDD, formatDateDDMM } from "@/scripts/tools";
 import { serverAction_getTipoPagoFromCalendar } from "@/controller/serverAction";
+import useInactivityLogout from "@/app/lib/hooks";
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
@@ -43,6 +44,8 @@ const _diasHabiles = {
 }
 
 export default function Form_Persona() {
+
+  useInactivityLogout()
 
   //Monto el navegador para ir a diferentes rutas
   const navegate = useRouter()

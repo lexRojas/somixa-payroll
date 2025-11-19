@@ -1,5 +1,6 @@
 'use server'
 
+import useInactivityLogout from "@/app/lib/hooks";
 import prisma from "@/app/lib/prisma";
 import BoletaPago_static_quincenal from "@/components/BoletaPago_static_quincenal";
 
@@ -7,6 +8,7 @@ import BoletaPago_static_quincenal from "@/components/BoletaPago_static_quincena
 
 export default async function first() {
 
+    useInactivityLogout()
 
     const data = await prisma.libroSalarios.findFirst({
         where: {

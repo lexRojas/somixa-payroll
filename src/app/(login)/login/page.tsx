@@ -56,10 +56,8 @@ export default function Home() {
       console.log(user)
       if (user) {
 
-        console.log('user')
         verificarAcceso(dataForm.password, user.password).then((acceso) => {
 
-          console.log(acceso)
 
           if (acceso) {
             navegate.push("/")

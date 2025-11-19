@@ -25,6 +25,7 @@ import { borrarLibroSalarios_x_PeriodoPlanilla, guardarLibroSalarios, loadLibroS
 import { borrarLibroDeducciones_x_PeriodoPlanilla, guardarLibroDeducciones } from "@/controller/libro_deducciones";
 import { ModalBoletaPago } from "@/components/ModallBoletaPago";
 import { getFormateDate } from "@/scripts/tools";
+import useInactivityLogout from "@/app/lib/hooks";
 
 
 //Cargo el tipo de letra del titulo 
@@ -67,6 +68,7 @@ type DataTable_type = {
 
 
 export default function Form_Persona() {
+  useInactivityLogout()
 
   //Monto el navegador para ir a diferentes rutas
   const navegate = useRouter()

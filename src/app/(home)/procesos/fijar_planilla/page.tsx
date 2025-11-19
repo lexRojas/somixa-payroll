@@ -11,6 +11,7 @@ import { activarPeriodoPago, loadPeriodoPago, loadPeriodoPagoActivo } from "@/co
 import { CRUD_Type } from "@/controller/tipos";
 import notify from "@/scripts/notify";
 import { getFormateDate } from "@/scripts/tools";
+import useInactivityLogout from "@/app/lib/hooks";
 
 
 //Cargo el tipo de letra del titulo 
@@ -23,6 +24,8 @@ const roboto = Roboto_Condensed({
 
 
 export default function periodo() {
+
+    useInactivityLogout()
 
     const navegate = useRouter()
     const [loadingInfo, setLoadingInfo] = useState(false)

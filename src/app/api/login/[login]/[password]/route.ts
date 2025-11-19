@@ -50,7 +50,7 @@ export async function GET(
         const token = await new SignJWT({ usuario: login }) // Define el payload
           .setProtectedHeader({ alg: "HS256" }) // Especificamos el algoritmo
           .setIssuedAt() // Marca el tiempo de emisión
-          .setExpirationTime("10m") // El token expira en 10 minutos
+          .setExpirationTime("3h") // El token expira en 3 horas
           .sign(secret); // Firmamos el JWT con la clave secreta
 
         const cookieStore = await cookies();
@@ -61,7 +61,7 @@ export async function GET(
           httpOnly: true,
           secure: process.env.NODE_ENV == "production",
           sameSite: "strict",
-          maxAge: 1000 * 60 * 10, // 10 minutos,
+          maxAge: 1000 * 60 * 60 * 3, // 3 horas
         });
 
         return NextResponse.json(usuario, { status: 200 });

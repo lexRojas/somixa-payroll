@@ -1,5 +1,3 @@
-
-
 import type { Metadata } from "next";
 import "@/app/globals.css";
 
@@ -9,6 +7,8 @@ import "@/app/globals.css";
 import Footer from "@/components/Footer";
 import { MenuBar } from "@/components/menu";
 import InfoPeriodo from "@/components/InfoPeriodo";
+
+
 
 
 
@@ -23,6 +23,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+
   return (
     <html lang="es">
       <body className=" antialiased  min-h-screen flex flex-col"  >

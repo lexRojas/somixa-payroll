@@ -1,5 +1,6 @@
 'use client'
 
+import useInactivityLogout from "@/app/lib/hooks";
 import ModalBrowser from "@/components/ModalBrowser";
 import { loadDatosEmpresa } from "@/controller/datosempresa";
 import { getEmpleadosArt35_interfase, serverAction_getEmpleadosArt35 } from "@/controller/serverAction";
@@ -40,6 +41,7 @@ type datosReporteType =
 
 export default function art35() {
 
+    useInactivityLogout()
 
     const navegate = useRouter()
 

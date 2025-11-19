@@ -20,11 +20,15 @@ import { getEmpleado, getLastSalaries_type, salarios_type, serverAction_getLastS
 import FieldSearch from "@/components/FieldSearch";
 import ModalEmpleados from "@/components/ModalEmpleados";
 import { Vista_Empleados } from "@/modelos/modelos";
+import useInactivityLogout from "@/app/lib/hooks";
 
 
 
 
 export default function Liquidacion() {
+
+    useInactivityLogout()
+
 
     const calcularLiquidacion = async () => {
 

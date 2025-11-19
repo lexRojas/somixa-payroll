@@ -12,6 +12,7 @@ import TablasFiltros from "@/components/TablaFiltros";
 import { CRUD_Type } from "@/controller/tipos";
 import paises from "@/app/lib/paises";
 import { borrarNacionalidad, guardarNacionalidad, loadNacionalidad, modificarNacionalidad } from "@/controller/nacionalidad";
+import useInactivityLogout from "@/app/lib/hooks";
 
 
 const roboto = Roboto_Condensed({
@@ -22,7 +23,8 @@ const roboto = Roboto_Condensed({
 
 export default function Page() {
 
-
+    useInactivityLogout()
+    
     //Monto el navegador para ir a diferentes rutas
     const navegate = useRouter()
 

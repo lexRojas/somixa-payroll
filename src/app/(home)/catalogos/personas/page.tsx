@@ -16,6 +16,7 @@ import { loadNacionalidad } from "@/controller/nacionalidad";
 import { loadEstadoCivil } from "@/controller/estado_civil";
 import { borrarPersona, guardarPersona, modificarPersona } from "@/controller/persona";
 import { CRUD_Type } from "@/controller/tipos";
+import useInactivityLogout from "@/app/lib/hooks";
 
 
 //Cargo el tipo de letra del titulo 
@@ -27,6 +28,8 @@ const roboto = Roboto_Condensed({
 })
 
 export default function Form_Persona() {
+
+  useInactivityLogout()
 
   //Monto el navegador para ir a diferentes rutas
   const navegate = useRouter()

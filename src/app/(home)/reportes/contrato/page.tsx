@@ -1,5 +1,6 @@
 'use client'
 
+import useInactivityLogout from "@/app/lib/hooks";
 import ModalBrowser from "@/components/ModalBrowser";
 import { loadDatosEmpresa } from "@/controller/datosempresa";
 import { serverAction_getMaestroEmpleados, serverAction_getVistaEmpleados } from "@/controller/serverAction";
@@ -57,6 +58,8 @@ export type Vista_Empleados = {
 
 export default function home() {
 
+
+    useInactivityLogout()
 
     const navegate = useRouter()
 

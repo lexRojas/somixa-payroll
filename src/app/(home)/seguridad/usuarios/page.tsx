@@ -9,6 +9,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer } from 'react-toastify';
 import notify from "@/scripts/notify";
 import { Usuario } from "@/modelos/modelos";
+import useInactivityLogout from "@/app/lib/hooks";
 
 const roboto = Roboto_Condensed({
   style: 'normal',
@@ -21,6 +22,8 @@ const roboto = Roboto_Condensed({
 
 
 export default function Home() {
+
+  useInactivityLogout()
 
   const navegate = useRouter();
   const notificador = new notify()

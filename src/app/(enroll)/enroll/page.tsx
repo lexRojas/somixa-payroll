@@ -8,6 +8,7 @@ import { Roboto_Condensed } from "next/font/google";
 // import { verificarAcceso } from "../../lib/data";
 import logo from '@/../public/images/logo.webp'
 import Image from 'next/image'
+import useInactivityLogout from "@/app/lib/hooks";
 
 
 const roboto = Roboto_Condensed({
@@ -20,6 +21,8 @@ const roboto = Roboto_Condensed({
 
 
 export default function Home() {
+
+  useInactivityLogout();
 
 
   // const navegate = useRouter()
