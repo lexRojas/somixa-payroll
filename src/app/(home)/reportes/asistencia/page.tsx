@@ -14,7 +14,7 @@ export default function MaestroPage() {
 
     const [formData, setFormData] = useState({
         mes: new Date().getMonth(),
-        año: 2025
+        año: new Date().getFullYear()
     })
 
 
