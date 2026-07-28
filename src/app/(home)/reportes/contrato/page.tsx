@@ -206,12 +206,14 @@ export default function home() {
 
             if (datosReporte) {
 
-                const response = await fetch(`/api/reportes2`, {
+                const response = await fetch(`/api/contrato`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                     },
-                    body: JSON.stringify({ REPORT_ID: 'd16b26e0bfbf9a603bb353074b5b85bf4e096dd4eef518c95a0d73c0c6a61538', data: datosReporte }),
+                    body: JSON.stringify({ REPORT_ID: '5f8092cab467e062d5f31a6dc0b3f60d13ab8427fe86ffbfdc16a05a0dacf886', data: datosReporte }),
+
+
 
                 });
 
