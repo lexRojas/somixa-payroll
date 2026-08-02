@@ -3,5 +3,6 @@
   "editor.wordWrap": "on",
   "html.format.wrapAttributes": "force-aligned",
   "WillLuke.nextjs.addTypesOnSave": true,
-  "WillLuke.nextjs.hasPrompted": true
+  "WillLuke.nextjs.hasPrompted": true,
+  "prisma.pinToPrisma6": true
 }

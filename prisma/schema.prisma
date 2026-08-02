@@ -84,6 +84,7 @@ model Nacionalidad {
 
 model PeriodoPago {
   idperiodopago String  @id
+  periodomes    String @default("")
   abierto       Boolean
   fechafinal    String
   fechainicio   String

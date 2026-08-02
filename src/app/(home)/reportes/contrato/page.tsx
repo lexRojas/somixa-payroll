@@ -211,7 +211,7 @@ export default function home() {
                     headers: {
                         "Content-Type": "application/json",
                     },
-                    body: JSON.stringify({ REPORT_ID: '542139a1c852a5c597a060deb4c7aee3c9cbafb42ca10f0d48c7b2ebee550f90', data: datosReporte }),
+                    body: JSON.stringify({ REPORT_ID: '542139a1c852a5c597a060deb4c7aee3c9cbafb42ca10f0d48c7b2ebee550f90 ', data: datosReporte }),
 
 
 
