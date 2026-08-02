@@ -22,7 +22,6 @@ if (process.env.NODE_ENV !== "production") {
 }
 
 export type SalarioAnualEmpleado = {
-  idempleado: number;
   cedula: string;
   nombre_completo: string;
 
@@ -72,184 +71,194 @@ export async function getSalariosAnuales(
 
     const salarios = await prisma.$queryRaw<SalarioAnualEmpleado[]>(
       Prisma.sql`
-        SELECT
-          e.idempleado,
-          p.idpersona AS cedula,
-          p.nombre_completo,
+    SELECT
+      p.idpersona AS cedula,
+      p.nombre_completo,
 
-          COALESCE(
-            SUM(
-              CASE
-                WHEN lsc.periodopago_idperiodopago =
-                  CONCAT('P', ${año}, '-01')
-                THEN lsc.monto_salario_bruto
-                ELSE 0
-              END
-            ),
-            0
-          ) AS salario_mes_1,
+      COALESCE(
+        SUM(
+          CASE
+            WHEN lsc.periodopago_idperiodopago =
+              CONCAT('P', ${año}, '-01')
+            THEN lsc.monto_salario_bruto
+            ELSE 0
+          END
+        ),
+        0
+      ) AS salario_mes_1,
 
-          COALESCE(
-            SUM(
-              CASE
-                WHEN lsc.periodopago_idperiodopago =
-                  CONCAT('P', ${año}, '-02')
-                THEN lsc.monto_salario_bruto
-                ELSE 0
-              END
-            ),
-            0
-          ) AS salario_mes_2,
+      COALESCE(
+        SUM(
+          CASE
+            WHEN lsc.periodopago_idperiodopago =
+              CONCAT('P', ${año}, '-02')
+            THEN lsc.monto_salario_bruto
+            ELSE 0
+          END
+        ),
+        0
+      ) AS salario_mes_2,
 
-          COALESCE(
-            SUM(
-              CASE
-                WHEN lsc.periodopago_idperiodopago =
-                  CONCAT('P', ${año}, '-03')
-                THEN lsc.monto_salario_bruto
-                ELSE 0
-              END
-            ),
-            0
-          ) AS salario_mes_3,
+      COALESCE(
+        SUM(
+          CASE
+            WHEN lsc.periodopago_idperiodopago =
+              CONCAT('P', ${año}, '-03')
+            THEN lsc.monto_salario_bruto
+            ELSE 0
+          END
+        ),
+        0
+      ) AS salario_mes_3,
 
-          COALESCE(
-            SUM(
-              CASE
-                WHEN lsc.periodopago_idperiodopago =
-                  CONCAT('P', ${año}, '-04')
-                THEN lsc.monto_salario_bruto
-                ELSE 0
-              END
-            ),
-            0
-          ) AS salario_mes_4,
+      COALESCE(
+        SUM(
+          CASE
+            WHEN lsc.periodopago_idperiodopago =
+              CONCAT('P', ${año}, '-04')
+            THEN lsc.monto_salario_bruto
+            ELSE 0
+          END
+        ),
+        0
+      ) AS salario_mes_4,
 
-          COALESCE(
-            SUM(
-              CASE
-                WHEN lsc.periodopago_idperiodopago =
-                  CONCAT('P', ${año}, '-05')
-                THEN lsc.monto_salario_bruto
-                ELSE 0
-              END
-            ),
-            0
-          ) AS salario_mes_5,
+      COALESCE(
+        SUM(
+          CASE
+            WHEN lsc.periodopago_idperiodopago =
+              CONCAT('P', ${año}, '-05')
+            THEN lsc.monto_salario_bruto
+            ELSE 0
+          END
+        ),
+        0
+      ) AS salario_mes_5,
 
-          COALESCE(
-            SUM(
-              CASE
-                WHEN lsc.periodopago_idperiodopago =
-                  CONCAT('P', ${año}, '-06')
-                THEN lsc.monto_salario_bruto
-                ELSE 0
-              END
-            ),
-            0
-          ) AS salario_mes_6,
+      COALESCE(
+        SUM(
+          CASE
+            WHEN lsc.periodopago_idperiodopago =
+              CONCAT('P', ${año}, '-06')
+            THEN lsc.monto_salario_bruto
+            ELSE 0
+          END
+        ),
+        0
+      ) AS salario_mes_6,
 
-          COALESCE(
-            SUM(
-              CASE
-                WHEN lsc.periodopago_idperiodopago =
-                  CONCAT('P', ${año}, '-07')
-                THEN lsc.monto_salario_bruto
-                ELSE 0
-              END
-            ),
-            0
-          ) AS salario_mes_7,
+      COALESCE(
+        SUM(
+          CASE
+            WHEN lsc.periodopago_idperiodopago =
+              CONCAT('P', ${año}, '-07')
+            THEN lsc.monto_salario_bruto
+            ELSE 0
+          END
+        ),
+        0
+      ) AS salario_mes_7,
 
-          COALESCE(
-            SUM(
-              CASE
-                WHEN lsc.periodopago_idperiodopago =
-                  CONCAT('P', ${año}, '-08')
-                THEN lsc.monto_salario_bruto
-                ELSE 0
-              END
-            ),
-            0
-          ) AS salario_mes_8,
+      COALESCE(
+        SUM(
+          CASE
+            WHEN lsc.periodopago_idperiodopago =
+              CONCAT('P', ${año}, '-08')
+            THEN lsc.monto_salario_bruto
+            ELSE 0
+          END
+        ),
+        0
+      ) AS salario_mes_8,
 
-          COALESCE(
-            SUM(
-              CASE
-                WHEN lsc.periodopago_idperiodopago =
-                  CONCAT('P', ${año}, '-09')
-                THEN lsc.monto_salario_bruto
-                ELSE 0
-              END
-            ),
-            0
-          ) AS salario_mes_9,
+      COALESCE(
+        SUM(
+          CASE
+            WHEN lsc.periodopago_idperiodopago =
+              CONCAT('P', ${año}, '-09')
+            THEN lsc.monto_salario_bruto
+            ELSE 0
+          END
+        ),
+        0
+      ) AS salario_mes_9,
 
-          COALESCE(
-            SUM(
-              CASE
-                WHEN lsc.periodopago_idperiodopago =
-                  CONCAT('P', ${año}, '-10')
-                THEN lsc.monto_salario_bruto
-                ELSE 0
-              END
-            ),
-            0
-          ) AS salario_mes_10,
+      COALESCE(
+        SUM(
+          CASE
+            WHEN lsc.periodopago_idperiodopago =
+              CONCAT('P', ${año}, '-10')
+            THEN lsc.monto_salario_bruto
+            ELSE 0
+          END
+        ),
+        0
+      ) AS salario_mes_10,
 
-          COALESCE(
-            SUM(
-              CASE
-                WHEN lsc.periodopago_idperiodopago =
-                  CONCAT('P', ${año}, '-11')
-                THEN lsc.monto_salario_bruto
-                ELSE 0
-              END
-            ),
-            0
-          ) AS salario_mes_11,
+      COALESCE(
+        SUM(
+          CASE
+            WHEN lsc.periodopago_idperiodopago =
+              CONCAT('P', ${año}, '-11')
+            THEN lsc.monto_salario_bruto
+            ELSE 0
+          END
+        ),
+        0
+      ) AS salario_mes_11,
 
-          COALESCE(
-            SUM(
-              CASE
-                WHEN lsc.periodopago_idperiodopago =
-                  CONCAT('P', ${año}, '-12')
-                THEN lsc.monto_salario_bruto
-                ELSE 0
-              END
-            ),
-            0
-          ) AS salario_mes_12,
+      COALESCE(
+        SUM(
+          CASE
+            WHEN lsc.periodopago_idperiodopago =
+              CONCAT('P', ${año}, '-12')
+            THEN lsc.monto_salario_bruto
+            ELSE 0
+          END
+        ),
+        0
+      ) AS salario_mes_12,
 
-          COALESCE(
-            SUM(lsc.monto_salario_bruto),
-            0
-          ) AS total_salarios
+      COALESCE(
+        SUM(lsc.monto_salario_bruto),
+        0
+      ) AS total_salarios
 
-        FROM planillas.Empleado e
+    FROM (
+      SELECT DISTINCT
+        persona_idpersona
+      FROM planillas.Empleado
+      WHERE activo = ${activo}
+    ) personas_empleados
 
-        INNER JOIN planillas.Persona p
-          ON p.idpersona = e.persona_idpersona
+    INNER JOIN planillas.Persona p
+      ON p.idpersona = personas_empleados.persona_idpersona
 
-        LEFT JOIN planillas.LibroSalariosCCSS lsc
-          ON lsc.empleado_idempleado = e.idempleado
-          AND lsc.periodopago_idperiodopago LIKE
-            CONCAT('P', ${año}, '-%')
+    LEFT JOIN (
+      SELECT
+        emp_salario.persona_idpersona,
+        lsc.periodopago_idperiodopago,
+        lsc.monto_salario_bruto
+      FROM planillas.LibroSalariosCCSS lsc
 
-        WHERE e.activo = ${activo}
+      INNER JOIN planillas.Empleado emp_salario
+        ON emp_salario.idempleado = lsc.empleado_idempleado
 
-        GROUP BY
-          e.idempleado,
-          p.idpersona,
-          p.nombre_completo
+      WHERE lsc.periodopago_idperiodopago
+        LIKE CONCAT('P', ${año}, '-%')
+    ) lsc
+      ON lsc.persona_idpersona = p.idpersona
 
-        ORDER BY
-          p.nombre_completo ASC
-      `,
+    GROUP BY
+      p.idpersona,
+      p.nombre_completo
+
+    ORDER BY
+      p.nombre_completo ASC
+  `,
     );
 
     const data: SalarioAnualEmpleado[] = salarios.map((empleado) => ({
-      idempleado: Number(empleado.idempleado),
       cedula: String(empleado.cedula ?? ""),
       nombre_completo: String(empleado.nombre_completo ?? ""),
       salario_mes_1: Number(empleado.salario_mes_1 ?? 0),

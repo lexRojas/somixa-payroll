@@ -213,15 +213,12 @@ function SalariosEmpleadosTable({
       <div className="hidden overflow-x-auto md:block">
         <Table striped className="min-w-max text-xs">
           <Table.Head>
+    
             <Table.HeadCell className="sticky left-0 z-20 bg-gray-100">
-              ID
-            </Table.HeadCell>
-
-            <Table.HeadCell className="sticky left-[60px] z-20 bg-gray-100">
               Cédula
             </Table.HeadCell>
 
-            <Table.HeadCell className="sticky left-[170px] z-20 min-w-[220px] bg-gray-100">
+            <Table.HeadCell className="sticky left-[109px] z-20 min-w-[220px] bg-gray-100">
               Nombre
             </Table.HeadCell>
 
@@ -242,18 +239,14 @@ function SalariosEmpleadosTable({
           <Table.Body>
             {currentItems.map((empleado) => (
               <Table.Row
-                key={empleado.idempleado}
+                key={empleado.cedula}
                 className="bg-white"
               >
                 <Table.Cell className="sticky left-0 z-10 bg-white font-medium">
-                  {empleado.idempleado}
-                </Table.Cell>
-
-                <Table.Cell className="sticky left-[60px] z-10 bg-white">
                   {empleado.cedula}
                 </Table.Cell>
 
-                <Table.Cell className="sticky left-[170px] z-10 bg-white">
+                <Table.Cell className="sticky left-[109px] z-10 bg-white">
                   {empleado.nombre_completo}
                 </Table.Cell>
 
@@ -279,7 +272,7 @@ function SalariosEmpleadosTable({
       <div className="space-y-4 md:hidden">
         {currentItems.map((empleado) => (
           <div
-            key={empleado.idempleado}
+            key={empleado.cedula}
             className="rounded-lg border bg-white p-4 shadow-sm"
           >
             <div className="mb-3 border-b pb-2">
@@ -291,9 +284,6 @@ function SalariosEmpleadosTable({
                 Cédula: {empleado.cedula}
               </p>
 
-              <p className="text-sm text-gray-600">
-                ID empleado: {empleado.idempleado}
-              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-2 text-sm">
