@@ -1,0 +1,67 @@
+.custom-select {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+/* select {
+  font-size: x-small;
+  width: 4rem;
+  border-radius: 10px;
+  align-self: self-end;
+  margin: auto;
+  padding: 0;
+
+  -webkit-appearance: none; 
+  -moz-appearance: none; 
+  appearance: none; 
+} */
+
+.custom-select > select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding: 5px 1px 5px 5px; /* Espaciado interno */
+  border: 1px solid #ccc;
+  background-color: #fff;
+  background-image: none;
+  position: relative;
+  width: 80%;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  align-self: self-end;
+  margin: auto;
+}
+
+option {
+  padding-right: 5px;
+}
+.custom-select > select::after {
+  content: "\2193"; /* Unicode para la flecha hacia abajo */
+  font-size: clamp(0.5rem, 1vw, 1rem); /* Ajusta el tamaño de la flecha */
+  position: absolute;
+  width: 1px;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%); /* Centra la flecha verticalmente */
+  pointer-events: none; /* Asegura que la flecha no interfiera con la selección */
+}
+
+.custom-input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+
+  padding: 5px 1px 5px 15px; /* Espaciado interno */
+  border: 1px solid #ccc;
+  background-color: #fff;
+  position: relative;
+  width: 80%;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+
+  align-self: self-end;
+  margin-left: auto;
+  margin-right: auto;
+}

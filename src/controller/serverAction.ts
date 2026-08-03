@@ -1264,3 +1264,19 @@ export const getEmpleado = async (id: number) => {
     console.log(err);
   }
 };
+
+// Obtener los períodos de pago disponibles para el registro de planilla.
+export async function serverAction_getPeriodosPago() {
+  try {
+    const periodosPago = await prisma.periodoPago.findMany({
+      orderBy: {
+        fechainicio: "desc",
+      },
+    });
+
+    return periodosPago;
+  } catch (error) {
+    console.error("Error al obtener los períodos de pago:", error);
+    return [];
+  }
+}

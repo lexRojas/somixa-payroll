@@ -13,7 +13,7 @@ export function MenuBar() {
     const navegate = useRouter()
 
     const openPlanilla = () => {
-        navegate.push("/procesos/planilla")
+        navegate.push("/procesos/planilla_masiva")
     }
 
 
@@ -26,7 +26,7 @@ export function MenuBar() {
                     <span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white">Planillas SOMIXA</span>
                 </Navbar.Brand>
                 <div className="flex md:order-2">
-                    <Button onClick={openPlanilla}>Ingresar Planilla</Button>
+                    <Button onClick={openPlanilla}>Ingresar Planilla Masiva</Button>
                     <Navbar.Toggle />
                 </div>
                 <Navbar.Collapse>
@@ -57,6 +57,7 @@ export function MenuBar() {
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300   "><a href="/procesos/empleados">Contratar Empleados</a></li>
                                 <hr></hr>
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/procesos/fijar_planilla">Fijas periodo planillas</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/procesos/planilla">Planilla Individual</a></li>
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/procesos/deducciones">Registrar Deducciones</a></li>
                                 <hr></hr>
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/procesos/aplicar_planilla">Planilla Semanal</a></li>
