@@ -147,7 +147,7 @@ export default function Form_Persona() {
   const [errorStr, setError] = useState('')
   const [validacion_OK, setValidacion] = useState(false)
 
-  const [diasHabiles, setDiasHabiles] = useState(_diasHabiles)
+  const [diasHabiles, ] = useState(_diasHabiles)
 
 
 
