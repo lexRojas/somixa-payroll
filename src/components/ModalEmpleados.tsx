@@ -49,23 +49,96 @@ function ModalEmpleados(props: ModalPersonasProps) {
         setFilter(filter);
     };
 
+    // useEffect(() => {
+
+    //     const getData = async () => {
+    //         const response = await fetch('/api/vista_empleados');
+    //         const data: Vista_Empleados[] = await response.json();
+
+    //         setData(data)
+    //         setFilter(data)
+
+    //     }
+
+    //     getData();
+
+    //     return () => {
+
+    //     }
+    // }, [])
+
     useEffect(() => {
+        const controller = new AbortController();
 
         const getData = async () => {
-            const response = await fetch('/api/vista_empleados');
-            const data: Vista_Empleados[] = await response.json();
+            try {
+                const response = await fetch("/api/vista_empleados", {
+                    method: "GET",
+                    cache: "no-store",
+                    signal: controller.signal,
+                    headers: {
+                        Accept: "application/json",
+                    },
+                });
 
-            setData(data)
-            setFilter(data)
+                const contentType = response.headers.get("content-type");
+                const text = await response.text();
 
-        }
+                if (!response.ok) {
+                    throw new Error(
+                        `Error ${response.status}: ${text || response.statusText || "Respuesta vacía"
+                        }`
+                    );
+                }
 
-        getData();
+                if (!text.trim()) {
+                    console.warn(
+                        "/api/vista_empleados respondió correctamente, pero sin contenido"
+                    );
+
+                    setData([]);
+                    setFilter([]);
+                    return;
+                }
+
+                if (!contentType?.includes("application/json")) {
+                    throw new Error(
+                        `La API no devolvió JSON. Content-Type: ${contentType ?? "no definido"
+                        }. Respuesta: ${text.slice(0, 200)}`
+                    );
+                }
+
+                const empleados = JSON.parse(text) as Vista_Empleados[];
+
+                if (!Array.isArray(empleados)) {
+                    throw new Error(
+                        "La respuesta de /api/vista_empleados no es un arreglo"
+                    );
+                }
+
+                setData(empleados);
+                setFilter(empleados);
+            } catch (error) {
+                if (
+                    error instanceof DOMException &&
+                    error.name === "AbortError"
+                ) {
+                    return;
+                }
+
+                console.error("Error al cargar los empleados:", error);
+
+                setData([]);
+                setFilter([]);
+            }
+        };
+
+        void getData();
 
         return () => {
-
-        }
-    }, [])
+            controller.abort();
+        };
+    }, []);
 
     if (!show) {
         return null;
