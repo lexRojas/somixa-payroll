@@ -1,6 +1,18 @@
 packages:
   - "."
 
+allowBuilds:
+  '@prisma/client': true
+  '@prisma/engines': true
+  core-js: true
+  prisma: true
+  unrs-resolver: true
+
+minimumReleaseAgeExclude:
+  - next
+  - "@next/*"
+  - eslint-config-next
+
 onlyBuiltDependencies:
   - "@prisma/client"
   - "@prisma/engines"
