@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import prisma from "@/app/lib/prisma";
-import { Prisma } from "@prisma/client";
+import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
 
 
 export async function DELETE(
   request: Request,
-  { params }: { params: Promise<{ iddeduccionesparticulares: number }> },
+  { params }: { params: Promise<{ iddeduccionesparticulares: string }> },
 ): Promise<NextResponse> {
   try {
     const { iddeduccionesparticulares } = await params;
@@ -53,7 +53,7 @@ export async function PUT(
 
     return NextResponse.json(data, { status: 200 });
   } catch (error) {
-    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    if (error instanceof PrismaClientKnownRequestError) {
       // Manejo de error si la persona no existe
       if (error.code === "P2025") {
         return NextResponse.json(

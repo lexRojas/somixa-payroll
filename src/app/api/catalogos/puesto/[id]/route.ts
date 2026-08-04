@@ -2,11 +2,11 @@
 
 import { NextResponse } from "next/server";
 import prisma from "@/app/lib/prisma";
-import { Prisma } from "@prisma/client";
+import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
 
 export async function DELETE(
   request: Request,
-  { params }: { params: Promise<{ id: number }> },
+  { params }: { params: Promise<{ id: string }> },
 ): Promise<NextResponse> {
   try {
     const { id } = await params;
@@ -28,7 +28,7 @@ export async function DELETE(
 // Manejar solicitudes PUT
 export async function PUT(
   request: Request,
-  { params }: { params: Promise<{ id: number }> },
+  { params }: { params: Promise<{ id: string }> },
 ): Promise<NextResponse> {
   try {
     const { id } = await params;
@@ -43,7 +43,7 @@ export async function PUT(
     const body = await request.json();
     console.log(body);
 
-    if (isNaN(id)) {
+    if (Number.isNaN(id)) {
       return NextResponse.json(
         { error: "El parámetro 'id' no es un número válido" },
         { status: 400 }, // Bad Request
@@ -58,7 +58,7 @@ export async function PUT(
 
     return NextResponse.json(data, { status: 200 });
   } catch (error) {
-    if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    if (error instanceof PrismaClientKnownRequestError) {
       // Manejo de error si la persona no existe
       if (error.code === "P2025") {
         return NextResponse.json(

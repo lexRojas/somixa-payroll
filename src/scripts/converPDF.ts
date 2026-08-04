@@ -1,9 +1,10 @@
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
+import type { RefObject } from "react";
 
 // Definir el tipo del parámetro `component`, que es una referencia a un elemento HTML
 export const converPDF = (
-  component: React.RefObject<HTMLElement>,
+  component: RefObject<HTMLElement|null>,
   nameFile: string,
 ): void => {
   const input = component.current;

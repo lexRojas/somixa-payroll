@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(
   request: NextRequest,
-  {params }:{ params: Promise<{ idempleado: number; idperiodopago: string }> },
+  {params }:{ params: Promise<{ idempleado: string; idperiodopago: string }> },
 ): Promise<NextResponse> {
   try {
     const { idempleado, idperiodopago } = await params;

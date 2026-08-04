@@ -10,7 +10,7 @@ export async function GET(
   request: Request,
   {
     params,
-  }: { params: Promise<{ idperiodopago: string; idempleado: number }> },
+  }: { params: Promise<{ idperiodopago: string; idempleado: string }> },
 ): Promise<NextResponse> {
   try {
     const { idperiodopago } = await params;
