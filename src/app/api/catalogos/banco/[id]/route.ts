@@ -27,7 +27,7 @@ export async function DELETE(
 // Manejar solicitudes PUT
 export async function PUT(
   request: Request,
-  { params }: { params: Promise<{ id: number }> },
+  { params }: { params: Promise<{ id: string }> },
 ): Promise<NextResponse> {
   try {
     const { id } = await params;

@@ -1,6 +1,5 @@
 "use server";
 
-
 import prisma from "@/app/lib/prisma";
 import { NextResponse } from "next/server";
 
@@ -8,9 +7,7 @@ import { NextResponse } from "next/server";
 
 export async function GET(
   request: Request,
-  {
-    params,
-  }: { params: Promise<{ idperiodopago: string; idempleado: string }> },
+  { params }: { params: Promise<{ idperiodopago: string }> },
 ): Promise<NextResponse> {
   try {
     const { idperiodopago } = await params;

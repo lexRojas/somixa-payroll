@@ -27,7 +27,7 @@ export async function DELETE(
 // Manejar solicitudes PUT
 export async function PUT(
   request: Request,
-  { params }: { params: Promise<{ iddeduccionesparticulares: number }> },
+  { params }: { params: Promise<{ iddeduccionesparticulares: string }> },
 ): Promise<NextResponse> {
   try {
     const { iddeduccionesparticulares } = await params;
@@ -38,7 +38,7 @@ export async function PUT(
 
     const body = await request.json();
 
-    if (isNaN(iddeduccionesparticulares)) {
+    if (Number.isNaN(iddeduccionesparticulares)) {
       return NextResponse.json(
         { error: "El parámetro 'iddeduccionesparticulares' no es un número válido" },
         { status: 400 }, // Bad Request
