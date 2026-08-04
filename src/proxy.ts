@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
 
   // Permitir POST /login (evita bucle infinito)
@@ -47,8 +47,8 @@ export async function middleware(req: NextRequest) {
     const response = NextResponse.redirect(new URL("/close", req.url));
     response.cookies.set("access_token", "", {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      path: '/',
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
       expires: new Date(0), // Establecer la expiración en el pasado
     });
 
@@ -57,7 +57,6 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  runtime: "nodejs",
   matcher: [
     "/((?!api|_next|__nextjs|static|favicon.ico|login$|enroll$|close$).*)",
   ],
