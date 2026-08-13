@@ -100,7 +100,7 @@ export default function Form_Persona() {
     horaInicio7: "07:00",
 
     horaFinal1: "17:00",
-    horaFinal2: "14:00",
+    horaFinal2: "12:00",
     horaFinal3: "00:00",
     horaFinal4: "17:00",
     horaFinal5: "17:00",
@@ -108,7 +108,7 @@ export default function Form_Persona() {
     horaFinal7: "17:00",
 
     almuerzo1: 1,
-    almuerzo2: 1,
+    almuerzo2: 0,
     almuerzo3: 1,
     almuerzo4: 1,
     almuerzo5: 1,
@@ -147,7 +147,7 @@ export default function Form_Persona() {
   const [errorStr, setError] = useState('')
   const [validacion_OK, setValidacion] = useState(false)
 
-  const [diasHabiles, ] = useState(_diasHabiles)
+  const [diasHabiles,] = useState(_diasHabiles)
 
 
 
@@ -450,15 +450,15 @@ export default function Form_Persona() {
       horaInicio7: "07:00",
 
       horaFinal1: "17:00",
-      horaFinal2: "17:00",
+      horaFinal2: "12:00",
       horaFinal3: "00:00",
       horaFinal4: "17:00",
       horaFinal5: "17:00",
       horaFinal6: "17:00",
-      horaFinal7: "14:00",
+      horaFinal7: "17:00",
 
       almuerzo1: 1,
-      almuerzo2: 1,
+      almuerzo2: 0,
       almuerzo3: 1,
       almuerzo4: 1,
       almuerzo5: 1,

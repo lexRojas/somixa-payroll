@@ -93,7 +93,7 @@ export default function Form_Persona() {
     horaInicio7: "07:00",
 
     horaFinal1: "17:00",
-    horaFinal2: "14:00",
+    horaFinal2: "12:00",
     horaFinal3: "00:00",
     horaFinal4: "17:00",
     horaFinal5: "17:00",
@@ -101,7 +101,7 @@ export default function Form_Persona() {
     horaFinal7: "17:00",
 
     almuerzo1: 1,
-    almuerzo2: 1,
+    almuerzo2: 0,
     almuerzo3: 1,
     almuerzo4: 1,
     almuerzo5: 1,
@@ -468,12 +468,12 @@ export default function Form_Persona() {
         horaInicio7: myDiasHabiles.dia7 ? "07:00" : "00:00",
 
         horaFinal1: myDiasHabiles.dia1 ? "17:00" : "00:00",
-        horaFinal2: myDiasHabiles.dia2 ? "17:00" : "00:00",
+        horaFinal2: myDiasHabiles.dia2 ? "12:00" : "00:00",
         horaFinal3: myDiasHabiles.dia3 ? "17:00" : "00:00",
         horaFinal4: myDiasHabiles.dia4 ? "17:00" : "00:00",
         horaFinal5: myDiasHabiles.dia5 ? "17:00" : "00:00",
         horaFinal6: myDiasHabiles.dia6 ? "17:00" : "00:00",
-        horaFinal7: myDiasHabiles.dia7 ? "14:00" : "00:00",
+        horaFinal7: myDiasHabiles.dia7 ? "17:00" : "00:00",
 
         almuerzo1: myDiasHabiles.dia1 ? 1 : 0,
         almuerzo2: myDiasHabiles.dia2 ? 1 : 0,
@@ -566,15 +566,15 @@ export default function Form_Persona() {
       horaInicio7: "07:00",
 
       horaFinal1: "17:00",
-      horaFinal2: "17:00",
+      horaFinal2: "12:00",
       horaFinal3: "00:00",
       horaFinal4: "17:00",
       horaFinal5: "17:00",
       horaFinal6: "17:00",
-      horaFinal7: "14:00",
+      horaFinal7: "17:00",
 
       almuerzo1: 1,
-      almuerzo2: 1,
+      almuerzo2: 0,
       almuerzo3: 1,
       almuerzo4: 1,
       almuerzo5: 1,
