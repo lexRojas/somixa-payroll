@@ -2,7 +2,7 @@
 
 ## Metadatos
 
-- Estado: En validación
+- Estado: Aprobado
 - Especificación: `specification.md`
 - Diseño: `design.md`
 - Tareas: `tasks.md`
@@ -14,7 +14,7 @@
 
 - Requisitos: `REQ-BRAND-001`
 - Prioridad: Obligatorio
-- Estado: Bloqueado
+- Estado: Aprobado
 
 #### Escenario
 
@@ -30,15 +30,15 @@ Entonces el texto junto al logotipo debe ser exactamente "Planillas SOMIXA V2.0"
 - Procedimiento: Revisar `src/components/menu.tsx` y observar el menú.
 - Resultado obtenido: El código contiene exactamente `Planillas SOMIXA V2.0` y
   la diferencia confirma que no cambió la estructura del menú. La inspección
-  visual quedó bloqueada porque la ruta principal redirige a login sin una
-  sesión autenticada.
-- Evidencia adjunta: Búsqueda estática y `git diff` dirigido.
+  visual fue realizada de forma independiente por el usuario.
+- Evidencia adjunta: Búsqueda estática, `git diff` dirigido y verificación
+  visual del usuario.
 
 ### AC-002: Mostrar el título del grupo principal
 
 - Requisitos: `REQ-BRAND-002`
 - Prioridad: Obligatorio
-- Estado: Bloqueado
+- Estado: Aprobado
 
 #### Escenario
 
@@ -53,8 +53,10 @@ Entonces la pestaña debe mostrar exactamente "SOMIXA 2.0"
 - Método de validación: Inspección de metadatos y navegador.
 - Procedimiento: Revisar el layout principal y observar el título del documento.
 - Resultado obtenido: El layout principal contiene exactamente `SOMIXA 2.0`.
-  La comprobación visual de `/` quedó bloqueada por la redirección a `/login`.
-- Evidencia adjunta: Inspección estática del layout principal.
+  La comprobación visual de `/` fue realizada de forma independiente por el
+  usuario.
+- Evidencia adjunta: Inspección estática del layout principal y verificación
+  visual del usuario.
 
 ### AC-003: Mostrar el título en las rutas públicas
 
@@ -118,8 +120,8 @@ especificación.
 
 | Requisito | Criterios | Resultado | Evidencia |
 |---|---|---|---|
-| `REQ-BRAND-001` | `AC-001`, `AC-004` | Parcial | Estática aprobada; visual autenticada pendiente. |
-| `REQ-BRAND-002` | `AC-002`, `AC-003`, `AC-004` | Parcial | Rutas públicas aprobadas; ruta principal visual pendiente. |
+| `REQ-BRAND-001` | `AC-001`, `AC-004` | Aprobado | Estática y visual del usuario. |
+| `REQ-BRAND-002` | `AC-002`, `AC-003`, `AC-004` | Aprobado | Rutas públicas y ruta principal verificadas. |
 
 ## Desviaciones y riesgos pendientes
 
@@ -128,14 +130,14 @@ especificación.
 - `pnpm exec tsc --noEmit` falla por el error preexistente
   `doc/page-template.tsx(50,43): Cannot find name 'Vista_Empleados'`, fuera del
   alcance de esta especificación.
-- La comprobación visual del grupo principal requiere una sesión autenticada;
-  no se usaron ni solicitaron credenciales.
+- La comprobación visual del grupo principal la realizó el usuario de forma
+  independiente; no se usaron ni solicitaron credenciales por el agente.
 
 ## Decisión final
 
-- Resultado: Pendiente
-- Aprobado por: Pendiente
-- Fecha: Pendiente
-- Observaciones: `AC-003` y `AC-004` fueron aprobados. `AC-001` y `AC-002`
-  conservan evidencia estática satisfactoria, pero requieren comprobación
-  visual con una sesión autenticada antes de la aceptación final.
+- Resultado: Aprobado
+- Aprobado por: Usuario
+- Fecha: 2026-10-14
+- Observaciones: Los cuatro criterios fueron aprobados. `AC-001` y `AC-002`
+  se cerraron con la verificación visual realizada independientemente por el
+  usuario.
