@@ -23,6 +23,7 @@ specs/
 
 ```text
 specs/active/NNN-nombre-del-cambio/
+├── plan.md
 ├── specification.md
 ├── design.md
 ├── tasks.md
@@ -35,21 +36,32 @@ specs/active/NNN-nombre-del-cambio/
 
 ## Flujo
 
-1. **Proponer:** explicar el problema, resultado esperado y límites.
-2. **Especificar:** copiar `specification-template.md` y redactar requisitos
-   EARS verificables.
-3. **Aclarar:** resolver preguntas, supuestos y casos límite.
-4. **Aprobar la especificación:** no diseñar una solución no aprobada.
-5. **Diseñar:** copiar `design-template.md` y relacionar decisiones con
-   requisitos.
-6. **Aprobar el diseño:** confirmar alcance, riesgos y estrategia de validación.
-7. **Planificar tareas:** copiar `tasks-template.md`; cada tarea debe ser pequeña
-   y trazable.
-8. **Implementar:** ejecutar una tarea aprobada a la vez.
-9. **Aceptar:** copiar `acceptance-template.md`, validar criterios y registrar
-   evidencia.
-10. **Archivar:** mover la carpeta completa a `archive/` únicamente cuando el
-    usuario apruebe el cierre.
+Una especificación nueva se inicia con:
+
+```text
+/new-spec descripción del cambio
+```
+
+El proceso avanza por etapas. Todas las preguntas de una etapa se presentan
+juntas y numeradas. Una aprobación autoriza guardar el documento de esa etapa
+y preparar la siguiente sin pedir permisos por cada acción intermedia.
+
+1. **Planificar:** presentar objetivo preliminar, alcance, etapas y preguntas
+   abiertas; después de su aprobación, crear `plan.md`.
+2. **Especificar:** presentar requisitos EARS, reglas y criterios; después de
+   su aprobación, crear `specification.md`.
+3. **Diseñar:** presentar decisiones, archivos, contratos y riesgos; después de
+   su aprobación, crear `design.md`.
+4. **Planificar tareas:** presentar tareas pequeñas y trazables; después de su
+   aprobación, crear `tasks.md`.
+5. **Planificar pruebas:** presentar escenarios, validaciones y evidencias;
+   después de su aprobación, crear `acceptance.md`.
+6. **Revisar preparación:** comprobar trazabilidad, preguntas y riesgos. La
+   especificación queda lista, pero aún no autoriza cambios de código.
+7. **Implementar y probar:** ejecutar únicamente después de una aprobación
+   explícita que indique el alcance autorizado.
+8. **Archivar:** mover la carpeta completa a `archive/` cuando el usuario
+   apruebe el cierre.
 
 ## Estados permitidos
 

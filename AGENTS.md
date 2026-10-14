@@ -7,22 +7,41 @@ en una carpeta descendiente puede añadir reglas más específicas para esa part
 del proyecto, pero no debe debilitar las reglas de seguridad y aprobación de
 este documento.
 
-## Regla principal de aprobación
+## Autorización y aprobaciones
 
-Antes de realizar cualquier acción, el agente debe explicar claramente qué va
-a hacer, qué archivos o recursos afectará y con qué propósito. Debe esperar la
-aprobación explícita del usuario antes de:
+Una solicitud directa del usuario constituye autorización para ejecutar las
+acciones expresamente solicitadas. El agente debe informar brevemente lo que
+hará y proceder sin pedir una confirmación redundante. Esto aplica, por ejemplo,
+a lecturas, diagnósticos, ediciones concretas, ejecución o detención del
+proyecto y validaciones no destructivas.
 
-- leer archivos adicionales o ampliar una investigación;
-- crear, editar, mover o eliminar archivos;
-- ejecutar comandos, validaciones, scripts o servidores;
+Las aprobaciones por etapas se reservan para el ciclo de una especificación:
+
+- plan y preguntas abiertas;
+- requisitos EARS;
+- diseño técnico;
+- tareas de implementación;
+- implementación;
+- pruebas y aceptación.
+
+Antes de cada etapa de una especificación, el agente debe presentar en un solo
+bloque el objetivo, entregable, alcance, riesgos y preguntas abiertas
+numeradas. La aprobación autoriza todas las acciones no destructivas incluidas
+en esa etapa; no se deben pedir permisos repetidos por cada archivo o comando.
+
+Fuera del flujo de especificaciones, solo se requiere una aclaración o
+aprobación adicional cuando la solicitud sea ambigua con impacto material o
+antes de:
+
+- leer secretos o datos sensibles;
 - instalar, actualizar o eliminar dependencias;
-- ejecutar operaciones de Prisma, SQL o migraciones;
-- realizar operaciones Git;
-- acceder a servicios externos.
+- ejecutar migraciones, SQL o cambios de datos;
+- realizar acciones destructivas o difíciles de revertir;
+- publicar, desplegar, hacer `push` o modificar recursos externos.
 
-La aprobación de una etapa no autoriza acciones de etapas posteriores. Si el
-alcance cambia, se debe solicitar una nueva aprobación.
+Si aparecen dudas durante una especificación, deben agruparse y presentarse
+numeradas. Solo se debe interrumpir inmediatamente ante un riesgo de seguridad,
+pérdida de datos o bloqueo que impida continuar.
 
 ## Contexto del proyecto
 
@@ -51,7 +70,8 @@ Estructura relevante:
 
 ## Comandos conocidos
 
-Los comandos se ejecutan únicamente con aprobación explícita:
+Los comandos se ejecutan cuando el usuario los solicita directamente o cuando
+están incluidos en una etapa aprobada de una especificación:
 
 ```bash
 pnpm dev
@@ -73,14 +93,19 @@ Consideraciones:
 Todo cambio funcional o transversal debe seguir el proceso descrito en
 `specs/README.md`:
 
-1. Especificar el problema, objetivo y alcance.
+1. Presentar el plan inicial y preguntas abiertas numeradas.
 2. Redactar requisitos verificables usando EARS.
-3. Resolver preguntas abiertas y obtener aprobación de la especificación.
-4. Diseñar la solución y obtener aprobación.
-5. Crear tareas trazables.
-6. Implementar una tarea aprobada a la vez.
-7. Validar los criterios de aceptación.
+3. Diseñar la solución.
+4. Crear tareas trazables.
+5. Preparar el plan de pruebas y aceptación.
+6. Confirmar que la especificación está lista para implementación.
+7. Implementar y validar dentro de etapas expresamente aprobadas.
 8. Archivar la especificación con aprobación.
+
+Usar `/new-spec <descripción>` para iniciar una especificación nueva. Durante
+este flujo, cada etapa se presenta completa en pantalla y se aprueba una sola
+vez. La aprobación permite guardar esa etapa y preparar la siguiente, pero no
+autoriza implementar código hasta superar la revisión de preparación.
 
 Se debe mantener la trazabilidad:
 

@@ -38,7 +38,13 @@ tomar decisiones de migración.
 - Mantener cambios activos en `specs/active/` y cambios concluidos en
   `specs/archive/`.
 - Mantener skills del proyecto en `.opencode/skills/`.
-- Exigir aprobación humana antes de cada etapa y acción.
+- Tratar una solicitud directa del usuario como autorización suficiente y no
+  pedir confirmaciones redundantes para acciones no destructivas.
+- Usar aprobación humana por etapa únicamente durante la creación,
+  implementación, pruebas y aceptación de especificaciones, agrupando las
+  preguntas numeradas.
+- Iniciar especificaciones nuevas con `/new-spec` y avanzar en orden desde el
+  plan hasta la preparación para implementación y pruebas.
 - Considerar una futura migración incremental hacia Server Actions mediante su
   propia especificación; no asumir que todos los endpoints deben eliminarse.
 

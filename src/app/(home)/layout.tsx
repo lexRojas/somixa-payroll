@@ -14,7 +14,7 @@ import InfoPeriodo from "@/components/InfoPeriodo";
 
 
 export const metadata: Metadata = {
-  title: "SOMIXA",
+  title: "SOMIXA 2.0",
   description: "Control de Planillas",
 };
 

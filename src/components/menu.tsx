@@ -23,7 +23,7 @@ export function MenuBar() {
             <Navbar fluid rounded className="border-b-2" >
                 <Navbar.Brand className="cursor-pointer" onClick={() => navegate.push("/")}>
                     <Image src={logo} className="mr-3 w-20 p-0" alt="Logo" />
-                    <span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white">Planillas SOMIXA</span>
+                    <span className="self-center whitespace-nowrap text-xl font-semibold dark:text-white">Planillas SOMIXA V2.0</span>
                 </Navbar.Brand>
                 <div className="flex md:order-2">
                     <Button onClick={openPlanilla}>Ingresar Planilla Masiva</Button>

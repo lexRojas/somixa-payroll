@@ -15,9 +15,12 @@ observables.
 
 ## 3. Aprobación humana por etapas
 
-El agente debe explicar la siguiente acción y esperar aprobación explícita. La
-aprobación de especificar no autoriza diseñar; la aprobación de diseñar no
-autoriza implementar; la aprobación de implementar no autoriza desplegar.
+El agente debe presentar cada etapa completa, incluyendo sus acciones previstas
+y preguntas abiertas numeradas, y esperar una única aprobación explícita. La
+aprobación autoriza guardar esa etapa y preparar la siguiente sin pedir permiso
+por cada lectura o edición no destructiva incluida. No autoriza aprobar la
+etapa siguiente, ampliar el alcance, implementar, ejecutar cambios de datos ni
+desplegar.
 
 ## 4. Trazabilidad completa
 
