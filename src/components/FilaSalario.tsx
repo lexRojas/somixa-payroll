@@ -5,6 +5,7 @@ import { salarios_type } from "@/controller/serverAction";
 type FilaSalarioProps = {
     index: number;
     salario: salarios_type;
+    disabled?: boolean;
     onAplicaChange: (e: ChangeEvent<HTMLInputElement>, index: number) => void;
     onAguinaldoChange: (index: number, value: boolean) => void;
     onSalarioChange: (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>, index: number) => void;
@@ -15,6 +16,7 @@ type FilaSalarioProps = {
 export default function FilaSalario({
     index,
     salario,
+    disabled = false,
     onAplicaChange,
     onAguinaldoChange,
     onSalarioChange,
@@ -37,11 +39,13 @@ export default function FilaSalario({
                     value={salario.salario == 0 ? '' : salario.salario}
                     onChange={(e) => onSalarioChange(e, index)}
                     name="salario"
+                    disabled={disabled}
                 />
                 <ToggleSwitch
                     label="Aplica Aguinaldo"
                     checked={salario.aplica_aguinaldo}
                     onChange={(value) => onAguinaldoChange(index, value)}
+                    disabled={disabled}
                 />
             </div>
 
@@ -51,14 +55,16 @@ export default function FilaSalario({
                     type="number"
                     value={salario.last_day_work == 0 ? '' : salario.last_day_work}
                     onChange={(e) => onSalarioChange(e, index)}
-                    name="last_day_work" />
+                    name="last_day_work"
+                    disabled={disabled} />
                 <TextInput
                     className="w-24"
                     placeholder="Mes"
                     type="number"
                     value={salario.mes == 0 ? '' : salario.mes}
                     onChange={(e) => onSalarioChange(e, index)}
-                    name="mes" />
+                    name="mes"
+                    disabled={disabled} />
 
                 <TextInput
                     className="w-24"
@@ -66,7 +72,8 @@ export default function FilaSalario({
                     type="number"
                     value={salario.year == 0 ? '' : salario.year}
                     onChange={(e) => onSalarioChange(e, index)}
-                    name="year" />
+                    name="year"
+                    disabled={disabled} />
             </div>
         </div>
     );

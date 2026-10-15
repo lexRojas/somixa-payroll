@@ -330,7 +330,7 @@ export default function Liquidacion() {
                 if (data[index]!) {
 
                     newSalario = {
-                        aplica: true,
+                        aplica: Number(data[index].monto_salario_bruto) !== 0,
                         year: Number(data[index].año),
                         mes: Number(data[index].mes),
                         salario: Number(data[index].monto_salario_bruto),
@@ -339,7 +339,7 @@ export default function Liquidacion() {
                     }
                 } else {
                     newSalario = {
-                        aplica: true,
+                        aplica: false,
                         year: 0,
                         mes: 0,
                         salario: 0,
@@ -470,6 +470,7 @@ export default function Liquidacion() {
                             key={index}
                             index={index}
                             salario={salario}
+                            disabled={salario.salario == 0 && !salario.aplica}
                             onAplicaChange={handleAplicaChanges}
                             onAguinaldoChange={handleToggleChanges}
                             onSalarioChange={handleChanges}
@@ -496,8 +497,12 @@ export default function Liquidacion() {
                     className="flex-1"
                     onClick={procesar}
 
-                > Procesar Terminación
+                > Guardar Calculo
                 </Button>
+                <Button
+                    className="flex-1"
+                    onClick={() => navegate.push("/procesos/ver_liquidaciones")}
+                > Ver Terminaciones </Button>
                 <Button
                     className="flex-1"
                     onClick={() => navegate.push("/")}
