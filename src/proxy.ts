@@ -9,20 +9,21 @@ export async function proxy(req: NextRequest) {
     return NextResponse.next();
   }
 
-  // Excluir rutas estáticas y API
+  // Excluir rutas estáticas (API ahora pasa por el proxy para verificación de sesión)
   if (
     pathname.startsWith("/_next/") ||
-    pathname.startsWith("/api/") ||
     pathname.startsWith("/favicon.ico")
   ) {
     return NextResponse.next();
   }
 
-  // Rutas públicas
+  // Rutas públicas sin autenticación (incluye /api/enroll y /api/login)
   if (
     pathname === "/close" ||
     pathname === "/login" ||
-    pathname === "/enroll"
+    pathname === "/enroll" ||
+    pathname.startsWith("/api/enroll") ||
+    pathname.startsWith("/api/login")
   ) {
     return NextResponse.next();
   }
@@ -58,6 +59,6 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next|__nextjs|static|favicon.ico|login$|enroll$|close$).*)",
+    "/((?!_next|__nextjs|static|favicon.ico|login$|enroll$|close$).*)",
   ],
 };
