@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button, Checkbox, HR, Spinner, Table } from "flowbite-react";
+import { Button, Checkbox, HR, Spinner, Table, Tooltip } from "flowbite-react";
 import { Roboto_Condensed } from "next/font/google";
 import { ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
@@ -166,12 +166,10 @@ export default function VerLiquidaciones() {
                     <Table.Head>
                         <Table.HeadCell>N° Empleado</Table.HeadCell>
                         <Table.HeadCell>Nombre</Table.HeadCell>
-                        <Table.HeadCell>Puesto</Table.HeadCell>
-                        <Table.HeadCell>Salario</Table.HeadCell>
-                        <Table.HeadCell>Fecha Ingreso</Table.HeadCell>
+                        <Table.HeadCell>Fecha Ing</Table.HeadCell>
                         <Table.HeadCell>Fecha Salida</Table.HeadCell>
-                        <Table.HeadCell>Días Laborados</Table.HeadCell>
-                        <Table.HeadCell>Días Vacaciones</Table.HeadCell>
+                        <Table.HeadCell>Antigüedad</Table.HeadCell>
+                        <Table.HeadCell>Vacaciones</Table.HeadCell>
                         <Table.HeadCell>Modo Liquidación</Table.HeadCell>
                         <Table.HeadCell>Cesantía</Table.HeadCell>
                         <Table.HeadCell>Preaviso</Table.HeadCell>
@@ -181,42 +179,81 @@ export default function VerLiquidaciones() {
                         <Table.HeadCell>Acciones</Table.HeadCell>
                     </Table.Head>
                     <Table.Body className="divide-y">
-                        {filas.map((fila) => (
-                            <Table.Row key={fila.idliquidacion}>
-                                <Table.Cell>{fila.codigo_empleado}</Table.Cell>
-                                <Table.Cell>{fila.nombre_completo}</Table.Cell>
-                                <Table.Cell>{fila.puesto}</Table.Cell>
-                                <Table.Cell>
-                                    {fila.unidad_pago === 1
-                                        ? `${fila.salario.toLocaleString("es-CR")} x Hora`
-                                        : `${fila.salario.toLocaleString("es-CR")} Mensual`}
-                                </Table.Cell>
-                                <Table.Cell>{fila.fecha_ingreso}</Table.Cell>
-                                <Table.Cell>{fila.fecha_salida}</Table.Cell>
-                                <Table.Cell>{fila.dias_laborados}</Table.Cell>
-                                <Table.Cell>{fila.saldo_vacaciones}</Table.Cell>
-                                <Table.Cell>{motivosSalida[fila.motivo_salida] ?? fila.motivo_salida}</Table.Cell>
-                                <Table.Cell>{formatoMoneda(fila.monto_cesantia)}</Table.Cell>
-                                <Table.Cell>{formatoMoneda(fila.monto_preaviso)}</Table.Cell>
-                                <Table.Cell>{formatoMoneda(fila.monto_aguinaldo)}</Table.Cell>
-                                <Table.Cell>{formatoMoneda(fila.monto_vacaciones)}</Table.Cell>
-                                <Table.Cell>{formatoMoneda(fila.monto_total)}</Table.Cell>
-                                <Table.Cell>
-                                    <div className="flex flex-wrap gap-1">
-                                        <Button size="xs" onClick={() => handleVer(fila)}>Ver</Button>
-                                        {fila.estado === "pendiente" && (
-                                            <>
-                                                <Button size="xs" color="success" onClick={() => solicitarAprobacion(fila)}>Aprobar</Button>
-                                                <Button size="xs" color="failure" onClick={() => solicitarBorrado(fila)}>Borrar</Button>
-                                            </>
-                                        )}
-                                    </div>
-                                </Table.Cell>
-                            </Table.Row>
-                        ))}
+                        {filas.map((fila) => {
+                            const payload = fila.payload as
+                                | { antiguedad?: { years: number; months: number; days: number } }
+                                | undefined;
+                            const antig = payload?.antiguedad;
+                            const antiguedadTexto = antig
+                                ? `A: ${antig.years} M: ${antig.months} D: ${antig.days}`
+                                : "A: - M: - D: -";
+
+                            return (
+                                <Table.Row key={fila.idliquidacion}>
+                                    <Table.Cell>{fila.codigo_empleado}</Table.Cell>
+                                    <Table.Cell>
+                                        <Tooltip
+                                            trigger="hover"
+                                            content={
+                                                <>
+                                                    {fila.puesto}
+                                                    <br />
+                                                    {fila.unidad_pago === 1
+                                                        ? `${fila.salario.toLocaleString("es-CR")} x Hora`
+                                                        : `${fila.salario.toLocaleString("es-CR")} Mensual`}
+                                                </>
+                                            }
+                                        >
+                                            <span>{fila.nombre_completo}</span>
+                                        </Tooltip>
+                                    </Table.Cell>
+                                    <Table.Cell>{fila.fecha_ingreso}</Table.Cell>
+                                    <Table.Cell>{fila.fecha_salida}</Table.Cell>
+                                    <Table.Cell>{antiguedadTexto}</Table.Cell>
+                                    <Table.Cell>{fila.saldo_vacaciones}</Table.Cell>
+                                    <Table.Cell>{motivosSalida[fila.motivo_salida] ?? fila.motivo_salida}</Table.Cell>
+                                    <Table.Cell>{formatoMoneda(fila.monto_cesantia)}</Table.Cell>
+                                    <Table.Cell>{formatoMoneda(fila.monto_preaviso)}</Table.Cell>
+                                    <Table.Cell>{formatoMoneda(fila.monto_aguinaldo)}</Table.Cell>
+                                    <Table.Cell>{formatoMoneda(fila.monto_vacaciones)}</Table.Cell>
+                                    <Table.Cell>{formatoMoneda(fila.monto_total)}</Table.Cell>
+                                    <Table.Cell>
+                                        <div className="flex flex-wrap gap-1">
+                                            <Button
+                                                size="xs"
+                                                className="flex-1"
+                                                onClick={() => handleVer(fila)}
+                                            >
+                                                Ver
+                                            </Button>
+                                            {fila.estado === "pendiente" && (
+                                                <>
+                                                    <Button
+                                                        size="xs"
+                                                        color="success"
+                                                        className="flex-1"
+                                                        onClick={() => solicitarAprobacion(fila)}
+                                                    >
+                                                        Aprobar
+                                                    </Button>
+                                                    <Button
+                                                        size="xs"
+                                                        color="failure"
+                                                        className="flex-1"
+                                                        onClick={() => solicitarBorrado(fila)}
+                                                    >
+                                                        Borrar
+                                                    </Button>
+                                                </>
+                                            )}
+                                        </div>
+                                    </Table.Cell>
+                                </Table.Row>
+                            );
+                        })}
                         {filas.length === 0 && !loading && (
                             <Table.Row>
-                                <Table.Cell colSpan={15}>
+                                <Table.Cell colSpan={13}>
                                     <div className="text-center text-sm text-gray-500">
                                         No hay liquidaciones {filtroAprobadas ? "aprobadas" : "pendientes"}.
                                     </div>
