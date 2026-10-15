@@ -180,10 +180,28 @@ export default function VerLiquidaciones() {
                     </Table.Head>
                     <Table.Body className="divide-y">
                         {filas.map((fila) => {
-                            const payload = fila.payload as
-                                | { antiguedad?: { years: number; months: number; days: number } }
+                            const rawPayload = fila.payload as unknown;
+                            let payloadObj:
+                                | { data?: { antiguedad?: { years: number; months: number; days: number } }; antiguedad?: { years: number; months: number; days: number } }
                                 | undefined;
-                            const antig = payload?.antiguedad;
+
+                            if (rawPayload) {
+                                try {
+                                    const parsed =
+                                        typeof rawPayload === "string"
+                                            ? JSON.parse(rawPayload)
+                                            : rawPayload;
+                                    payloadObj = parsed as
+                                        | { data?: { antiguedad?: { years: number; months: number; days: number } }; antiguedad?: { years: number; months: number; days: number } }
+                                        | undefined;
+                                } catch {
+                                    payloadObj = undefined;
+                                }
+                            }
+
+                            const antig =
+                                payloadObj?.data?.antiguedad ??
+                                payloadObj?.antiguedad;
                             const antiguedadTexto = antig
                                 ? `A: ${antig.years} M: ${antig.months} D: ${antig.days}`
                                 : "A: - M: - D: -";
