@@ -2,17 +2,40 @@
 "use server";
 
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import { jwtVerify } from "jose";
 
 const CARBONE_API_KEY = process.env.CARBONE_API_KEY;
 
+// REQ-LIQ-N001: el proxy excluye /api, por lo que la sesión se verifica aquí
+async function verificarSesion(): Promise<boolean> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("access_token")?.value;
+
+  if (!token) {
+    return false;
+  }
+
+  try {
+    const secret = new TextEncoder().encode(process.env.JWT_SECRET ?? "");
+    await jwtVerify(token, secret);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(req: Request) {
   try {
+    if (!(await verificarSesion())) {
+      return NextResponse.json({ error: "Sesión no válida" }, { status: 401 });
+    }
+
     if (!CARBONE_API_KEY) {
       throw new Error("Falta la variable de entorno CARBONE_API_KEY");
     }
 
     const body = await req.json();
-    console.log(body);
 
     const { REPORT_ID, data } = body;
 

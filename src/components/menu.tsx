@@ -65,6 +65,7 @@ export function MenuBar() {
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/procesos/aplicar_planilla_ccss">Planilla CCSS</a></li>
                                 <hr></hr>
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/procesos/liquidacion">Terminaciones</a></li>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/procesos/ver_liquidaciones">Ver Liquidaciones</a></li>
                                 <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="#">....</a></li>
                             </ul>
                         </div>

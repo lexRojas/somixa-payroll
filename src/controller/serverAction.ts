@@ -1,7 +1,11 @@
 "use server";
 
 import prisma from "@/app/lib/prisma";
-import { calcularDiferenciaFechas } from "@/scripts/tools";
+import {
+  calcularDiferenciaFechas,
+  calcularDiasLaborados,
+  dateFromISOString,
+} from "@/scripts/tools";
 import { RegistoPagos } from "@prisma/client";
 import {
   maestro_empleados,
@@ -244,173 +248,6 @@ export type salarios_type = {
   salario: number;
   aplica_aguinaldo: boolean;
 };
-
-export type tablaExtremos = {
-  idempleado: number;
-  idpersona: string;
-  nombre_completo: string;
-  puesto: string;
-  forma_de_pago: string;
-  unidad_pago: string;
-  salario: number;
-  fecha_ingreso: string;
-  fecha_salida: string;
-  motivo_salida: string;
-  years: number;
-  months: number;
-  days: number;
-  dias_preaviso: number;
-  dias_cesantia: number;
-  dias_vacaciones: number;
-  salarioDiario: number;
-  totalSalarios: number;
-  monto_preaviso: number;
-  monto_cesantia: number;
-  monto_vacaciones: number;
-  monto_aguinaldo: number;
-  salarios: salarios_type[];
-};
-
-// export async function getLiquidacion(
-//   idempleado: number,
-//   fecha_salida: string,
-//   vacaciones: number,
-//   salarios: salarios_type[],
-//   motivo_salida: string,
-// ): Promise<tablaExtremos> {
-//   const tablaExtremos: tablaExtremos = {
-//     idempleado: 0,
-//     idpersona: "",
-//     nombre_completo: "",
-//     puesto: "",
-//     forma_de_pago: "",
-//     unidad_pago: "",
-//     salario: 0,
-//     fecha_ingreso: "",
-//     fecha_salida: "",
-//     motivo_salida: "",
-//     years: 0,
-//     months: 0,
-//     days: 0,
-//     dias_preaviso: 0,
-//     dias_cesantia: 0,
-//     dias_vacaciones: 0,
-//     salarioDiario: 0,
-//     totalSalarios: 0,
-//     monto_preaviso: 0,
-//     monto_cesantia: 0,
-//     monto_vacaciones: 0,
-//     monto_aguinaldo: 0,
-//     salarios: [],
-//   };
-
-//   const empleado = await prisma.empleado.findUnique({
-//     where: { idempleado: idempleado },
-//     include: { persona: true, puesto: true },
-//   });
-
-//   const fecha_ingreso = empleado?.fecha_ingreso;
-
-//   tablaExtremos.idempleado = empleado!.idempleado;
-//   tablaExtremos.idpersona = empleado!.persona!.idpersona;
-//   tablaExtremos.nombre_completo = empleado!.persona!.nombre_completo;
-//   tablaExtremos.fecha_ingreso = empleado!.fecha_ingreso;
-//   tablaExtremos.fecha_salida = fecha_salida;
-//   tablaExtremos.puesto = empleado!.puesto!.descripcion!;
-//   tablaExtremos.motivo_salida = motivo_salida;
-//   tablaExtremos.forma_de_pago =
-//     empleado!.forma_de_pago == 1 ? "Semanal" : "Mensual";
-//   tablaExtremos.unidad_pago = empleado!.unidad_pago == 1 ? "Hora" : "Mensual";
-//   tablaExtremos.salario = empleado!.salario;
-
-//   const extremosLaborales = await prisma.extremosLaborales.findMany({
-//     orderBy: { year_min: "asc" },
-//   });
-
-//   if (fecha_ingreso!) {
-//     const { years, months, days } = calcularDiferenciaFechas(
-//       fecha_ingreso,
-//       fecha_salida,
-//     );
-
-//     tablaExtremos.years = years;
-//     tablaExtremos.months = months;
-//     tablaExtremos.days = days;
-
-//     //total de salarios en general
-//     const { totalSalarios, promedioSalarial } = salarios.reduce(
-//       (acumulador, item) => {
-//         if (item.salario > 0) {
-//           acumulador.totalSalarios += item.salario;
-
-//           const lastMonthDay = getLastMonthDay(item.mes, item.year);
-//           const proporcionMes = item.last_day_work / lastMonthDay;
-
-//           acumulador.meses += proporcionMes;
-//         } else {
-//           acumulador.totalSalarios += 0;
-//           acumulador.meses += 0;
-//         }
-
-//         acumulador.promedioSalarial =
-//           acumulador.totalSalarios / acumulador.meses;
-
-//         return acumulador;
-//       },
-
-//       { totalSalarios: 0, promedioSalarial: 0, meses: 0 },
-//     ); // 0: Valor inicial
-
-//     tablaExtremos.salarioDiario =
-//       promedioSalarial / (empleado!.forma_de_pago == 1 ? 26 : 30);
-//     tablaExtremos.totalSalarios = totalSalarios;
-
-//     extremosLaborales.forEach((item) => {
-//       const factor = years + months / 12 + days / 365;
-
-//       if (factor >= item.year_min && factor < item.year_max) {
-//         //calculo la fraccion de año
-//         const fraccionYear = months / 12 + days / 365;
-
-//         //si son mas de 1 año, de aplicarse el beneficio de la fraccion superior a 6 meses = 0.5
-//         if (years > 1) {
-//           if (years <= 8) {
-//             tablaExtremos.dias_cesantia =
-//               fraccionYear > 0.5
-//                 ? (years + 1) * item.diascesantia
-//                 : years * item.diascesantia;
-//           } else {
-//             tablaExtremos.dias_cesantia = 8 * item.diascesantia; //no se puede superar el tope de 8 años.
-//           }
-//         } else {
-//           tablaExtremos.dias_cesantia = item.diascesantia;
-//         }
-//         tablaExtremos.dias_preaviso = item.diaspreaviso;
-//       }
-//     });
-
-//     tablaExtremos.monto_cesantia =
-//       tablaExtremos.dias_cesantia * tablaExtremos.salarioDiario;
-//     tablaExtremos.monto_preaviso =
-//       tablaExtremos.dias_cesantia * tablaExtremos.salarioDiario;
-
-//     tablaExtremos.dias_vacaciones = vacaciones;
-//     tablaExtremos.monto_vacaciones = vacaciones * tablaExtremos.salarioDiario;
-
-//     //total de salarios para aguinaldo
-//     const totalSalariosAguinando = salarios.reduce(
-//       (acumulador, item) =>
-//         item.aplica_aguinaldo
-//           ? (acumulador += item.salario)
-//           : (acumulador += 0),
-//       0,
-//     ); // 0: Valor inicial
-
-//     tablaExtremos.monto_aguinaldo = totalSalariosAguinando / 12;
-//     tablaExtremos.salarios = salarios;
-//   }
-//   return tablaExtremos;
-// }
 
 export type getLastSalaries_type = {
   año: number;
@@ -1140,10 +977,31 @@ type liquidacionInput = {
   motivo_salida: string;
   tipo_preaviso: string;
   saldo_vacaciones: number;
+  unidad_pago: number;
   salarios: salarios_type[];
 };
 
-export const serverAction_getLiquidacion = async (input: liquidacionInput) => {
+export type calculoLiquidacion = {
+  antiguedad: { years: number; months: number; days: number };
+  antiguedad_calculada: number;
+  diascesantia: number;
+  diaspreaviso: number;
+  diasLaborados: number;
+  promedioSalarioDiario: number;
+  montoCesantia: number;
+  montoPreaviso: number;
+  montoVacaciones: number;
+  montoAguinaldo: number;
+  montoTotal: number;
+};
+
+export type liquidacionResultado =
+  | { ok: true; data: calculoLiquidacion }
+  | { ok: false; error: string };
+
+export const serverAction_getLiquidacion = async (
+  input: liquidacionInput,
+): Promise<liquidacionResultado> => {
   try {
     const {
       fecha_ingreso,
@@ -1151,8 +1009,23 @@ export const serverAction_getLiquidacion = async (input: liquidacionInput) => {
       motivo_salida,
       tipo_preaviso,
       saldo_vacaciones,
+      unidad_pago,
       salarios,
     } = input;
+
+    // REQ-LIQ-004: validación en servidor (la fecha futura está permitida)
+    if (!fecha_ingreso || !fecha_salida) {
+      return {
+        ok: false,
+        error: "Las fechas de ingreso y salida son obligatorias.",
+      };
+    }
+    if (fecha_salida < fecha_ingreso) {
+      return {
+        ok: false,
+        error: "La fecha de salida no puede ser anterior a la fecha de ingreso.",
+      };
+    }
 
     // calculo la antiguedad años , meses , dias
     const antiguedad = calcularDiferenciaFechas(fecha_ingreso, fecha_salida);
@@ -1203,6 +1076,14 @@ export const serverAction_getLiquidacion = async (input: liquidacionInput) => {
       0,
     ); // 0: Valor inicial
 
+    // REQ-LIQ-005: sin días en la grilla no se calcula (evita NaN)
+    if (cantidadDiasLaborados <= 0) {
+      return {
+        ok: false,
+        error: "El empleado no tiene historial de salarios para calcular la liquidación.",
+      };
+    }
+
     const promedioSalarioDiario =
       totalSalarios_promedio_salarial / cantidadDiasLaborados;
 
@@ -1231,21 +1112,54 @@ export const serverAction_getLiquidacion = async (input: liquidacionInput) => {
       montoPreaviso = diaspreaviso * promedioSalarioDiario;
     }
 
+    // REQ-LIQ-001 / REQ-LIQ-002: días laborados totales (informativos).
+    let domingosLaborados = 0;
+    if (unidad_pago === 1) {
+      const registros = await prisma.registoPagos.findMany({
+        where: {
+          empleado_idempleado: input.idempleado,
+          fecha: { gte: fecha_ingreso, lte: fecha_salida },
+        },
+        select: { fecha: true },
+      });
+      const domingosConRegistro = new Set(
+        registros
+          .filter((registro) => dateFromISOString(registro.fecha).getDay() === 0)
+          .map((registro) => registro.fecha),
+      );
+      domingosLaborados = domingosConRegistro.size;
+    }
+
+    const diasLaborados = calcularDiasLaborados(
+      fecha_ingreso,
+      fecha_salida,
+      unidad_pago,
+      domingosLaborados,
+    );
+
     return {
-      antiguedad,
-      antiguedad_calculada,
-      diascesantia,
-      diaspreaviso,
-      promedioSalarioDiario,
-      montoCesantia,
-      montoPreaviso,
-      montoVacaciones,
-      montoAguinaldo,
-      montoTotal:
-        montoCesantia + montoPreaviso + montoVacaciones + montoAguinaldo,
+      ok: true,
+      data: {
+        antiguedad,
+        antiguedad_calculada,
+        diascesantia,
+        diaspreaviso,
+        diasLaborados,
+        promedioSalarioDiario,
+        montoCesantia,
+        montoPreaviso,
+        montoVacaciones,
+        montoAguinaldo,
+        montoTotal:
+          montoCesantia + montoPreaviso + montoVacaciones + montoAguinaldo,
+      },
     };
   } catch (err) {
     console.log(err);
+    return {
+      ok: false,
+      error: "No se pudo calcular la liquidación. Intente de nuevo.",
+    };
   }
 };
 

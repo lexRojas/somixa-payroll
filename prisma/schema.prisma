@@ -113,14 +113,6 @@ model Puesto {
   Empleado       Empleado[]
 }
 
-model Terminacion {
-  idterminacion            Int        @id @default(autoincrement())
-  descripcion_larga        String
-  recomendado              Boolean
-  responsabilidad_patronal Boolean
-  Empleado                 Empleado[]
-}
-
 model AccionPersonal {
   idaccionpersonal      Int      @id @default(autoincrement())
   activo                Boolean
@@ -210,7 +202,6 @@ model Empleado {
   poliza_numero_poliza      String
   proyecto_presupuesto      Int
   puesto_idpuesto           Int
-  terminacion_idterminacion Int?
   unidad_pago               Int
   tipo_jornada              Int
   DeduccionesParticulares   DeduccionesParticulares[]
@@ -219,17 +210,42 @@ model Empleado {
   poliza                    Poliza                    @relation(fields: [poliza_numero_poliza], references: [numero_poliza])
   proyecto                  Proyecto                  @relation(fields: [proyecto_presupuesto], references: [presupuesto])
   puesto                    Puesto                    @relation(fields: [puesto_idpuesto], references: [idpuesto])
-  terminacion               Terminacion?              @relation(fields: [terminacion_idterminacion], references: [idterminacion])
   LibroDeducciones          LibroDeducciones[]
   LibroSalarios             LibroSalarios[]
   LibroSalariosCCSS         LibroSalariosCCSS[]
+  Liquidacion               Liquidacion[]
 
   @@index([banco_idbanco], map: "Empleado_banco_idbanco_fkey")
   @@index([persona_idpersona], map: "Empleado_persona_idpersona_fkey")
   @@index([poliza_numero_poliza], map: "Empleado_poliza_numero_poliza_fkey")
   @@index([proyecto_presupuesto], map: "Empleado_proyecto_presupuesto_fkey")
   @@index([puesto_idpuesto], map: "Empleado_puesto_idpuesto_fkey")
-  @@index([terminacion_idterminacion], map: "Empleado_terminacion_idterminacion_fkey")
+}
+
+model Liquidacion {
+  idliquidacion       Int      @id @default(autoincrement())
+  estado              String   @default("pendiente")
+  empleado_idempleado Int      @unique
+  codigo_empleado     String
+  nombre_completo     String
+  puesto              String
+  salario             Float
+  unidad_pago         Int
+  fecha_ingreso       String
+  fecha_salida        String
+  motivo_salida       String
+  tipo_preaviso       String
+  saldo_vacaciones    Float
+  dias_laborados      Int
+  promedio_diario     Float
+  monto_cesantia      Float
+  monto_preaviso      Float
+  monto_aguinaldo     Float
+  monto_vacaciones    Float
+  monto_total         Float
+  payload             Json
+  fecha_registro      DateTime @default(now())
+  empleado            Empleado @relation(fields: [empleado_idempleado], references: [idempleado])
 }
 
 model LibroSalarios {

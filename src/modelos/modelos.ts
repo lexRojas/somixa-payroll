@@ -30,7 +30,6 @@ export interface Empleado_interface {
   poliza_numero_poliza: string;
   proyecto_presupuesto: number;
   puesto_idpuesto: number;
-  terminacion_idterminacion: number;
   unidad_pago: number;
   persona: Persona;
   proyecto: Proyecto;

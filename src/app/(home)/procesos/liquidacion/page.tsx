@@ -1,7 +1,7 @@
 'use client'
 
 import { ChangeEvent, useState } from "react";
-import { TextInput, Spinner, HR, Button, Select, ToggleSwitch } from "flowbite-react";
+import { TextInput, Spinner, HR, Button, Select } from "flowbite-react";
 import { Roboto_Condensed } from "next/font/google";
 import { useRouter } from "next/navigation";
 import notify from "@/scripts/notify";
@@ -17,7 +17,10 @@ const roboto = Roboto_Condensed({
 })
 
 import { getEmpleado, getLastSalaries_type, salarios_type, serverAction_getLastSalaries, serverAction_getLiquidacion } from "@/controller/serverAction"
+import { registrarLiquidacion } from "@/app/lib/actions/liquidacion";
+import { descargarPDF } from "@/scripts/pdfLiquidacion";
 import FieldSearch from "@/components/FieldSearch";
+import FilaSalario from "@/components/FilaSalario";
 import ModalEmpleados from "@/components/ModalEmpleados";
 import { Vista_Empleados } from "@/modelos/modelos";
 import useInactivityLogout from "@/app/lib/hooks";
@@ -30,63 +33,118 @@ export default function Liquidacion() {
     useInactivityLogout()
 
 
+    // REQ-LIQ-004: validaciones de la solicitud antes de procesar
+    const validarFormulario = (): string | null => {
+        if (dataForm.idempleado === 0) {
+            return "Seleccione un empleado."
+        }
+        if (!dataForm.fecha_ingreso) {
+            return "La fecha de ingreso del empleado no está definida."
+        }
+        if (!dataForm.fecha_salida) {
+            return "Indique la fecha de salida."
+        }
+        if (dataForm.fecha_salida < dataForm.fecha_ingreso) {
+            return "La fecha de salida no puede ser anterior a la fecha de ingreso."
+        }
+        return null
+    }
+
     const calcularLiquidacion = async () => {
+
+        const errorValidacion = validarFormulario()
+        if (errorValidacion) {
+            notificador.showToastError(errorValidacion)
+            return
+        }
 
         setLoadingInfo(true)
 
-        const extremosLaborales = await serverAction_getLiquidacion(dataForm)
-        const empleado = await getEmpleado(dataForm.idempleado)
+        try {
+            const empleado = await getEmpleado(dataForm.idempleado)
+            if (!empleado) {
+                notificador.showToastError("No se encontró el empleado seleccionado.")
+                return
+            }
 
-
-
-
-        const datosSalida = {
-            REPORT_ID: "55ad277a9ab2eede43617bcfb038391045afc1ba01e0b37a4bdf06b90d33f3db",
-            data: {
-                cedula: dataForm.cedula,
-                nombre: dataForm.nombre_completo,
-                puesto: dataForm.puesto,
-                salario: empleado?.salario,
-                forma_de_pago: empleado?.forma_de_pago == 1 ? ' x Hora' : ' x Mes',
+            // REQ-LIQ-003: errores del cálculo => toast y no se genera PDF
+            const resultado = await serverAction_getLiquidacion({
                 idempleado: dataForm.idempleado,
+                nombre_completo: dataForm.nombre_completo,
                 fecha_ingreso: dataForm.fecha_ingreso,
                 fecha_salida: dataForm.fecha_salida,
                 motivo_salida: dataForm.motivo_salida,
                 tipo_preaviso: dataForm.tipo_preaviso,
                 saldo_vacaciones: dataForm.saldo_vacaciones,
-                salarios: dataForm.salarios.filter(salario => salario.aplica),
-                ...extremosLaborales
+                unidad_pago: empleado.unidad_pago,
+                salarios: dataForm.salarios,
+            })
+
+            if (!resultado.ok) {
+                notificador.showToastError(resultado.error)
+                return
             }
+
+            const calculo = resultado.data
+
+            const datosSalida = {
+                REPORT_ID: "55ad277a9ab2eede43617bcfb038391045afc1ba01e0b37a4bdf06b90d33f3db",
+                data: {
+                    cedula: dataForm.cedula,
+                    nombre: dataForm.nombre_completo,
+                    puesto: dataForm.puesto,
+                    salario: empleado.salario,
+                    forma_de_pago: empleado.forma_de_pago == 1 ? ' x Hora' : ' x Mes',
+                    idempleado: dataForm.idempleado,
+                    fecha_ingreso: dataForm.fecha_ingreso,
+                    fecha_salida: dataForm.fecha_salida,
+                    motivo_salida: dataForm.motivo_salida,
+                    tipo_preaviso: dataForm.tipo_preaviso,
+                    saldo_vacaciones: dataForm.saldo_vacaciones,
+                    salarios: dataForm.salarios.filter(salario => salario.aplica),
+                    ...calculo
+                }
+            }
+
+            // REQ-LIQ-007: registrar la liquidación pendiente (snapshot + payload)
+            const registro = await registrarLiquidacion({
+                idempleado: dataForm.idempleado,
+                codigo_empleado: empleado.codigo_empleado,
+                nombre_completo: dataForm.nombre_completo,
+                puesto: dataForm.puesto,
+                salario: empleado.salario,
+                unidad_pago: empleado.unidad_pago,
+                fecha_ingreso: dataForm.fecha_ingreso,
+                fecha_salida: dataForm.fecha_salida,
+                motivo_salida: dataForm.motivo_salida,
+                tipo_preaviso: dataForm.tipo_preaviso,
+                saldo_vacaciones: dataForm.saldo_vacaciones,
+                dias_laborados: calculo.diasLaborados,
+                promedio_diario: calculo.promedioSalarioDiario,
+                monto_cesantia: calculo.montoCesantia,
+                monto_preaviso: calculo.montoPreaviso,
+                monto_aguinaldo: calculo.montoAguinaldo,
+                monto_vacaciones: calculo.montoVacaciones,
+                monto_total: calculo.montoTotal,
+                payload: datosSalida,
+            })
+
+            if (!registro.ok) {
+                notificador.showToastError(registro.error ?? "No se pudo registrar la liquidación.")
+                return
+            }
+
+            // REQ-LIQ-016: PDF al procesar
+            const pdf = await descargarPDF(datosSalida)
+            if (!pdf.ok) {
+                notificador.showToastError(pdf.error ?? "No se pudo generar el PDF.")
+                return
+            }
+
+            notificador.showToastSucces("Proceso finalizado con exito!!")
+        } finally {
+            setLoadingInfo(false)
         }
-
-
-        const response = await fetch(`/api/carbone`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(datosSalida),
-        });
-
-
-
-        const mblob = await response.blob()
-
-
-        // Crear una URL temporal para el blob recibido
-        const url = window.URL.createObjectURL(mblob);
-        // Crear un elemento <a> para iniciar la descarga
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "reporte.pdf"; // Nombre del archivo a descargar
-        document.body.appendChild(a);
-        a.click();
-        // Limpiar: remover el elemento y liberar la URL creada
-        a.remove();
-        window.URL.revokeObjectURL(url);
-
-        setLoadingInfo(false)
-        notificador.showToastSucces("Proceso finalizado con exito!!")
 
 
     }
@@ -407,328 +465,16 @@ export default function Liquidacion() {
 
                 <div className="flex flex-col gap-2">
 
-                    <div className=" flex flex-col gap-2 border-b pb-2 md:flex-row md:border-b-0  md:pb-0" >
-                        <div>
-                            <input
-                                type="checkbox"
-                                name="aplica"
-                                id=""
-                                onChange={(e) => handleAplicaChanges(e, 0)}
-                                checked={dataForm.salarios[0].aplica}
-                            />
-                        </div>
-                        <div className="flex flex-1 flex-row gap-2 items-center">
-                            <TextInput
-                                placeholder="Salario 1"
-                                type="number"
-                                value={dataForm.salarios[0].salario == 0 ? '' : dataForm.salarios[0].salario}
-                                onChange={(e) => handleChanges(e, 0)}
-                                name="salario"
-                            />
-                            <ToggleSwitch
-                                label="Aplica Aguinaldo"
-                                checked={dataForm.salarios[0].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(0, value)}
-                            />
-                        </div>
-
-                        <div className="flex flex-1 flex-row gap-2 items-center">
-                            <TextInput
-                                placeholder="Ult. día Lab"
-                                type="number"
-                                value={dataForm.salarios[0].last_day_work == 0 ? '' : dataForm.salarios[0].last_day_work}
-                                onChange={(e) => handleChanges(e, 0)}
-                                name="last_day_work" />
-                            <TextInput
-                                className="w-24"
-                                placeholder="Mes"
-                                type="number"
-                                value={dataForm.salarios[0].mes == 0 ? '' : dataForm.salarios[0].mes}
-                                onChange={(e) => handleChanges(e, 0)}
-                                name="mes" />
-
-                            <TextInput
-                                className="w-24"
-                                placeholder="Año"
-                                type="number"
-                                value={dataForm.salarios[0].year == 0 ? '' : dataForm.salarios[0].year}
-                                onChange={(e) => handleChanges(e, 0)}
-                                name="year" />
-
-                        </div>
-
-
-                    </div>
-
-                    <div className=" flex flex-col gap-2 border-b pb-2 md:flex-row md:border-b-0  md:pb-0" >
-                        <div>
-                            <input
-                                type="checkbox"
-                                name="aplica"
-                                id=""
-                                onChange={(e) => handleAplicaChanges(e, 1)}
-                                checked={dataForm.salarios[1].aplica}
-                            />
-                        </div>
-                        <div className="flex flex-1 flex-row gap-2 items-center">
-                            <TextInput
-                                placeholder="Salario 2"
-                                type="number"
-                                value={dataForm.salarios[1].salario == 0 ? '' : dataForm.salarios[1].salario}
-                                onChange={(e) => handleChanges(e, 1)}
-                                name="salario"
-                            />
-
-                            <ToggleSwitch label="Aplica Aguinaldo"
-                                checked={dataForm.salarios[1].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(1, value)}
-                            />
-                        </div>
-
-                        <div className="flex flex-1 flex-row gap-2 items-center">
-                            <TextInput
-                                placeholder="Ult. día Lab"
-                                type="number"
-                                value={dataForm.salarios[1].last_day_work == 0 ? '' : dataForm.salarios[1].last_day_work}
-                                onChange={(e) => handleChanges(e, 1)}
-                                name="last_day_work" />
-                            <TextInput
-                                className="w-24"
-                                placeholder="Mes"
-                                type="number"
-                                value={dataForm.salarios[1].mes == 0 ? '' : dataForm.salarios[1].mes}
-                                onChange={(e) => handleChanges(e, 1)}
-                                name="mes" />
-
-                            <TextInput
-                                className="w-24"
-                                placeholder="Año"
-                                type="number"
-                                value={dataForm.salarios[1].year == 0 ? '' : dataForm.salarios[1].year}
-                                onChange={(e) => handleChanges(e, 1)}
-                                name="year" />
-
-                        </div>
-
-
-                    </div>
-
-                    <div className=" flex flex-col gap-2 border-b pb-2 md:flex-row md:border-b-0  md:pb-0" >
-                        <div>
-                            <input
-                                type="checkbox"
-                                name="aplica"
-                                id=""
-                                onChange={(e) => handleAplicaChanges(e, 2)}
-                                checked={dataForm.salarios[2].aplica}
-                            />
-                        </div>
-                        <div className="flex flex-1 flex-row gap-2 items-center">
-                            <TextInput
-                                placeholder="Salario 3"
-                                type="number"
-                                value={dataForm.salarios[2].salario == 0 ? '' : dataForm.salarios[2].salario}
-                                onChange={(e) => handleChanges(e, 2)}
-                                name="salario"
-                            />
-
-                            <ToggleSwitch label="Aplica Aguinaldo"
-                                checked={dataForm.salarios[2].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(2, value)}
-                            />
-                        </div>
-
-                        <div className="flex flex-1 flex-row gap-2 items-center">
-                            <TextInput
-                                placeholder="Ult. día Lab"
-                                type="number"
-                                value={dataForm.salarios[2].last_day_work == 0 ? '' : dataForm.salarios[2].last_day_work}
-                                onChange={(e) => handleChanges(e, 2)}
-                                name="last_day_work" />
-                            <TextInput
-                                className="w-24"
-                                placeholder="Mes"
-                                type="number"
-                                value={dataForm.salarios[2].mes == 0 ? '' : dataForm.salarios[2].mes}
-                                onChange={(e) => handleChanges(e, 2)}
-                                name="mes" />
-
-                            <TextInput
-                                className="w-24"
-                                placeholder="Año"
-                                type="number"
-                                value={dataForm.salarios[2].year == 0 ? '' : dataForm.salarios[2].year}
-                                onChange={(e) => handleChanges(e, 2)}
-                                name="year" />
-
-
-                        </div>
-
-
-                    </div>
-
-                    <div className=" flex flex-col gap-2 border-b pb-2 md:flex-row md:border-b-0  md:pb-0" >
-                        <div>
-                            <input
-                                type="checkbox"
-                                name="aplica"
-                                id=""
-                                onChange={(e) => handleAplicaChanges(e, 3)}
-                                checked={dataForm.salarios[3].aplica}
-                            />
-                        </div>
-
-                        <div className="flex flex-1 flex-row gap-2 items-center">
-                            <TextInput
-                                placeholder="Salario 4"
-                                type="number"
-                                value={dataForm.salarios[3].salario == 0 ? '' : dataForm.salarios[3].salario}
-                                onChange={(e) => handleChanges(e, 3)}
-                                name="salario"
-                            />
-
-                            <ToggleSwitch label="Aplica Aguinaldo"
-                                checked={dataForm.salarios[3].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(3, value)}
-                            />
-                        </div>
-
-                        <div className="flex flex-1 flex-row gap-2 items-center">
-                            <TextInput
-                                placeholder="Ult. día Lab"
-                                type="number"
-                                value={dataForm.salarios[3].last_day_work == 0 ? '' : dataForm.salarios[3].last_day_work}
-                                onChange={(e) => handleChanges(e, 3)}
-                                name="last_day_work" />
-                            <TextInput
-                                className="w-24"
-                                placeholder="Mes"
-                                type="number"
-                                value={dataForm.salarios[3].mes == 0 ? '' : dataForm.salarios[3].mes}
-                                onChange={(e) => handleChanges(e, 3)}
-                                name="mes" />
-
-                            <TextInput
-                                className="w-24"
-                                placeholder="Año"
-                                type="number"
-                                value={dataForm.salarios[3].year == 0 ? '' : dataForm.salarios[3].year}
-                                onChange={(e) => handleChanges(e, 3)}
-                                name="year" />
-
-                        </div>
-
-
-                    </div>
-
-                    <div className=" flex flex-col gap-2 border-b pb-2 md:flex-row md:border-b-0  md:pb-0" >
-                        <div>
-                            <input
-                                type="checkbox"
-                                name="aplica"
-                                id=""
-                                onChange={(e) => handleAplicaChanges(e, 4)}
-                                checked={dataForm.salarios[4].aplica}
-                            />
-                        </div>
-                        <div className="flex flex-1 flex-row gap-2 items-center">
-                            <TextInput
-                                placeholder="Salario 5"
-                                type="number"
-                                value={dataForm.salarios[4].salario == 0 ? '' : dataForm.salarios[4].salario}
-                                onChange={(e) => handleChanges(e, 4)}
-                                name="salario"
-                            />
-
-                            <ToggleSwitch label="Aplica Aguinaldo"
-                                checked={dataForm.salarios[4].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(4, value)}
-                            />
-                        </div>
-
-                        <div className="flex flex-1 flex-row gap-2 items-center">
-                            <TextInput
-                                placeholder="Ult. día Lab"
-                                type="number"
-                                value={dataForm.salarios[4].last_day_work == 0 ? '' : dataForm.salarios[4].last_day_work}
-                                onChange={(e) => handleChanges(e, 4)}
-                                name="last_day_work" />
-                            <TextInput
-                                className="w-24"
-                                placeholder="Mes"
-                                type="number"
-                                value={dataForm.salarios[4].mes == 0 ? '' : dataForm.salarios[4].mes}
-                                onChange={(e) => handleChanges(e, 4)}
-                                name="mes" />
-
-                            <TextInput
-                                className="w-24"
-                                placeholder="Año"
-                                type="number"
-                                value={dataForm.salarios[4].year == 0 ? '' : dataForm.salarios[4].year}
-                                onChange={(e) => handleChanges(e, 4)}
-                                name="year" />
-
-
-                        </div>
-
-
-                    </div>
-
-                    <div className=" flex flex-col gap-2 border-b pb-2 md:flex-row md:border-b-0  md:pb-0" >
-                        <div>
-                            <input
-                                type="checkbox"
-                                name="aplica"
-                                id=""
-                                onChange={(e) => handleAplicaChanges(e, 5)}
-                                checked={dataForm.salarios[5].aplica}
-                            />
-                        </div>
-
-                        <div className="flex flex-1 flex-row gap-2 items-center">
-                            <TextInput
-                                placeholder="Salario 6"
-                                type="number"
-                                value={dataForm.salarios[5].salario == 0 ? '' : dataForm.salarios[5].salario}
-                                onChange={(e) => handleChanges(e, 5)}
-                                name="salario"
-                            />
-
-                            <ToggleSwitch label="Aplica Aguinaldo"
-                                checked={dataForm.salarios[5].aplica_aguinaldo}
-                                onChange={(value) => handleToggleChanges(5, value)}
-                            />
-                        </div>
-
-                        <div className="flex flex-1 flex-row gap-2 items-center">
-                            <TextInput
-                                placeholder="Ult. día Lab"
-                                type="number"
-                                value={dataForm.salarios[5].last_day_work == 0 ? '' : dataForm.salarios[5].last_day_work}
-                                onChange={(e) => handleChanges(e, 5)}
-                                name="last_day_work" />
-                            <TextInput
-                                className="w-24"
-                                placeholder="Mes"
-                                type="number"
-                                value={dataForm.salarios[5].mes == 0 ? '' : dataForm.salarios[5].mes}
-                                onChange={(e) => handleChanges(e, 5)}
-                                name="mes" />
-
-                            <TextInput
-                                className="w-24"
-                                placeholder="Año"
-                                type="number"
-                                value={dataForm.salarios[5].year == 0 ? '' : dataForm.salarios[5].year}
-                                onChange={(e) => handleChanges(e, 5)}
-                                name="year" />
-
-
-                        </div>
-
-
-                    </div>
+                    {dataForm.salarios.map((salario, index) => (
+                        <FilaSalario
+                            key={index}
+                            index={index}
+                            salario={salario}
+                            onAplicaChange={handleAplicaChanges}
+                            onAguinaldoChange={handleToggleChanges}
+                            onSalarioChange={handleChanges}
+                        />
+                    ))}
 
 
 

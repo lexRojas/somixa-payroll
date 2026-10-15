@@ -197,6 +197,56 @@ export function calcularDiferenciaFechas(
 }
 
 /**
+ * Calcula los días laborados entre dos fechas según la unidad de pago.
+ *
+ * Regla (REQ-LIQ-001 / REQ-LIQ-002):
+ * - unidad_pago = 2 (Monto Mensual): todos los días calendario.
+ * - unidad_pago = 1 (Hora): se excluyen los domingos que no tengan horas
+ *   laboradas registradas (se informan mediante `domingosLaborados`).
+ *
+ * @param fecha_inicio Fecha de ingreso en formato yyyy-MM-dd
+ * @param fecha_final Fecha de salida en formato yyyy-MM-dd
+ * @param unidad_pago 1 = Hora, 2 = Monto Mensual
+ * @param domingosLaborados Cantidad de domingos del período con registro de horas
+ * @returns Cantidad de días laborados (mínimo 0)
+ */
+export function calcularDiasLaborados(
+  fecha_inicio: string,
+  fecha_final: string,
+  unidad_pago: number,
+  domingosLaborados = 0,
+): number {
+  const inicio = dateFromISOString(fecha_inicio);
+  const final = dateFromISOString(fecha_final);
+
+  if (final.getTime() < inicio.getTime()) {
+    return 0;
+  }
+
+  const MS_POR_DIA = 1000 * 60 * 60 * 24;
+  const diasTotales =
+    Math.round((final.getTime() - inicio.getTime()) / MS_POR_DIA) + 1;
+
+  // Pago mensual (y cualquier otra unidad distinta de Hora): mes completo.
+  if (unidad_pago !== 1) {
+    return diasTotales;
+  }
+
+  // Pago por hora: contar los domingos del período.
+  let domingosTotales = 0;
+  const actual = new Date(inicio);
+  while (actual.getTime() <= final.getTime()) {
+    if (actual.getDay() === 0) {
+      domingosTotales++;
+    }
+    actual.setDate(actual.getDate() + 1);
+  }
+
+  const domingosExcluidos = Math.max(domingosTotales - domingosLaborados, 0);
+  return Math.max(diasTotales - domingosExcluidos, 0);
+}
+
+/**
  * Retorna el dia de la semana
  * @param dia
  * @param mes

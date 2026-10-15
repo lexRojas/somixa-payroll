@@ -58,7 +58,6 @@ export default function Form_Persona() {
     poliza_numero_poliza: "",
     proyecto_presupuesto: 0,
     puesto_idpuesto: 1,
-    terminacion_idterminacion: 0,
     unidad_pago: 1,
     tipo_jornada: 2
 
@@ -198,7 +197,6 @@ export default function Form_Persona() {
         poliza_numero_poliza: select_poliza.current!.value,
         proyecto_presupuesto: Number.parseInt(select_proyecto.current!.value),
         puesto_idpuesto: Number.parseInt(select_puesto.current!.value),
-        terminacion_idterminacion: null,
         unidad_pago: dataForm.unidad_pago,
         idempleado: 0,
         fecha_exclusion: null,

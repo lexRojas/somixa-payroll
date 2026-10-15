@@ -41,7 +41,6 @@ export async function POST(req: Request) {
       proyecto_presupuesto,
       puesto_idpuesto,
       unidad_pago,
-      terminacion_idterminacion,
       tipo_jornada,
     } = body;
 
@@ -85,7 +84,6 @@ export async function POST(req: Request) {
           poliza_numero_poliza,
           proyecto_presupuesto,
           puesto_idpuesto,
-          terminacion_idterminacion,
           unidad_pago: nUnidad_Pago,
         },
       });
