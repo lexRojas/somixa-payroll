@@ -1,9 +1,7 @@
 "use server";
 
-import { PrismaClient } from "@prisma/client";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
-
-const prisma = new PrismaClient();
+import prisma from "@/app/lib/prisma";
 
 export type RegistroPago = {
   idregistropagos: number;
@@ -114,7 +112,5 @@ group by     rp.empleado_idempleado,
     } else {
       return { error: "Error desconocido" + error };
     }
-  } finally {
-    prisma.$disconnect();
   }
 }

@@ -27,9 +27,16 @@
 - `prisma/migrations/`: historial de migraciones.
 - `prisma/sql/`: consultas y vistas SQL.
 
-La implementación observada utiliza principalmente Route Handlers. Existe
-`src/controller/serverAction.ts`, pero su uso real debe inventariarse antes de
-tomar decisiones de migración.
+La implementación observada utiliza principalmente Route Handlers. Coexisten
+Server Actions internos en `src/app/lib/actions/` (por ejemplo
+`periodoPago.ts` y `liquidacion.ts`); cualquier migración adicional debe
+planificarse con su propia especificación.
+
+El acceso a Prisma se centraliza en `src/app/lib/prisma.ts`: reutiliza un
+singleton mediante `globalThis` durante las recargas de desarrollo y mantiene
+una instancia por proceso o contexto de servidor en producción. Los
+consumidores no deben construir clientes locales ni ejecutar `$disconnect()`
+al finalizar solicitudes individuales.
 
 ## Decisiones vigentes
 
@@ -55,9 +62,10 @@ tomar decisiones de migración.
 - El script `lint` usa `next lint`; se debe validar su compatibilidad con
   Next.js 16.
 - El proxy JWT excluye las rutas `/api`; la protección de cada endpoint debe
-  revisarse antes de asumir que las APIs están autenticadas.
-- La instancia de Prisma observada se crea directamente y no usa un singleton
-  para entornos con recarga en desarrollo.
+  revisarse antes de asumir que las APIs están autenticadas. `POST /api/carbone`
+  verifica la sesión de forma independiente desde la spec 003 (401 sin cookie).
+- `pnpm build` está bloqueado por un problema preexistente de Prisma/Typed SQL;
+  la validación de compilación efectiva es `pnpm exec tsc --noEmit`.
 
 ## Comandos declarados
 

@@ -1,25 +1,8 @@
 "use server";
 
-import { PrismaClient, Prisma } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
-
-/**
- * Evita crear múltiples conexiones de Prisma durante el desarrollo
- * cuando Next.js realiza recargas automáticas.
- */
-const globalForPrisma = globalThis as unknown as {
-  prisma?: PrismaClient;
-};
-
-const prisma =
-  globalForPrisma.prisma ??
-  new PrismaClient({
-    log: ["error"],
-  });
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+import prisma from "@/app/lib/prisma";
 
 export type SalarioAnualEmpleado = {
   cedula: string;
