@@ -274,10 +274,13 @@ model LibroSalarios {
   dias_FER                    Int                @default(0)
   dias_TRA                    Int                @default(0)
   dias_VAC                    Int                @default(0)
+  configuracion_version_id    Int?
   LibroDeducciones            LibroDeducciones[]
   empleado                    Empleado           @relation(fields: [empleado_idempleado], references: [idempleado])
+  configuracionVersion        ConfiguracionSistemaVersion? @relation(fields: [configuracion_version_id], references: [id], onDelete: Restrict)
 
   @@index([empleado_idempleado], map: "LibroSalarios_empleado_idempleado_fkey")
+  @@index([configuracion_version_id], map: "LibroSalarios_configuracion_version_id_fkey")
 }
 
 model LibroDeducciones {
@@ -320,7 +323,7 @@ model RegistoPagos {
   tipo_pago                 String? @db.VarChar(3)
   empleado_idempleado       Int
   periodopago_idperiodopago String  @db.VarChar(8)
-  horas_almuerzo            Int     @default(1)
+  horas_almuerzo            Float   @default(1)
 }
 
 model DeduccionesParticulares {
@@ -361,8 +364,46 @@ model LibroSalariosCCSS {
   dias_TRA                    Int      @default(0)
   dias_VAC                    Int      @default(0)
   idlibrosalariosCCSS         Int      @id @default(autoincrement())
+  configuracion_version_id    Int?
   empleado                    Empleado @relation(fields: [empleado_idempleado], references: [idempleado])
+  configuracionVersion        ConfiguracionSistemaVersion? @relation(fields: [configuracion_version_id], references: [id], onDelete: Restrict)
 
   @@index([empleado_idempleado], map: "LibroSalariosCCSS_empleado_idempleado_fkey")
+  @@index([configuracion_version_id], map: "LibroSalariosCCSS_configuracion_version_id_fkey")
+}
+
+model ConfiguracionSistema {
+  id                 Int                         @id
+  version_vigente_id Int                         @unique
+  versionVigente     ConfiguracionSistemaVersion @relation("VersionVigente", fields: [version_vigente_id], references: [id], onDelete: Restrict)
+}
+
+model ConfiguracionSistemaVersion {
+  id                   Int                      @id @default(autoincrement())
+  numero               Int                      @unique
+  factor_horas_extras  Decimal                  @db.Decimal(6, 3)
+  factor_horas_dobles  Decimal                  @db.Decimal(6, 3)
+  factor_horas_triples Decimal                  @db.Decimal(6, 3)
+  horas_feriado        Decimal                  @db.Decimal(5, 2)
+  creado_por           String                   @db.VarChar(191)
+  fecha_creacion       DateTime                 @default(now())
+  horarios             HorarioSistemaVersion[]
+  vigenteEn            ConfiguracionSistema?    @relation("VersionVigente")
+  librosSalarios       LibroSalarios[]
+  librosSalariosCCSS   LibroSalariosCCSS[]
+}
+
+model HorarioSistemaVersion {
+  id                       Int                          @id @default(autoincrement())
+  configuracion_version_id Int
+  dia_semana               Int
+  laborable                Boolean
+  hora_entrada             String                       @db.VarChar(5)
+  hora_salida              String                       @db.VarChar(5)
+  horas_almuerzo           Decimal                      @db.Decimal(5, 2)
+  configuracion            ConfiguracionSistemaVersion @relation(fields: [configuracion_version_id], references: [id], onDelete: Restrict)
+
+  @@unique([configuracion_version_id, dia_semana])
+  @@index([configuracion_version_id], map: "HorarioSistemaVersion_configuracion_version_id_fkey")
 }
 

@@ -48,6 +48,7 @@ export async function POST(req: Request) {
       dias_AUS,
       dias_VAC,
       dias_FER,
+      configuracion_version_id,
     } = body;
 
     const data = await prisma.libroSalarios.create({
@@ -76,6 +77,7 @@ export async function POST(req: Request) {
         dias_AUS,
         dias_VAC,
         dias_FER,
+        configuracion_version_id,
       },
     });
 

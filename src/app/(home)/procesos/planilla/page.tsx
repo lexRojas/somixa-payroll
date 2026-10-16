@@ -22,6 +22,9 @@ import { guardarRegistroPagos, loadRegistroPagos } from "@/controller/registro_p
 import { calcularDiferenciaEnHoras, convertDateFromString, convertDateToYYYYMMDD, formatDateDDMM } from "@/scripts/tools";
 import { serverAction_getTipoPagoFromCalendar } from "@/controller/serverAction";
 import useInactivityLogout from "@/app/lib/hooks";
+import { obtenerConfiguracionVigenteAction } from "@/app/lib/actions/configuracionSistema";
+import type { ConfiguracionSistemaDTO } from "@/modelos/configuracionSistema";
+import { calcularDuracionJornada, construirJornadaInicial } from "@/scripts/configuracionSistema";
 
 //Cargo el tipo de letra del titulo 
 const roboto = Roboto_Condensed({
@@ -144,6 +147,7 @@ export default function Form_Persona() {
   const [loadingInfo, setLoadingInfo] = useState(false)
   const [asistencia, setAsistencia] = useState<Asistencia[]>([])
   const [periodoPagoActivo, setPeriodoPagoActivo] = useState<PeriodoPago>()
+  const [configuracionSistema, setConfiguracionSistema] = useState<ConfiguracionSistemaDTO | null>(null)
   const [errorStr, setError] = useState('')
   const [validacion_OK, setValidacion] = useState(false)
 
@@ -159,7 +163,7 @@ export default function Form_Persona() {
     const { name, value } = e.target;
     setDataForm((prevState) => ({
       ...prevState,
-      [name]: name.includes("almuerzo") ? Number.parseInt(value) : value
+      [name]: name.includes("almuerzo") ? Number.parseFloat(value) : value
     }))
 
     const flagError11 = (name == 'horainicio1' && value && dataForm.horaFinal1) ? errorHoras(value, dataForm.horaFinal1) : false
@@ -238,16 +242,26 @@ export default function Form_Persona() {
 
       setLoadingInfo(true)
 
-      const asistencia: Asistencia[] = await loadAsistencia()
-      const periodoPagoActivo: PeriodoPago = await loadPeriodoPagoActivo()
+      const [asistencia, periodoPagoActivo, resultadoConfiguracion] = await Promise.all([
+        loadAsistencia() as Promise<Asistencia[]>,
+        loadPeriodoPagoActivo() as Promise<PeriodoPago>,
+        obtenerConfiguracionVigenteAction(),
+      ])
+
+      if (!resultadoConfiguracion.ok) {
+        notificador.showToastError(resultadoConfiguracion.error)
+        setLoadingInfo(false)
+        return
+      }
 
 
       const fechaEvento = periodoPagoActivo.fechainicio!;
 
-      fijarJornadaInicial(fechaEvento, 0, periodoPagoActivo.idperiodopago)
+      fijarJornadaInicial(fechaEvento, 0, periodoPagoActivo.idperiodopago, resultadoConfiguracion.data)
 
       setAsistencia(asistencia)
       setPeriodoPagoActivo(periodoPagoActivo)
+      setConfiguracionSistema(resultadoConfiguracion.data)
       setLoadingInfo(false)
 
     }
@@ -275,13 +289,31 @@ export default function Form_Persona() {
     if (validacion_OK) {
 
 
-      const hh_1 = calcularDiferenciaEnHoras(dataForm.horaInicio1, dataForm.horaFinal1) - dataForm.almuerzo1
-      const hh_2 = calcularDiferenciaEnHoras(dataForm.horaInicio2, dataForm.horaFinal2) - dataForm.almuerzo2
-      const hh_3 = calcularDiferenciaEnHoras(dataForm.horaInicio3, dataForm.horaFinal3) - dataForm.almuerzo3
-      const hh_4 = calcularDiferenciaEnHoras(dataForm.horaInicio4, dataForm.horaFinal4) - dataForm.almuerzo4
-      const hh_5 = calcularDiferenciaEnHoras(dataForm.horaInicio5, dataForm.horaFinal5) - dataForm.almuerzo5
-      const hh_6 = calcularDiferenciaEnHoras(dataForm.horaInicio6, dataForm.horaFinal6) - dataForm.almuerzo6
-      const hh_7 = calcularDiferenciaEnHoras(dataForm.horaInicio7, dataForm.horaFinal7) - dataForm.almuerzo7
+      const horasDia = (
+        asistenciaDia: string,
+        inicio: string,
+        final: string,
+        almuerzo: number,
+      ) => asistenciaDia === "TRA"
+        ? calcularDuracionJornada(inicio, final, almuerzo)
+        : 0
+
+      const horasCalculadas = [
+        horasDia(dataForm.asistencia1, dataForm.horaInicio1, dataForm.horaFinal1, dataForm.almuerzo1),
+        horasDia(dataForm.asistencia2, dataForm.horaInicio2, dataForm.horaFinal2, dataForm.almuerzo2),
+        horasDia(dataForm.asistencia3, dataForm.horaInicio3, dataForm.horaFinal3, dataForm.almuerzo3),
+        horasDia(dataForm.asistencia4, dataForm.horaInicio4, dataForm.horaFinal4, dataForm.almuerzo4),
+        horasDia(dataForm.asistencia5, dataForm.horaInicio5, dataForm.horaFinal5, dataForm.almuerzo5),
+        horasDia(dataForm.asistencia6, dataForm.horaInicio6, dataForm.horaFinal6, dataForm.almuerzo6),
+        horasDia(dataForm.asistencia7, dataForm.horaInicio7, dataForm.horaFinal7, dataForm.almuerzo7),
+      ]
+
+      if (horasCalculadas.some((horas) => horas === null || horas <= 0 && horas !== 0 || horas > 24)) {
+        notificador.showToastError("Existe una jornada con duración inválida")
+        return
+      }
+
+      const [hh_1, hh_2, hh_3, hh_4, hh_5, hh_6, hh_7] = horasCalculadas as number[]
 
 
       const tipopago1 = await serverAction_getTipoPagoFromCalendar(dataForm.fecha1)
@@ -452,37 +484,14 @@ export default function Form_Persona() {
 
       const fechaInicio = periodoPagoActivo!.fechainicio!
 
-      fijarJornadaInicial(fechaInicio, persona.idempleado, periodoPagoActivo!.idperiodopago)
-
-
-
-      setDataForm((prev) => ({
-        ...prev,
-
-        horaInicio1: myDiasHabiles.dia1 ? "07:00" : "00:00",
-        horaInicio2: myDiasHabiles.dia2 ? "07:00" : "00:00",
-        horaInicio3: myDiasHabiles.dia3 ? "07:00" : "00:00",
-        horaInicio4: myDiasHabiles.dia4 ? "07:00" : "00:00",
-        horaInicio5: myDiasHabiles.dia5 ? "07:00" : "00:00",
-        horaInicio6: myDiasHabiles.dia6 ? "07:00" : "00:00",
-        horaInicio7: myDiasHabiles.dia7 ? "07:00" : "00:00",
-
-        horaFinal1: myDiasHabiles.dia1 ? "17:00" : "00:00",
-        horaFinal2: myDiasHabiles.dia2 ? "12:00" : "00:00",
-        horaFinal3: myDiasHabiles.dia3 ? "17:00" : "00:00",
-        horaFinal4: myDiasHabiles.dia4 ? "17:00" : "00:00",
-        horaFinal5: myDiasHabiles.dia5 ? "17:00" : "00:00",
-        horaFinal6: myDiasHabiles.dia6 ? "17:00" : "00:00",
-        horaFinal7: myDiasHabiles.dia7 ? "17:00" : "00:00",
-
-        almuerzo1: myDiasHabiles.dia1 ? 1 : 0,
-        almuerzo2: myDiasHabiles.dia2 ? 1 : 0,
-        almuerzo3: myDiasHabiles.dia3 ? 1 : 0,
-        almuerzo4: myDiasHabiles.dia4 ? 1 : 0,
-        almuerzo5: myDiasHabiles.dia5 ? 1 : 0,
-        almuerzo6: myDiasHabiles.dia6 ? 1 : 0,
-        almuerzo7: myDiasHabiles.dia7 ? 1 : 0,
-      }))
+      if (configuracionSistema) {
+        fijarJornadaInicial(
+          fechaInicio,
+          persona.idempleado,
+          periodoPagoActivo!.idperiodopago,
+          configuracionSistema,
+        )
+      }
 
 
 
@@ -519,71 +528,17 @@ export default function Form_Persona() {
   }
 
   const errorHoras = (horaInicio: string, horaFinal: string): boolean => {
-
-    const hhInicio = new Date(`1970-01-01T${horaInicio}:00`);
-    const hhFinal = new Date(`1970-01-01T${horaFinal}:00`);
-
-    return hhFinal < hhInicio
+    return calcularDuracionJornada(horaInicio, horaFinal, 0) === null
   }
 
 
-  const fijarJornadaInicial = (fecha: string, idempleado: number, idperiodopago: string) => {
-
-    // Obtener el día, mes y año
-    const dd = convertDateFromString(fecha).getUTCDate();
-    const mm = convertDateFromString(fecha).getMonth(); // Los meses comienzan en 0
-    const yy = convertDateFromString(fecha).getFullYear();
-
-    const dia1 = new Date(yy, mm, dd)
-    const dia2 = new Date(yy, mm, dd + 1)
-    const dia3 = new Date(yy, mm, dd + 2)
-    const dia4 = new Date(yy, mm, dd + 3)
-    const dia5 = new Date(yy, mm, dd + 4)
-    const dia6 = new Date(yy, mm, dd + 5)
-    const dia7 = new Date(yy, mm, dd + 6)
-
-
-    setDataForm({
-      ...dataForm,
-
-      idempleado: idempleado,
-      idperiodopago: idperiodopago,
-
-      fecha1: convertDateToYYYYMMDD(dia1),
-      fecha2: convertDateToYYYYMMDD(dia2),
-      fecha3: convertDateToYYYYMMDD(dia3),
-      fecha4: convertDateToYYYYMMDD(dia4),
-      fecha5: convertDateToYYYYMMDD(dia5),
-      fecha6: convertDateToYYYYMMDD(dia6),
-      fecha7: convertDateToYYYYMMDD(dia7),
-
-      horaInicio1: "07:00",
-      horaInicio2: "07:00",
-      horaInicio3: "00:00",
-      horaInicio4: "07:00",
-      horaInicio5: "07:00",
-      horaInicio6: "07:00",
-      horaInicio7: "07:00",
-
-      horaFinal1: "17:00",
-      horaFinal2: "12:00",
-      horaFinal3: "00:00",
-      horaFinal4: "17:00",
-      horaFinal5: "17:00",
-      horaFinal6: "17:00",
-      horaFinal7: "17:00",
-
-      almuerzo1: 1,
-      almuerzo2: 0,
-      almuerzo3: 1,
-      almuerzo4: 1,
-      almuerzo5: 1,
-      almuerzo6: 1,
-      almuerzo7: 1,
-    })
-
-    //setDataForm(newJornadaInicial)
-
+  const fijarJornadaInicial = (
+    fecha: string,
+    idempleado: number,
+    idperiodopago: string,
+    configuracion: ConfiguracionSistemaDTO,
+  ) => {
+    setDataForm(construirJornadaInicial(fecha, idempleado, idperiodopago, configuracion))
   }
 
   //Diseño de pagina completo

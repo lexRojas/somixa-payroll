@@ -15,6 +15,7 @@ import { procesarPlanilla, verPlanilla } from "@/scripts/generar_planilla_ccss";
 import { serverAction_getReporteCCSS } from "@/controller/serverAction";
 import jsonToExcel from "@/app/lib/excel";
 import useInactivityLogout from "@/app/lib/hooks";
+import notify from "@/scripts/notify";
 
 
 //Cargo el tipo de letra del titulo 
@@ -66,6 +67,7 @@ export default function Form_Persona() {
 
   //Monto el navegador para ir a diferentes rutas
   const navegate = useRouter()
+  const notificador = new notify()
 
 
   const blankDataTable: DataTable_type[] = [{
@@ -189,7 +191,9 @@ export default function Form_Persona() {
       periodoCCSS_month,
     )
 
-    if (response) {
+    if (response.error) {
+      notificador.showToastError(response.error)
+    } else {
       cargarPlanilla(response.dataTable)
     }
 

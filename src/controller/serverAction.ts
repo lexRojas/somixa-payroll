@@ -12,6 +12,8 @@ import {
   vista_empleado,
   vista_planila_ccss,
 } from "@prisma/client/sql";
+import { obtenerUsuarioSesion } from "@/app/lib/auth/session";
+import { obtenerConfiguracionVigente } from "@/app/lib/services/configuracionSistema";
 
 // Obtener todos los empleados (maestro completo)
 export async function serverAction_getMaestroEmpleadosAll(activo = 1) {
@@ -419,6 +421,15 @@ export const serverAction_getDetallePagosDiarios = async (
 ) => {
   const salida_reporte: dato_reporte_type[] = [];
 
+  if (!(await obtenerUsuarioSesion())) return salida_reporte;
+
+  let configuracion;
+  try {
+    configuracion = await obtenerConfiguracionVigente();
+  } catch {
+    return salida_reporte;
+  }
+
   // Cargar informacion necesaria
 
   const { primerDia, ultimoDia } = obtenerPrimerYUltimoDia(
@@ -642,7 +653,7 @@ export const serverAction_getDetallePagosDiarios = async (
               IFNULL(SUM(CASE WHEN c.tipo_pago = 'POD' THEN rp.horas_extras END), 0) AS horas_ext,    
               IFNULL(SUM(CASE WHEN c.tipo_pago = 'PDB' THEN rp.horas_ordinarias END), 0) AS horas_dobles,  
               IFNULL(SUM(CASE WHEN c.tipo_pago = 'PDB' THEN rp.horas_extras END), 0) AS horas_triples,    
-              IFNULL(SUM(CASE WHEN c.tipo_pago = 'FPO' THEN 8 END), 0) AS horas_feriado 
+              IFNULL(SUM(CASE WHEN c.tipo_pago = 'FPO' THEN ${configuracion.horasFeriado} END), 0) AS horas_feriado
           FROM planillas.RegistoPagos rp 
           INNER JOIN planillas.Calendario c ON DATE(c.fecha) = DATE(rp.fecha) 
           WHERE 
@@ -694,9 +705,9 @@ export const serverAction_getDetallePagosDiarios = async (
 
         monto_salario_bruto_periodo =
           horas_ordinarias_periodo * salario_hora +
-          horas_extras_periodo * salario_hora * 1.5 +
-          horas_dobles * salario_hora * 2 +
-          (horas_triples_periodo * salario_hora * 3 +
+          horas_extras_periodo * salario_hora * configuracion.factorHorasExtras +
+          horas_dobles * salario_hora * configuracion.factorHorasDobles +
+          (horas_triples_periodo * salario_hora * configuracion.factorHorasTriples +
             horas_feriadosobl_periodo * salario_hora);
 
         newDato_Reporte.registro_pago_periodo.push({
@@ -756,8 +767,8 @@ export const serverAction_getDetallePagosDiarios = async (
           horas_extras_periodo += registro_pago.horas_extras;
 
           //Suma las horas del feriado para pago a promedio
-          horas_feriadosobl = horas_feriadosobl + 8;
-          horas_feriadosobl_periodo += 8;
+          horas_feriadosobl = horas_feriadosobl + configuracion.horasFeriado;
+          horas_feriadosobl_periodo += configuracion.horasFeriado;
         }
       } // IF : Dia =TRA
 
@@ -777,8 +788,8 @@ export const serverAction_getDetallePagosDiarios = async (
             //dia feriado de pago obligatorio
 
             //Suma las horas del feriado para pago a promedio
-            horas_feriadosobl = 8;
-            horas_feriadosobl_periodo += 8;
+            horas_feriadosobl = configuracion.horasFeriado;
+            horas_feriadosobl_periodo += configuracion.horasFeriado;
           }
         }
       }
@@ -840,9 +851,9 @@ export const serverAction_getDetallePagosDiarios = async (
     }
     monto_salario_bruto_periodo =
       horas_ordinarias_periodo * salario_hora +
-      horas_extras_periodo * salario_hora * 1.5 +
-      horas_dobles * salario_hora * 2 +
-      horas_triples_periodo * salario_hora * 3 +
+      horas_extras_periodo * salario_hora * configuracion.factorHorasExtras +
+      horas_dobles * salario_hora * configuracion.factorHorasDobles +
+      horas_triples_periodo * salario_hora * configuracion.factorHorasTriples +
       horas_feriadosobl_periodo * salario_hora;
 
     newDato_Reporte.registro_pago_periodo.push({
@@ -914,10 +925,10 @@ export const serverAction_getDetallePagosDiarios = async (
       monto_ordinario += salario_hora * horas_ordinarias_totales;
     }
 
-    monto_extras = horas_extras_totales * (salario_hora * 1.5);
+    monto_extras = horas_extras_totales * (salario_hora * configuracion.factorHorasExtras);
     monto_feriadosobl = horas_feriadosobl_totales * salario_hora; //debe ser la hora promedio, CORREGIR
-    monto_dobles = horas_dobles_totales * (salario_hora * 2);
-    monto_triple = horas_triples_totales * (salario_hora * 3);
+    monto_dobles = horas_dobles_totales * (salario_hora * configuracion.factorHorasDobles);
+    monto_triple = horas_triples_totales * (salario_hora * configuracion.factorHorasTriples);
 
     monto_salario_bruto =
       monto_ordinario +

@@ -85,6 +85,14 @@ export function MenuBar() {
                         </div>
                     </MegaMenu.Dropdown>
 
+                    <MegaMenu.Dropdown toggle={<>Configuración</>}>
+                        <div className="w-48 p-3">
+                            <ul>
+                                <li className="py-1 pl-1 hover:bg-opacity-50 hover:bg-gray-300"><a href="/configuracion/variables">Variables del sistema</a></li>
+                            </ul>
+                        </div>
+                    </MegaMenu.Dropdown>
+
 
 
                     <MegaMenu.Dropdown toggle={<>Seguridad</>}>

@@ -27,6 +27,7 @@ import { loadVistaPeriodosQuincenales } from "@/controller/vista_periodos_quince
 import { loadRegistroPagosGeneral } from "@/controller/registro_pagos";
 import { getFormateDate } from "@/scripts/tools";
 import useInactivityLogout from "@/app/lib/hooks";
+import { obtenerConfiguracionVigenteAction } from "@/app/lib/actions/configuracionSistema";
 
 
 //Cargo el tipo de letra del titulo 
@@ -290,6 +291,13 @@ export default function Form_Persona() {
     // Cargar informacion necesaria 
     setLoadingInfo(true)
 
+    const resultadoConfiguracion = await obtenerConfiguracionVigenteAction()
+    if (!resultadoConfiguracion.ok) {
+      notificador.showToastError(resultadoConfiguracion.error)
+      setLoadingInfo(false)
+      return
+    }
+    const configuracion = resultadoConfiguracion.data
 
 
 
@@ -518,7 +526,7 @@ export default function Form_Persona() {
             horas_extras = horas_extras + registro_pago.horas_extras
 
             //Suma las horas del feriado para pago a promedio 
-            horas_feriadosobl = horas_feriadosobl + 8
+            horas_feriadosobl = horas_feriadosobl + configuracion.horasFeriado
 
           }
         } // IF : Dia =TRA
@@ -568,10 +576,10 @@ export default function Form_Persona() {
 
       // Calculo de salario bruto 
       monto_ordinario += (salario_diario * 15) - (salario_diario * dias_AUS)
-      monto_extras += (horas_extras_periodo * (salario_hora * 1.5))
+      monto_extras += (horas_extras_periodo * (salario_hora * configuracion.factorHorasExtras))
       monto_feriadosobl += (horas_feriadosobl * salario_hora) //debe ser la hora promedio, CORREGIR 
-      monto_dobles += (horas_dobles * (salario_hora * 2))
-      monto_triple += (horas_triples * (salario_hora * 3))
+      monto_dobles += (horas_dobles * (salario_hora * configuracion.factorHorasDobles))
+      monto_triple += (horas_triples * (salario_hora * configuracion.factorHorasTriples))
 
       monto_salario_bruto = monto_ordinario +
         monto_extras +
@@ -808,6 +816,7 @@ export default function Form_Persona() {
         dias_DES: dias_DES,
         dias_FER: dias_FER,
         dias_VAC: dias_VAC,
+        configuracion_version_id: configuracion.versionId,
       }
 
       const libro = await guardarLibroSalarios(newLibroSalarios)

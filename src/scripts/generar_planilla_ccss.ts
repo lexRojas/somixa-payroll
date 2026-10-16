@@ -2,6 +2,8 @@
 
 import prisma from "@/app/lib/prisma";
 import { RegistoPagos } from "@prisma/client";
+import { obtenerUsuarioSesion } from "@/app/lib/auth/session";
+import { obtenerConfiguracionVigente } from "@/app/lib/services/configuracionSistema";
 
 type DataTable_type = {
   empleado_idempleado: number;
@@ -47,6 +49,20 @@ export const procesarPlanilla = async (
   periodoCCSS_month: number,
 ) => {
   // Cargar informacion necesaria
+
+  if (!(await obtenerUsuarioSesion())) {
+    return { dataTable: [], error: "Sesión no válida." };
+  }
+
+  let configuracion;
+  try {
+    configuracion = await obtenerConfiguracionVigente();
+  } catch {
+    return {
+      dataTable: [],
+      error: "Falta una configuración vigente y válida del sistema.",
+    };
+  }
 
   const { primerDia, ultimoDia } = obtenerPrimerYUltimoDia(
     periodoCCSS_month,
@@ -236,7 +252,7 @@ export const procesarPlanilla = async (
               IFNULL(SUM(CASE WHEN c.tipo_pago = 'POD' THEN rp.horas_extras END), 0) AS horas_ext,    
               IFNULL(SUM(CASE WHEN c.tipo_pago = 'PDB' THEN rp.horas_ordinarias END), 0) AS horas_dobles,  
               IFNULL(SUM(CASE WHEN c.tipo_pago = 'PDB' THEN rp.horas_extras END), 0) AS horas_triples,    
-              IFNULL(SUM(CASE WHEN c.tipo_pago = 'FPO' THEN 8 END), 0) AS horas_feriado 
+              IFNULL(SUM(CASE WHEN c.tipo_pago = 'FPO' THEN ${configuracion.horasFeriado} END), 0) AS horas_feriado
           FROM planillas.RegistoPagos rp 
           INNER JOIN planillas.Calendario c ON DATE(c.fecha) = DATE(rp.fecha) 
           WHERE 
@@ -310,7 +326,7 @@ export const procesarPlanilla = async (
           horas_extras = horas_extras + registro_pago.horas_extras;
 
           //Suma las horas del feriado para pago a promedio
-          horas_feriadosobl = horas_feriadosobl + 8;
+          horas_feriadosobl = horas_feriadosobl + configuracion.horasFeriado;
         }
       } // IF : Dia =TRA
 
@@ -329,7 +345,7 @@ export const procesarPlanilla = async (
             //dia feriado de pago obligatorio
 
             //Suma las horas del feriado para pago a promedio
-            horas_feriadosobl = horas_feriadosobl + 8;
+            horas_feriadosobl = horas_feriadosobl + configuracion.horasFeriado;
           }
         }
       }
@@ -392,10 +408,10 @@ export const procesarPlanilla = async (
       monto_ordinario += salario_hora * horas_ordinarias_periodo;
     }
 
-    monto_extras = horas_extras_periodo * (salario_hora * 1.5);
+    monto_extras = horas_extras_periodo * (salario_hora * configuracion.factorHorasExtras);
     monto_feriadosobl = horas_feriadosobl * salario_hora; //debe ser la hora promedio, CORREGIR
-    monto_dobles = horas_dobles * (salario_hora * 2);
-    monto_triple = horas_triples * (salario_hora * 3);
+    monto_dobles = horas_dobles * (salario_hora * configuracion.factorHorasDobles);
+    monto_triple = horas_triples * (salario_hora * configuracion.factorHorasTriples);
 
     monto_salario_bruto =
       monto_ordinario +
@@ -470,6 +486,7 @@ export const procesarPlanilla = async (
         dias_FER: dias_FER,
         dias_TRA: 30 - dias_AUS,
         dias_VAC: dias_VAC,
+        configuracion_version_id: configuracion.versionId,
       },
     });
   } //dejo de recorrer empleado
@@ -499,6 +516,8 @@ export const verPlanilla = async (
   periodoCCSS_month: number,
 ): Promise<DataTable_type[]> => {
   // Cargar informacion necesaria
+
+  if (!(await obtenerUsuarioSesion())) return [];
 
   const periodoCCSS = `P${periodoCCSS_year}-${periodoCCSS_month.toString().padStart(2, "0")}`;
 
