@@ -1,0 +1,131 @@
+{
+  "empresa": {
+    "nombre": "SOMIXA S.A.",
+    "identificacion": "3-101-123456",
+    "direccion": "San José, Costa Rica",
+    "telefono": "+506 2233-4455",
+    "email": "planillas@somixa.example.com"
+  },
+  "reporte": {
+    "tipo": "boleta_de_pago",
+    "periodo": "2026-11",
+    "tipo_periodo": "mensual",
+    "fecha_emision": "2026-11-30",
+    "moneda": "CRC",
+    "total_empleados": 1
+  },
+  "boletas": [
+    {
+      "empleado": {
+        "idempleado": 1024,
+        "codigo_empleado": "EMP-01024",
+        "nombre_completo": "Juan Pérez García",
+        "identificacion": "1-1234-5678",
+        "nacionalidad": "Costarricense",
+        "estado_civil": "Soltero",
+        "fecha_ingreso": "2024-03-15",
+        "tipo_contrato": "Indefinido",
+        "unidad_pago": 2,
+        "tipo_pago": "Mensual",
+        "jornada": "Diurna",
+        "cuenta_bancaria": "1234567890",
+        "banco": "Banco Nacional de Costa Rica",
+        "tipo_jornada": 1
+      },
+      "puesto": {
+        "idpuesto": 5,
+        "descripcion": "Analista de Sistemas",
+        "funcion": "Desarrollo y mantenimiento de aplicaciones"
+      },
+      "periodo_pago": {
+        "idperiodopago": "PP-2026-11",
+        "fechainicio": "2026-11-01",
+        "fechafinal": "2026-11-30",
+        "abierto": false
+      },
+      "asistencias": {
+        "dias_trabajados": 22,
+        "dias_ausentes": 0,
+        "dias_descanso": 0,
+        "dias_feriado": 1,
+        "dias_vacaciones": 0,
+        "siglas": {
+          "TRA": 22,
+          "AUS": 0,
+          "DES": 0,
+          "FER": 1,
+          "VAC": 0
+        }
+      },
+      "horas": {
+        "ordinarias": 176,
+        "extras": 8,
+        "dobles": 4,
+        "triples": 0,
+        "feriado": 8
+      },
+      "ingresos": {
+        "salario_base": 650000,
+        "monto_ordinario": 650000,
+        "monto_extras": 26000,
+        "monto_dobles": 13000,
+        "monto_triple": 0,
+        "monto_feriado_obligatorio": 29545,
+        "monto_feriado_no_obligatorio": 0,
+        "salario_bruto": 718545
+      },
+      "deducciones": {
+        "total_ley": 57484,
+        "total_prestamos": 25000,
+        "total_asignadas": 12000,
+        "total_deducciones": 94484,
+        "detalle": [
+          {
+            "descripcion": "CCSS - Seguro de Enfermedad y Maternidad (empleado)",
+            "montoaplicado": 10439,
+            "clase": "Ley",
+            "tipo": "Porcentaje"
+          },
+          {
+            "descripcion": "CCSS - Seguro de Invalidez, Vejez y Muerte (empleado)",
+            "montoaplicado": 4349,
+            "clase": "Ley",
+            "tipo": "Porcentaje"
+          },
+          {
+            "descripcion": "Impuesto sobre la renta",
+            "montoaplicado": 0,
+            "clase": "Ley",
+            "tipo": "Porcentaje"
+          },
+          {
+            "descripcion": "Préstamo personal",
+            "montoaplicado": 25000,
+            "clase": "Préstamo",
+            "tipo": "Monto fijo"
+          },
+          {
+            "descripcion": "Cuota sindical",
+            "montoaplicado": 12000,
+            "clase": "Asignada",
+            "tipo": "Monto fijo"
+          }
+        ]
+      },
+      "totales": {
+        "salario_bruto": 718545,
+        "total_deducciones": 94484,
+        "salario_neto": 624061
+      },
+      "forma_pago": "Transferencia bancaria",
+      "fecha_pago": "2026-11-30",
+      "observaciones": "Boleta de pago correspondiente al período mensual de noviembre 2026."
+    }
+  ],
+  "resumen": {
+    "total_bruto": 718545,
+    "total_deducciones": 94484,
+    "total_neto": 624061,
+    "cantidad_empleados": 1
+  }
+}
