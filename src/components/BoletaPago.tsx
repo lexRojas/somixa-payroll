@@ -225,7 +225,7 @@ export default function BoletaPago(props: typePropsBoleta) {
                     <HR className="bg-black my-0" />
 
                     <div className="flex flex-grow justify-center  items-center p-3">
-                        <p className={`${roboto.className} text-2xl `} >{libroSalario && libroSalario?.monto_salario_neto.toLocaleString('es-CR', { maximumFractionDigits: 0 })}  </p>
+                        <p className={`${roboto.className} text-2xl font-bold `} >{libroSalario && libroSalario?.monto_salario_neto.toLocaleString('es-CR', { maximumFractionDigits: 0 })}  </p>
                     </div>
                 </div>
             </div>
